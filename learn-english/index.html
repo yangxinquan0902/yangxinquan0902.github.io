@@ -48,6 +48,18 @@ main{padding:0 18px}
 .seg button.on{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 5px 12px rgba(74,103,255,.28)}
 .seg button:active{transform:scale(.97)}
 select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%238b93b5' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;border:1px solid var(--line);border-radius:10px;padding:9px 28px 9px 11px;font-size:12.5px;color:var(--text);font-family:inherit;max-width:100%;flex:1;min-width:110px;outline:none}
+.sel-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:600;color:var(--text);font-family:inherit;cursor:pointer;text-align:left;outline:none;transition:.15s}
+.sel-btn:active{transform:scale(.98)}
+.sel-btn .sel-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.sel-btn .sel-arrow{flex:none;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #8b93b5;transition:transform .18s}
+.sel-btn.open .sel-arrow{transform:rotate(180deg)}
+.sel-mask{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(24,30,60,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px}
+.sel-panel{width:100%;max-width:440px;max-height:72vh;overflow-y:auto;background:#fff;border-radius:20px;box-shadow:0 20px 55px rgba(28,38,90,.3);padding:10px}
+.sel-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:12px;font-size:14px;color:#394266;cursor:pointer;line-height:1.4;min-height:48px}
+.sel-opt+.sel-opt{border-top:1px solid #f0f2f9}
+.sel-opt.on{background:#eef2ff;color:var(--blue);font-weight:700;border-top-color:transparent}
+.sel-opt:active{background:#f4f6ff}
+.sel-opt .sel-tick{color:var(--blue);font-weight:800;flex:none}
 .btn{border:0;border-radius:11px;padding:11px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:.16s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn:active{transform:scale(.97)}
 .btn.primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 6px 14px rgba(74,103,255,.24)}
@@ -6554,17 +6566,32 @@ function addMistake(item,stage,from){if(!item)return;if(item.w.indexOf(' ')>=0)r
 var speakingIdx=0,rec=null,chunks=[],audioUrl='',recording=false,recTimer=null;
 function playFallbackTTS(text){
   try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
-  try{
-    var url='https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(text)+'&type=2';
-    var a=new Audio(url);
-    var fail=function(){toast('朗读暂不可用，可看单词自行练习')};
-    a.onerror=fail;a.play().catch(fail);
-  }catch(e){toast('朗读暂不可用，可看单词自行练习')}
+  var youdao='https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(text)+'&type=2';
+  var baidu='https://fanyi.baidu.com/gettts?lan=en&text='+encodeURIComponent(text)+'&spd=3&source=web';
+  /* 有道 dictvoice 对长句会返回 500，句子优先用百度，单词优先用有道，两者互为备份 */
+  var srcs=text.indexOf(' ')>=0?[baidu,youdao]:[youdao,baidu],idx=0,done=false;
+  function next(){
+    if(done)return;
+    if(idx>=srcs.length){done=true;toast('朗读暂不可用，请检查网络后重试');return}
+    var url=srcs[idx++],a;
+    try{
+      a=new Audio(url);a.preload='auto';a.setAttribute('playsinline','');a.setAttribute('webkit-playsinline','');
+      var timer=setTimeout(function(){if(!done)next()},6000);
+      a.onplaying=function(){if(done)return;done=true;clearTimeout(timer)};
+      a.onerror=function(){clearTimeout(timer);next()};
+      var p=a.play();if(p&&p.catch)p.catch(function(){clearTimeout(timer);next()});
+    }catch(e){next()}
+  }
+  next();
 }
 function speakText(text){
   if(!text)return;
-  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){playFallbackTTS(text);return}
-  var started=false,ended=false;
+  var ua=navigator.userAgent||'';
+  var mobile=/Android|iPhone|iPad|iPod|MicroMessenger|QQBrowser|Mobile/i.test(ua);
+  /* 手机（尤其微信内置浏览器）里 speechSynthesis 常静默失败，且超时降级会脱离点击手势被系统拦截，直接走网络语音 */
+  if(mobile||!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){playFallbackTTS(text);return}
+  var started=false,ended=false,fallen=false;
+  var fallback=function(){if(fallen||ended)return;fallen=true;playFallbackTTS(text)};
   try{
     window.speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(text);
@@ -6575,10 +6602,10 @@ function speakText(text){
     u.lang='en-US';u.rate=.82;u.pitch=1;
     u.onstart=function(){started=true};
     u.onend=function(){ended=true};
-    u.onerror=function(){if(!ended)playFallbackTTS(text)};
+    u.onerror=function(){if(!ended)fallback()};
     window.speechSynthesis.speak(u);
-    setTimeout(function(){if(!started&&!ended)playFallbackTTS(text)},1800);
-  }catch(e){playFallbackTTS(text)}
+    setTimeout(function(){if(!started&&!ended)fallback()},1500);
+  }catch(e){fallback()}
 }
 function similarity(a,b){
   function norm(s){return s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim()}
@@ -6774,12 +6801,57 @@ $('ob').addEventListener('click',function(e){
 
 /* ---------- 渲染与事件 ---------- */
 var view='dashboard';
+/* 自定义下拉：原生 select 在手机上展开是系统 UI，样式改不了，这里替换为统一面板 */
+var selMask=null,selBtn=null;
+function closeSel(){if(selMask){selMask.remove();selMask=null}if(selBtn){selBtn.classList.remove('open');selBtn=null}}
+function openSel(btn){
+  closeSel();
+  var sel=btn._sel;if(!sel)return;
+  selBtn=btn;btn.classList.add('open');
+  var mask=document.createElement('div');mask.className='sel-mask';
+  var panel=document.createElement('div');panel.className='sel-panel';
+  [].forEach.call(sel.options,function(op,i){
+    var row=document.createElement('div');
+    row.className='sel-opt'+(i===sel.selectedIndex?' on':'');
+    row.dataset.selOpt=i;row.dataset.selKey=sel.dataset.sel;
+    var t=document.createElement('span');t.textContent=op.text;row.appendChild(t);
+    if(i===sel.selectedIndex){var k=document.createElement('span');k.className='sel-tick';k.textContent='✓';row.appendChild(k)}
+    panel.appendChild(row);
+  });
+  mask.appendChild(panel);document.body.appendChild(mask);selMask=mask;
+}
+function enhanceSelects(){
+  var sels=document.querySelectorAll('#view select[data-sel]');
+  [].forEach.call(sels,function(s){
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='sel-btn';btn.dataset.selBtn=s.dataset.sel;
+    btn.style.cssText=s.style.cssText||'';
+    var txt=document.createElement('span');txt.className='sel-txt';
+    txt.textContent=s.options[s.selectedIndex]?s.options[s.selectedIndex].text:'';
+    var arr=document.createElement('span');arr.className='sel-arrow';
+    btn.appendChild(txt);btn.appendChild(arr);btn._sel=s;
+    s.parentNode.insertBefore(btn,s);s.style.display='none';
+  });
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-sel-btn]');
+  if(b){openSel(b);return}
+  var opt=e.target.closest('[data-sel-opt]');
+  if(opt){
+    var s=document.querySelector('#view select[data-sel="'+opt.dataset.selKey+'"]');
+    if(s){s.selectedIndex=Number(opt.dataset.selOpt);s.dispatchEvent(new Event('change',{bubbles:true}))}
+    closeSel();return;
+  }
+  if(e.target===selMask)closeSel();
+});
 function render(scroll){
+  closeSel();
   document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('active',b.dataset.tab===view)});
   $('mistakeCount').textContent=state.mistakes.length;
   var fn={dashboard:renderDashboard,recite:renderRecite,typing:renderTyping,speaking:renderSpeaking,mistakes:renderMistakes,confuse:renderConfuse,checkin:renderCheckin,profile:renderProfile}[view];
   $('view').innerHTML=fn();
   if(view==='typing')bindTyping();
+  enhanceSelects();
   if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderDashboard(){
