@@ -6361,16 +6361,19 @@ STAGES.forEach(function(s){
   var books=BOOKS[s.id].map(function(b,bi){
     var units=[];
     for(var i=0;i<b[1];i++){
-      var count=s.id==='primary'?30:(unitSeq<95?14:13);unitSeq++;totalWords+=count;
+      var count=s.id==='primary'?30:(unitSeq<95?14:13);unitSeq++;
       var gi=bi*b[1]+i;
       var topicIndex=s.id==='exam'?(bi<4?bi*4+i:16+((bi-4)*4+i)):(gi%20);
       var group=TOPIC_WORDS[s.id][topicIndex];var words=[];
       if(s.id==='primary'){
         var start=Math.floor(gi/20)*30;
         words=group.slice(start,start+count);
+      }else if(s.id==='exam'){
+        words=group.slice();
       }else{
         for(var k=0;k<count;k++){words.push(group[k%group.length])}
       }
+      totalWords+=words.length;
       units.push({name:'第'+(i+1)+'单元 · '+TOPICS[s.id][topicIndex],words:words});
     }
     return {name:b[0],units:units};
