@@ -6731,7 +6731,7 @@ function renderProfile(){
   avatars.forEach(function(a){h+='<div class="avatar '+(state.avatar===a?'on':'')+'" data-act="avatar" data-val="'+a+'">'+a+'</div>'});
   h+='</div><div class="field"><label>昵称</label><input type="text" id="nickInput" maxlength="12" value="'+esc(state.nickname)+'"></div><div class="field"><label>身份 / 学段</label><select data-sel="default-stage" style="flex:none;width:130px">';
   STAGES.forEach(function(s){h+='<option value="'+s.id+'" '+(state.stage===s.id?'selected':'')+'>'+s.name+'</option>'});
-  h+='</select></div><div class="field"><label>练习音效</label><div class="switch '+(state.sound?'on':'')+'" data-act="sound"></div></div></div>';
+  h+='</select></div><div class="field"><label>练习音效</label><div class="switch '+(state.sound?'on':'')+'" data-act="sound" role="switch" aria-checked="'+(state.sound?'true':'false')+'" aria-label="练习音效"><i></i></div></div></div>';
   h+='<div class="card"><div class="card-title">📊 学习小档案</div><div class="stat-grid" style="padding:4px 0 6px"><div class="stat"><b>'+state.stars+'</b><span>星星</span></div><div class="stat"><b>'+state.totalTyped+'</b><span>累计打对</span></div><div class="stat"><b>'+state.bestScore+'</b><span>口语最佳分</span></div><div class="stat"><b>'+state.totalSpeak+'</b><span>跟读次数</span></div></div></div>';
   h+='<div class="card"><div class="card-title">🏅 徽章墙 <span class="more">'+state.badges.length+' / '+BADGES.length+'</span></div><div class="badge-grid">';
   BADGES.forEach(function(b){h+='<div class="badge '+(state.badges.indexOf(b.id)>=0?'got':'')+'"><div class="i">'+b.icon+'</div><div class="n">'+b.name+'</div><div class="d">'+b.desc+'</div></div>'});
