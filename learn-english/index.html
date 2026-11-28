@@ -6783,7 +6783,7 @@ function render(scroll){
   if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderDashboard(){
-  var h='<div class="hero"><h2>你好，'+esc(state.nickname)+'！ '+esc(state.avatar)+'</h2><p>按册次和单元练单词、练句子，也可以听课文范读、给自己录音打分。所有学习记录都保存在这台设备上。</p></div>';
+  var h='<div class="hero"><h2>你好，'+esc(state.nickname)+'！ '+esc(state.avatar)+'</h2><p>背单词、练打字、跟读口语，还有易错词对比帮你分清相似词。点卡片就记住，错了自动收进错词本，学习记录保存在本机。</p></div>';
   h+='<div class="card"><div class="card-title">📊 学习总览 <span class="more">Lv.'+level()+' · '+state.stars+' ⭐</span></div><div class="stat-grid"><div class="stat"><b>'+state.mistakes.length+'</b><span>错词</span></div><div class="stat"><b>'+state.bestScore+'</b><span>口语最佳分</span></div><div class="stat"><b>'+streak()+'</b><span>连续打卡</span></div><div class="stat"><b>'+state.badges.length+'</b><span>徽章</span></div></div></div>';
   h+='<div class="card"><div class="card-title">⚡ 快速开始</div><div class="row"><button class="btn primary" style="flex:1" data-act="quick-recite">📖 单词背诵</button><button class="btn soft" style="flex:1" data-act="quick-typing">⌨️ 打字练习</button></div><div class="row" style="margin-top:9px"><button class="btn ghost" style="flex:1" data-act="quick-speaking">🎤 跟读口语</button><button class="btn ghost" style="flex:1" data-act="quick-mistakes">📕 复习错题</button></div><div class="row" style="margin-top:9px"><button class="btn ghost wide" data-act="quick-checkin">📅 每日打卡</button></div></div>';
   h+='<div class="card"><div class="card-title">🎯 今日进度 <span class="more">'+state.daily.date+'</span></div>'+goalBar('打字练习',state.daily.words,20)+goalBar('跟读练习',state.daily.speaks,5)+'</div>';
