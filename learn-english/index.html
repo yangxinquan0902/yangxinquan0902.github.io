@@ -198,7 +198,7 @@ audio{width:100%;height:36px;margin-top:10px}
     <div class="logo">🌟</div>
     <div class="brand">
       <h1>英语小搭子</h1>
-      <p>逐字母打字 · 跟读口语 · 错词本</p>
+      <p>背单词 · 练口语 · 易错词对比</p>
     </div>
     <div class="mistake-chip" data-act="go-mistakes">📕 错词本 (<span id="mistakeCount">0</span>)</div>
   </header>
@@ -6550,16 +6550,16 @@ function winTyping(){if(typingLocked)return;typingLocked=true;beep(true);var s=t
 function failTyping(){if(typingLocked)return;typingLocked=true;beep(false);var s=typingSession;s.bad++;var isSentence=state.typing.mode!=='word';if(isSentence){toast('这句先记一记，再来一次')}else{addMistake(typingItem,state.typing.stage,{view:'typing',stage:state.typing.stage,book:state.typing.book,unit:state.typing.unit,mode:state.typing.mode});toast('已放进错词本，等会儿再练一次')}save();setTimeout(function(){if(typingSession!==s)return;s.idx++;render()},480)}
 function addMistake(item,stage,from){if(!item)return;if(item.w.indexOf(' ')>=0)return;var w=item.w;var hit=state.mistakes.filter(function(x){return x.w===w})[0];if(hit){hit.n++;if(from&&!hit.from)hit.from=from}else{state.mistakes.push({w:w,m:item.m,n:1,stage:stage||state.stage,from:from||null})}save()}
 
-/* ---------- 跟读口语 ---------- */
+/* ---------- 口语练习 ---------- */
 var speakingIdx=0,rec=null,chunks=[],audioUrl='',recording=false,recTimer=null;
 function playFallbackTTS(text){
   try{if(window.speechSynthesis)window.speechSynthesis.cancel()}catch(e){}
   try{
     var url='https://dict.youdao.com/dictvoice?audio='+encodeURIComponent(text)+'&type=2';
     var a=new Audio(url);
-    var fail=function(){toast('朗读暂不可用，可看单词自行跟读')};
+    var fail=function(){toast('朗读暂不可用，可看单词自行练习')};
     a.onerror=fail;a.play().catch(fail);
-  }catch(e){toast('朗读暂不可用，可看单词自行跟读')}
+  }catch(e){toast('朗读暂不可用，可看单词自行练习')}
 }
 function speakText(text){
   if(!text)return;
@@ -6596,14 +6596,14 @@ function renderSpeaking(){
   var sel=state.speaking,s=stageObj(sel.stage);if(!sel.mode)sel.mode='word';
   var bookOpts=s.books.map(function(b,i){return '<option value="'+i+'" '+(i===sel.book?'selected':'')+'>'+b.name+'</option>'}).join('');
   var unitOpts=s.books[sel.book].units.map(function(u,i){return '<option value="'+i+'" '+(i===sel.unit?'selected':'')+'>'+u.name+'</option>'}).join('');
-  var modeChips='<div class="seg"><button class="'+(sel.mode==='word'?'on':'')+'" data-act="speaking-mode" data-val="word">✏️ 单词跟读</button><button class="'+(sel.mode==='sentence'?'on':'')+'" data-act="speaking-mode" data-val="sentence">📖 句子跟读</button>'+(sel.stage==='exam'?'<button class="'+(sel.mode==='daily'?'on':'')+'" data-act="speaking-mode" data-val="daily">💬 日常口语</button>':'')+'</div>';
+  var modeChips='<div class="seg"><button class="'+(sel.mode==='word'?'on':'')+'" data-act="speaking-mode" data-val="word">✏️ 单词练习</button><button class="'+(sel.mode==='sentence'?'on':'')+'" data-act="speaking-mode" data-val="sentence">📖 句子练习</button>'+(sel.stage==='exam'?'<button class="'+(sel.mode==='daily'?'on':'')+'" data-act="speaking-mode" data-val="daily">💬 日常口语</button>':'')+'</div>';
   var u=unitObj(sel),pool=sel.mode==='daily'?DAILY_SENTENCES:(sel.mode==='sentence'?SENTENCES[sel.stage]:u.words);
   var item=pool[speakingIdx%pool.length];
   window.speakingItem=item;
   var inMistake=state.mistakes.some(function(x){return x.w===item.w});
   var src=sel.stage==='exam'?'<div class="section-hint" style="margin:10px 0 0">日常口语整理自英语日常口语，共 442 句；词库来自四级核心1500词、六级核心1500词。</div>':'';
-  var html='<div class="card"><div class="card-title">🎤 跟读口语 <span class="more">最佳分 '+state.bestScore+'</span></div><div class="row"><select data-sel="speaking-book">'+bookOpts+'</select><select data-sel="speaking-unit">'+unitOpts+'</select></div><div style="margin-top:10px">'+modeChips+'</div>'+src+'</div>';
-  html+='<div class="card"><div class="word-box"><div class="word-pos">跟读第 '+(speakingIdx%pool.length+1)+' '+(sel.mode==='word'?'词':'句')+'</div><div class="word-main"'+(sel.mode!=='word'?' style="font-size:19px"':'')+'>'+esc(item.w)+'</div><div class="word-meaning">'+esc(item.m)+'</div></div><div class="row" style="margin-top:14px"><button class="btn soft" style="flex:1" data-act="play-model">🔊 听范读</button><button class="btn primary" style="flex:1" data-act="recognize">🎤 跟读打分</button></div><div class="row" style="margin-top:9px"><button class="btn ghost" style="flex:1" data-act="record">'+(recording?'⏹ 停止录音':'⏺ 录音回听')+'</button><button class="btn ghost" style="flex:1" data-act="speaking-next">换一个</button></div>'+(sel.mode==='word'?'<div class="row" style="margin-top:9px"><button class="btn '+(inMistake?'soft':'ghost')+' wide" data-act="speaking-add-mistake">'+(inMistake?'✓ 已在错题本':'📕 加入错题本')+'</button></div>':'')+'<div id="audioBox">'+(audioUrl?'<audio controls src="'+audioUrl+'"></audio>':'')+'</div><div id="speakResult"></div><div class="section-hint" style="margin:12px 0 0">手机也能听范读：优先用系统语音，不可用时自动切换在线朗读。麦克风取决于浏览器与使用场景，若不可用可自评练习。</div></div>';
+  var html='<div class="card"><div class="card-title">🎤 口语练习 <span class="more">最佳分 '+state.bestScore+'</span></div><div class="row"><select data-sel="speaking-book">'+bookOpts+'</select><select data-sel="speaking-unit">'+unitOpts+'</select></div><div style="margin-top:10px">'+modeChips+'</div>'+src+'</div>';
+  html+='<div class="card"><div class="word-box"><div class="word-pos">第 '+(speakingIdx%pool.length+1)+' '+(sel.mode==='word'?'词':'句')+'</div><div class="word-main"'+(sel.mode!=='word'?' style="font-size:19px"':'')+'>'+esc(item.w)+'</div><div class="word-meaning">'+esc(item.m)+'</div></div><div class="row" style="margin-top:14px"><button class="btn soft" style="flex:1" data-act="play-model">🔊 听范读</button><button class="btn primary" style="flex:1" data-act="recognize">🎤 口语打分</button></div><div class="row" style="margin-top:9px"><button class="btn ghost" style="flex:1" data-act="record">'+(recording?'⏹ 停止录音':'⏺ 录音回听')+'</button><button class="btn ghost" style="flex:1" data-act="speaking-next">换一个</button></div>'+(sel.mode==='word'?'<div class="row" style="margin-top:9px"><button class="btn '+(inMistake?'soft':'ghost')+' wide" data-act="speaking-add-mistake">'+(inMistake?'✓ 已在错题本':'📕 加入错题本')+'</button></div>':'')+'<div id="audioBox">'+(audioUrl?'<audio controls src="'+audioUrl+'"></audio>':'')+'</div><div id="speakResult"></div><div class="section-hint" style="margin:12px 0 0">手机也能听范读：优先用系统语音，不可用时自动切换在线朗读。麦克风取决于浏览器与使用场景，若不可用可自评练习。</div></div>';
   return html;
 }
 function showSelfRate(item){document.getElementById('speakResult').innerHTML='<div class="result"><div style="font-size:13px;font-weight:700">自评模式 · 你读得怎么样？</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn green" data-act="self-rate" data-val="90">读得顺</button><button class="btn soft" data-act="self-rate" data-val="70">还可以</button><button class="btn ghost" data-act="self-rate" data-val="50">想再练</button></div></div>'}
@@ -6621,7 +6621,7 @@ function finishSpeaking(item,said,score){
 function doRecognize(){var item=window.speakingItem;if(!item)return;var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){showSelfRate(item);return}
   try{var r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=1;toast('请读出上面的内容 🎙');r.onresult=function(e){var said=e.results[0][0].transcript;finishSpeaking(item,said,similarity(item.w,said)*100)};r.onerror=function(){showSelfRate(item)};r.start()}catch(e){showSelfRate(item)}}
 function toggleRecord(){if(recording){if(rec)rec.stop();recording=false;render();return}
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast('当前环境不支持录音，可用跟读打分');return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast('当前环境不支持录音，可用口语打分');return}
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
     try{
       chunks=[];
@@ -6640,7 +6640,7 @@ function toggleRecord(){if(recording){if(rec)rec.stop();recording=false;render()
 var quiz=null;
 function renderMistakes(){
   if(quiz){return renderQuiz()}
-  var h='<div class="card"><div class="card-title">📕 错词本 <span class="more">共 '+state.mistakes.length+' 个</span></div><div class="section-hint">打字跳过、读得不太顺的词会来到这里。复习答对两次就可以移出去；点单词可以回到它原来的地方再练一次。</div><div class="row">'+'<button class="btn primary" style="flex:1" data-act="quiz-start" '+(state.mistakes.length?'':'disabled')+'>开始复习</button><button class="btn ghost" data-act="quiz-clear" '+(state.mistakes.length?'':'disabled')+'>清空</button></div></div>';
+  var h='<div class="card"><div class="card-title">📕 错词本 <span class="more">共 '+state.mistakes.length+' 个</span></div><div class="section-hint">背诵、打字、口语或易错词里标记的词会来到这里。复习答对两次就可以移出去；点单词可以回到它原来的地方再练一次。</div><div class="row">'+'<button class="btn primary" style="flex:1" data-act="quiz-start" '+(state.mistakes.length?'':'disabled')+'>开始复习</button><button class="btn ghost" data-act="quiz-clear" '+(state.mistakes.length?'':'disabled')+'>清空</button></div></div>';
   if(!state.mistakes.length){return h+'<div class="card"><div class="empty"><div class="e">🌈</div>错词本是空的，继续保持！</div></div>'}
   h+='<div class="card">';
   state.mistakes.forEach(function(m,i){h+='<div class="mistake-item"><div class="mi-word" data-act="mistake-goto" data-i="'+i+'" title="回到原来的地方再练一次"><div class="w">'+esc(m.w)+' ↩</div><div class="m">'+esc(m.m)+'</div></div><span class="n">×'+m.n+'</span><button class="icon-btn" data-act="mistake-done" data-i="'+i+'">已掌握</button></div>'});
@@ -6658,7 +6658,7 @@ function gotoMistakeOrigin(i){
     if(from.mode)state.speaking.mode=from.mode;
     var sp=stageObj(state.speaking.stage),su=unitObj(state.speaking),spool=state.speaking.mode==='daily'?DAILY_SENTENCES:(state.speaking.mode==='sentence'?SENTENCES[state.speaking.stage]:su.words);
     var si=-1;for(var k=0;k<spool.length;k++){if(spool[k].w===m.w){si=k;break}}speakingIdx=si<0?0:si;
-    view='speaking';toast('回到跟读口语，再读一次 '+m.w);
+    view='speaking';toast('回到口语练习，再读一次 '+m.w);
   }else{
     state.recite.stage=m.stage||state.stage;state.recite.book=from.book||0;state.recite.unit=from.unit||0;
     state.recite.order='book';state.recite.seed=0;
@@ -6721,7 +6721,7 @@ function renderCheckin(){
   var done=state.checkins.indexOf(today())>=0;
   var can=state.daily.words>0||state.daily.speaks>0;
   return '<div class="card"><div class="card-title">📅 每日打卡 <span class="more">当前连续 '+streak()+' 天</span></div><div class="row" style="justify-content:space-between;text-align:center"><div style="flex:1"><div style="font-size:28px;font-weight:800;color:var(--blue)">'+streak()+'</div><div style="font-size:11px;color:var(--muted)">连续天数</div></div><div style="flex:1"><div style="font-size:28px;font-weight:800;color:var(--orange)">'+state.checkins.length+'</div><div style="font-size:11px;color:var(--muted)">累计天数</div></div></div>'+cal+'<button class="btn '+(done?'green':'primary')+' wide" style="margin-top:14px" data-act="checkin" '+(done||!can?'disabled':'')+'>'+(done?'今天已打卡 ✓':can?'打卡 +5 ⭐':'先去练习，再来打卡')+'</button></div>'+
-  '<div class="card"><div class="card-title">🎯 今日小目标</div>'+goalBar('打字练习',state.daily.words,20)+goalBar('跟读练习',state.daily.speaks,5)+'<div class="section-hint" style="margin:2px 0 0">目标达成后打卡，星星会慢慢攒起来。</div></div>';
+  '<div class="card"><div class="card-title">🎯 今日小目标</div>'+goalBar('打字练习',state.daily.words,20)+goalBar('口语练习',state.daily.speaks,5)+'<div class="section-hint" style="margin:2px 0 0">目标达成后打卡，星星会慢慢攒起来。</div></div>';
 }
 function goalBar(name,val,max){var p=Math.min(100,Math.round(val/max*100));return '<div class="goal-row"><div class="t"><span>'+name+'</span><span>'+val+' / '+max+'</span></div><div class="progress"><i style="width:'+p+'%"></i></div></div>'}
 
@@ -6735,12 +6735,12 @@ function renderProfile(){
   h+='</div><div class="field"><label>昵称</label><input type="text" id="nickInput" maxlength="12" value="'+esc(state.nickname)+'"></div><div class="field"><label>身份 / 学段</label><select data-sel="default-stage" style="flex:none;width:130px">';
   STAGES.forEach(function(s){h+='<option value="'+s.id+'" '+(state.stage===s.id?'selected':'')+'>'+s.name+'</option>'});
   h+='</select></div><div class="field"><label>练习音效</label><div class="switch '+(state.sound?'on':'')+'" data-act="sound" role="switch" aria-checked="'+(state.sound?'true':'false')+'" aria-label="练习音效"><i></i></div></div></div>';
-  h+='<div class="card"><div class="card-title">📊 学习小档案</div><div class="stat-grid" style="padding:4px 0 6px"><div class="stat"><b>'+state.stars+'</b><span>星星</span></div><div class="stat"><b>'+state.totalTyped+'</b><span>累计打对</span></div><div class="stat"><b>'+state.bestScore+'</b><span>口语最佳分</span></div><div class="stat"><b>'+state.totalSpeak+'</b><span>跟读次数</span></div></div></div>';
+  h+='<div class="card"><div class="card-title">📊 学习小档案</div><div class="stat-grid" style="padding:4px 0 6px"><div class="stat"><b>'+state.stars+'</b><span>星星</span></div><div class="stat"><b>'+state.totalTyped+'</b><span>累计打对</span></div><div class="stat"><b>'+state.bestScore+'</b><span>口语最佳分</span></div><div class="stat"><b>'+state.totalSpeak+'</b><span>口语次数</span></div></div></div>';
   h+='<div class="card"><div class="card-title">🏅 徽章墙 <span class="more">'+state.badges.length+' / '+BADGES.length+'</span></div><div class="badge-grid">';
   BADGES.forEach(function(b){h+='<div class="badge '+(state.badges.indexOf(b.id)>=0?'got':'')+'"><div class="i">'+b.icon+'</div><div class="n">'+b.name+'</div><div class="d">'+b.desc+'</div></div>'});
   h+='</div></div>';
   h+='<div class="card"><div class="card-title">💾 数据管理</div><div class="row"><button class="btn soft" style="flex:1" data-act="export">导出记录</button><button class="btn ghost" style="flex:1" data-act="import">导入记录</button><button class="btn red" style="flex:1" data-act="reset">重置</button></div><input type="file" id="importFile" accept="application/json" style="display:none"><div class="section-hint" style="margin:12px 0 0">所有记录只保存在当前设备。换设备时可先导出，再在新设备导入。</div></div>';
-  h+='<div class="card"><div class="card-title">ℹ️ 关于</div><div class="section-hint" style="margin:0">英语小搭子是一款轻便的英语练习小工具，包含单词背诵、逐字母打字、跟读打分、错题复习和打卡记录，适合日常积累。内容按学段划分，按需选择即可。四六级词库整理自四级核心1500词、六级核心1500词，日常口语整理自英语日常口语。</div></div>';
+  h+='<div class="card"><div class="card-title">ℹ️ 关于</div><div class="section-hint" style="margin:0">英语小搭子是一款轻便的英语练习小工具：按整册背单词、逐字母打字、口语打分、易错词对比、错题复习和每日打卡，点一下卡片就能记住单词。内容按学段划分，按需选择即可。四六级词库整理自四级核心1500词、六级核心1500词，日常口语整理自英语日常口语。</div></div>';
   return h;
 }
 
@@ -6756,7 +6756,7 @@ function renderOnboard(){
     '<div class="ob-label">② 选个头像</div><div class="ob-avatars">'+av+'</div>'+
     '<div class="ob-label">③ 你的身份 <em>以后可在「我的」里修改</em></div><div class="ob-roles">'+rl+'</div></div>'+
     '<button class="btn primary wide" data-ob="start" style="margin-top:18px;padding:14px">开启学习之旅 →</button>'+
-    '<div class="ob-desc">所有内容按学段准备，按需选择即可。<br>数据只保存在这台设备上。</div></div>';
+    '<div class="ob-desc">背单词、练打字、练口语，内容按学段准备。<br>数据只保存在这台设备上。</div></div>';
 }
 function startIfNeeded(){if(!state.onboarded){obState={nickname:state.nickname||'',avatar:state.avatar||'🌟',stage:state.stage||'primary'};renderOnboard();$('ob').style.display='block'}else{$('ob').style.display='none'}}
 $('ob').addEventListener('input',function(e){if(e.target.id==='obName')obState.nickname=e.target.value});
@@ -6783,10 +6783,10 @@ function render(scroll){
   if(scroll)window.scrollTo({top:0,behavior:'smooth'});
 }
 function renderDashboard(){
-  var h='<div class="hero"><h2>你好，'+esc(state.nickname)+'！ '+esc(state.avatar)+'</h2><p>背单词、练打字、跟读口语，还有易错词对比帮你分清相似词。点卡片就记住，错了自动收进错词本，学习记录保存在本机。</p></div>';
+  var h='<div class="hero"><h2>你好，'+esc(state.nickname)+'！ '+esc(state.avatar)+'</h2><p>背单词、练打字、练口语，还有易错词对比帮你分清相似词。点卡片就记住，错了自动收进错词本，学习记录保存在本机。</p></div>';
   h+='<div class="card"><div class="card-title">📊 学习总览 <span class="more">Lv.'+level()+' · '+state.stars+' ⭐</span></div><div class="stat-grid"><div class="stat"><b>'+state.mistakes.length+'</b><span>错词</span></div><div class="stat"><b>'+state.bestScore+'</b><span>口语最佳分</span></div><div class="stat"><b>'+streak()+'</b><span>连续打卡</span></div><div class="stat"><b>'+state.badges.length+'</b><span>徽章</span></div></div></div>';
-  h+='<div class="card"><div class="card-title">⚡ 快速开始</div><div class="row"><button class="btn primary" style="flex:1" data-act="quick-recite">📖 单词背诵</button><button class="btn soft" style="flex:1" data-act="quick-typing">⌨️ 打字练习</button></div><div class="row" style="margin-top:9px"><button class="btn ghost" style="flex:1" data-act="quick-speaking">🎤 跟读口语</button><button class="btn ghost" style="flex:1" data-act="quick-mistakes">📕 复习错题</button></div><div class="row" style="margin-top:9px"><button class="btn ghost wide" data-act="quick-checkin">📅 每日打卡</button></div></div>';
-  h+='<div class="card"><div class="card-title">🎯 今日进度 <span class="more">'+state.daily.date+'</span></div>'+goalBar('打字练习',state.daily.words,20)+goalBar('跟读练习',state.daily.speaks,5)+'</div>';
+  h+='<div class="card"><div class="card-title">⚡ 快速开始</div><div class="row"><button class="btn primary" style="flex:1" data-act="quick-recite">📖 单词背诵</button><button class="btn soft" style="flex:1" data-act="quick-typing">⌨️ 打字练习</button></div><div class="row" style="margin-top:9px"><button class="btn ghost" style="flex:1" data-act="quick-speaking">🎤 口语练习</button><button class="btn ghost" style="flex:1" data-act="quick-mistakes">📕 复习错题</button></div><div class="row" style="margin-top:9px"><button class="btn ghost wide" data-act="quick-checkin">📅 每日打卡</button></div></div>';
+  h+='<div class="card"><div class="card-title">🎯 今日进度 <span class="more">'+state.daily.date+'</span></div>'+goalBar('打字练习',state.daily.words,20)+goalBar('口语练习',state.daily.speaks,5)+'</div>';
   return h;
 }
 document.getElementById('tabs').addEventListener('click',function(e){var t=e.target.closest('.tab');if(!t)return;view=t.dataset.tab;if(view==='typing')typingKey='';if(view!=='mistakes'&&quiz)quiz.answered=false;render(true)});
