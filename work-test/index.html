@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff5f8">
+<title>这B班值不值</title>
+<style>
+  :root{
+    --rose:#c96a86; --rose-deep:#a9506f; --rose-soft:#f7e4ec; --rose-line:#ecb9cc;
+    --ink:#2c2a33; --sub:#6d6874; --muted:#a29ba7; --line:#eee7eb;
+    --mint:#e7f7f2; --mint-ink:#3f8a76; --amber:#fff5e2; --amber-ink:#b98635;
+    --blue:#4a90e2; --green:#35b393; --purple:#7c6ee0; --white:#fff;
+    --shadow:0 10px 34px rgba(180,105,135,.09);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:#f6eef2;
+    font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  button,input{font-family:inherit;font-size:inherit;color:inherit}
+  button{cursor:pointer;border:0;background:none}
+  .app{
+    max-width:520px; min-height:100vh; margin:0 auto; position:relative; overflow:hidden;
+    background:linear-gradient(180deg,#fff9fb 0%,#fdf0f5 46%,#fbe9f1 100%);
+    box-shadow:0 0 60px rgba(120,70,95,.08);
+  }
+  .view{padding:16px 18px 128px; animation:fadeUp .34s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* 封面 */
+  .brand-row{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 14px}
+  .brand-left{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px}
+  .mini-badge{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#d97c98,#b55877);color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:800;letter-spacing:0;white-space:nowrap;box-shadow:0 4px 12px rgba(190,90,125,.25)}
+  .hero{text-align:center;padding:10px 0 4px}
+  .hero-orb{
+    width:104px;height:104px;border-radius:50%;margin:0 auto 20px;
+    background:radial-gradient(circle at 32% 28%,#e394ac,#c46383 68%,#b65475);
+    color:#fff;display:grid;place-items:center;font-size:38px;font-weight:800;letter-spacing:-1px;line-height:1;
+    box-shadow:0 16px 34px rgba(193,96,132,.28),inset 0 2px 6px rgba(255,255,255,.3);
+    animation:float 3.8s ease-in-out infinite; user-select:none; cursor:pointer;
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .hero h1{font-size:28px;line-height:1.25;margin:0 0 12px;letter-spacing:.5px}
+  .hero .lead{font-size:13px;color:var(--sub);margin:0 0 10px}
+  .hero .desc{font-size:12.5px;color:var(--muted);margin:0 auto;max-width:340px;line-height:1.85}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 22px}
+  .chip{background:rgba(255,255,255,.82);border:1px solid #f0dbe4;border-radius:999px;padding:7px 13px;font-size:11.5px;color:#8b7582;box-shadow:0 2px 8px rgba(180,110,140,.05)}
+  .cover-card{background:rgba(255,255,255,.82);border:1px solid rgba(240,222,230,.9);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .cover-item{display:flex;align-items:center;gap:13px;padding:17px 18px}
+  .cover-item+.cover-item{border-top:1px dashed #efe3e9}
+  .num-badge{width:32px;height:32px;flex:none;border-radius:50%;background:linear-gradient(145deg,#d77b98,#bd5b7c);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+  .cover-item h3{margin:0 0 3px;font-size:14.5px}
+  .cover-item p{margin:0;font-size:11.5px;color:var(--muted);line-height:1.6}
+  .start-btn{width:100%;height:52px;border-radius:14px;margin-top:18px;color:#fff;font-size:16px;font-weight:700;letter-spacing:1px;background:linear-gradient(100deg,#d3849f,#c26585);box-shadow:0 10px 24px rgba(191,96,131,.25);transition:transform .16s,filter .16s}
+  .start-btn:active{transform:scale(.98);filter:brightness(1.05)}
+  .foot-note{text-align:center;font-size:11px;color:#b2a5ad;margin:14px 0 8px;line-height:1.8}
+  .resume-link{display:inline-block;margin-top:8px;color:var(--rose-deep);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+
+  /* 步骤 */
+  .step-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 12px}
+  .step-head .brand-left{font-size:15px}
+  .step-count{font-size:11px;color:var(--muted)}
+  .tabs{display:flex;border-bottom:2px solid #f1e2e9;margin-bottom:16px}
+  .tab{flex:1;text-align:center;padding:8px 0 10px;font-size:12px;color:#a89aa4;position:relative;white-space:nowrap}
+  .tab.on{color:var(--rose-deep);font-weight:800}
+  .tab.done{color:#b9829b}
+  .tab:after{content:"";position:absolute;left:var(--l,12%);right:var(--r,12%);bottom:-2px;height:2px;background:transparent}
+  .tab.done:after{background:#e6a9bf}
+  .tab.on:after{background:var(--rose-deep)}
+  .q-card{background:rgba(255,255,255,.84);border:1px solid rgba(240,222,230,.9);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .q-card-head{display:flex;align-items:center;gap:11px;padding:15px 17px;border-bottom:1px dashed #eee2e8;background:linear-gradient(90deg,rgba(255,244,248,.9),rgba(255,255,255,.4))}
+  .letter-badge{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#dc83a0,#bd5b7c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+  .q-card-head b{font-size:15px}
+  .q-card-head span:not(.letter-badge){margin-left:auto;font-size:11px;color:var(--muted)}
+  .q-body{padding:6px 17px 18px}
+  .q-block{padding:15px 0;border-bottom:1px dashed #f0e6eb}
+  .q-block:last-child{border-bottom:0}
+  .q-label{font-size:13.5px;font-weight:700;margin-bottom:3px}
+  .q-hint{font-size:11px;color:var(--muted);margin:0 0 10px}
+  .q-label-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .q-label-row .q-label{margin:0}
+  .q-label-row .q-hint{margin:0}
+  .opt{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;
+    background:rgba(255,255,255,.75);border:1px solid #e9dde4;border-radius:12px;
+    padding:11px 14px;margin-top:8px;font-size:13px;transition:.18s;
+  }
+  .opt:hover{border-color:var(--rose-line)}
+  .opt.selected{background:#fdf0f5;border-color:var(--rose);box-shadow:0 4px 12px rgba(200,105,140,.12)}
+  .opt.selected .opt-label{color:var(--rose-deep);font-weight:700}
+  .opt:active{transform:scale(.99)}
+  .opt-label{position:relative;padding-left:0}
+  .opt.selected .opt-label:before{content:"✓";color:var(--rose);font-weight:800;margin-right:7px}
+  .opt-hint{font-size:11px;color:#b0a2ad;white-space:nowrap}
+  .opt.selected .opt-hint{color:#c48ba4}
+  .num-wrap{display:flex;align-items:center;border:1px solid #e9dde4;border-radius:12px;background:rgba(255,255,255,.8);padding:0 14px;transition:.18s}
+  .num-wrap:focus-within{border-color:var(--rose);box-shadow:0 4px 12px rgba(200,105,140,.1)}
+  .num-wrap .unit{font-size:13px;color:#9d8d98}
+  .num-wrap input{flex:1;width:100%;border:0;outline:0;background:transparent;padding:12px 8px;font-size:14px}
+  .num-wrap input::placeholder{color:#c3b8c0}
+  .miss{animation:shake .38s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+  /* 底部操作栏 */
+  .dock{
+    position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:25;
+    padding:10px 18px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(253,240,245,0),rgba(253,240,245,.95) 28%,#fbeaf1 100%);
+    display:flex;gap:11px;align-items:center;
+  }
+  .dock .btn{flex:1;height:48px;border-radius:13px;font-size:14px;font-weight:700;transition:.16s}
+  .btn.ghost{background:#e7f6f2;color:#67998b}
+  .btn.ghost:disabled{opacity:.55;cursor:not-allowed}
+  .btn.primary{background:linear-gradient(100deg,#d3849f,#c26585);color:#fff;box-shadow:0 8px 20px rgba(191,96,131,.22)}
+  .btn:active:not(:disabled){transform:scale(.98)}
+  /* 报告 */
+  .report-head-card{background:rgba(255,255,255,.86);border:1px solid rgba(240,222,230,.9);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:14px}
+  .report-strip{background:linear-gradient(100deg,#a95876,#c27995);color:#fff;padding:12px 17px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:700}
+  .score-area{text-align:center;padding:22px 16px 18px}
+  .score-pill{display:inline-block;background:var(--blue);color:#fff;border-radius:999px;padding:7px 22px;font-size:16px;font-weight:800;box-shadow:0 6px 18px rgba(74,144,226,.28);animation:pop .5s cubic-bezier(.2,1.5,.4,1) both}
+  @keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+  .score-num{font-size:62px;line-height:1.15;font-weight:800;color:var(--blue);letter-spacing:-1px;margin:8px 0 0}
+  .score-unit{font-size:14px;color:var(--sub);font-weight:600;margin-left:2px}
+  .score-range{font-size:11px;color:var(--muted);margin-top:2px}
+  .score-desc{font-size:13.5px;color:var(--blue);font-weight:600;line-height:1.9;margin:16px 4px 20px;text-align:left}
+  .gauge{position:relative;margin:0 4px}
+  .gauge-bar{height:9px;border-radius:99px;background:linear-gradient(90deg,#e05a5a,#e8874f,#e8b64c,#4a90e2,#37b39b,#2fa98b,#7c6ee0)}
+  .gauge-mark{position:absolute;top:-7px;width:5px;height:23px;border-radius:4px;background:#fff;border:2px solid var(--blue);box-shadow:0 2px 6px rgba(0,0,0,.15);left:0;transition:left 1s cubic-bezier(.2,.8,.2,1)}
+  .gauge-mark:after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:var(--blue)}
+  .gauge-labels{display:flex;justify-content:space-between;font-size:9.5px;color:#a99ca7;margin-top:10px}
+  .gauge-labels div{text-align:center;flex:1}
+  .chart-card{background:rgba(255,255,255,.88);border:1px solid rgba(240,222,230,.9);border-radius:18px;padding:17px 16px;box-shadow:var(--shadow);margin-bottom:14px}
+  .chart-card h2{font-size:15px;margin:0 0 4px}
+  .chart-card .sub{font-size:11px;color:var(--muted);margin:0 0 6px}
+  .chart-card svg{display:block;width:100%;height:auto;overflow:visible}
+  .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin-top:6px;font-size:10.5px;color:var(--sub)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .radar-grid{fill:none;stroke:#eadfe5;stroke-width:1}
+  .radar-axis{stroke:#eadfe5;stroke-width:1}
+  .radar-data{fill:rgba(201,106,134,.25);stroke:var(--rose);stroke-width:2;transform-origin:160px 126px;animation:grow .8s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes grow{from{transform:scale(.05);opacity:0}to{transform:scale(1);opacity:1}}
+  .radar-label{font-size:10px;fill:#7d717c}
+  .radar-val{font-size:10px;fill:var(--rose-deep);font-weight:700}
+  .bar{transform-origin:center bottom;animation:barUp .7s cubic-bezier(.2,.9,.3,1) both}
+  @keyframes barUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .grid-line{stroke:#eee6eb;stroke-width:1;stroke-dasharray:3 4}
+  .bar-label{font-size:11px;fill:#726873}
+  .bar-value{font-size:10.5px;fill:#5c525d;font-weight:700}
+  .donut-seg{fill:none;stroke-width:29;transition:stroke-dasharray 1s ease,opacity .2s;cursor:pointer}
+  .donut-seg:hover{opacity:.78}
+  .donut-center{font-size:21px;font-weight:800;fill:#4a434e}
+  .donut-center-sub{font-size:10px;fill:#a397a2}
+  .review-card{border-radius:14px;padding:13px 15px;margin-top:10px;border:1px solid}
+  .review-card.good{background:#f2fbf7;border-color:#d6f0e6}
+  .review-card.mid{background:#fffaf0;border-color:#f5e8c9}
+  .review-card.warn{background:#fff4f6;border-color:#f3dbe2}
+  .review-tag{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:7px}
+  .good .review-tag{background:#dff3e9;color:#3d8d75}
+  .mid .review-tag{background:#f8ebcb;color:#a9792c}
+  .warn .review-tag{background:#f8dfe6;color:#b95a78}
+  .review-card p{margin:0;font-size:12.5px;color:#7a707a;line-height:1.85}
+  .advice{background:linear-gradient(135deg,#f3f9fb,#fdf7fa);border:1px solid #e5eef2;border-radius:18px;padding:17px;margin-bottom:14px}
+  .advice h2{margin:0 0 10px;font-size:15px}
+  .advice p{margin:0;font-size:12.5px;color:#6e6a74;line-height:1.9;background:rgba(255,255,255,.75);border:1px solid #eee5e9;border-radius:12px;padding:13px}
+  .report-actions{display:flex;gap:10px;margin:0 0 12px}
+  .report-actions .btn{flex:1 1 0;min-width:0;padding:0 4px;height:44px;font-size:12.5px;border-radius:12px;font-weight:600;transition:transform .16s,background .16s}
+  .report-actions .btn:active{transform:scale(.97)}
+  .report-actions .btn.primary{height:50px;font-size:14px;border-radius:14px;letter-spacing:.5px}
+  .report-actions .btn.line{background:rgba(255,255,255,.86);color:var(--rose-deep);border:1px solid var(--rose-line)}
+  .report-actions .btn.line:hover{background:#fdf0f5}
+  .formula{text-align:center;font-size:10.5px;color:#b2a5ad;line-height:2;margin:16px 4px 6px}
+
+  /* 浮层 */
+  .toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,12px);z-index:80;background:rgba(49,42,49,.92);color:#fff;padding:10px 18px;border-radius:12px;font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;max-width:82%;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .tip{position:fixed;z-index:90;background:rgba(50,43,50,.94);color:#fff;font-size:11px;padding:7px 10px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap;transform:translate(-50%,-130%)}
+  .tip.show{opacity:1}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+  .piece{position:absolute;top:-20px;width:8px;height:12px;border-radius:2px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+  @media (max-width:380px){.hero h1{font-size:25px}.score-num{font-size:54px}.view{padding-left:14px;padding-right:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="view" id="view"></main>
+  <div class="dock" id="dock"></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="tip" id="tip"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+(function(){
+'use strict';
+var $ = function(s){return document.querySelector(s)};
+var view=$('#view'), dock=$('#dock'), toastEl=$('#toast'), tipEl=$('#tip');
+var KEY='workValueIndex_v1';
+var state={page:'cover',step:0,answers:{},result:null};
+var saved=null;
+try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){saved=null}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify({answers:state.answers,result:state.result}))}catch(e){}}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function r2(v){return Math.round(v*100)/100}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){toastEl.classList.remove('show')},2100)}
+function beep(){}
+
+var CITY=[
+ {v:'t1',label:'一线城市',hint:'北上广深',base:62},
+ {v:'new',label:'新一线 · 二线',hint:'杭蓉汉苏…',base:50},
+ {v:'t3',label:'三线及以下',hint:'县城也算',base:40},
+ {v:'global',label:'海外 · 跨国',hint:'已折算 RMB',base:82}
+];
+var RHYTHM=[
+ {v:'rest',label:'双休',hint:'月计 21.75 天',days:21.75},
+ {v:'alt',label:'大小周',hint:'月计 24 天',days:24},
+ {v:'single',label:'单休 · 无休',hint:'月计 26 天',days:26}
+];
+var ENV=[
+ {v:'factory',label:'偏僻工厂 · 工地',hint:'环境待改善',s:35},
+ {v:'normal',label:'普通环境',hint:'不功不过',s:62},
+ {v:'cbd',label:'CBD 写字楼',hint:'装点门面',s:82},
+ {v:'home',label:'居家办公',hint:'梦中情班',s:95}
+];
+var LEADER=[
+ {v:'story',label:'目标多变型',hint:'方向常调整',s:32},
+ {v:'plain',label:'普通协作型',hint:'无功无过',s:62},
+ {v:'mentor',label:'靠谱 · 愿意带',hint:'偶尔请客',s:86},
+ {v:'close',label:'默契搭档型',hint:'沟通顺畅',s:100}
+];
+var TEAM=[
+ {v:'cold',label:'协作边界模糊',hint:'配合费心',s:30},
+ {v:'stranger',label:'萍水相逢',hint:'点头之交',s:62},
+ {v:'kind',label:'和和气气',hint:'其乐融融',s:86},
+ {v:'friend',label:'私交不错',hint:'饭搭子',s:100}
+];
+var BENEFIT=[
+ {v:'shuttle',label:'班车 / 通勤补贴'},
+ {v:'meal',label:'食堂 / 餐补'},
+ {v:'tea',label:'下午茶 · 健身空间'},
+ {v:'none',label:'福利？待提升'}
+];
+var GROWTH=[
+ {v:'repeat',label:'重复劳动',hint:'新内容较少',s:25},
+ {v:'steady',label:'按部就班',hint:'偶尔有新挑战',s:62},
+ {v:'core',label:'核心项目',hint:'成长速度较快',s:95}
+];
+var EDU=[{v:'college',label:'专科及以下',s:45},{v:'bachelor',label:'本科',s:66},{v:'master',label:'硕士',s:83},{v:'phd',label:'博士',s:95}];
+var SCHOOL=[
+ {v:'normal',label:'二本三本',hint:'重在参与',s:45},
+ {v:'double',label:'双非一本',hint:'稳步积累',s:62},
+ {v:'qs',label:'211 · QS100',hint:'有点东西',s:82},
+ {v:'top',label:'985 · QS50',hint:'亮眼背景',s:96}
+];
+var YEARS=[
+ {v:'new',label:'应届生',s:35},{v:'y1',label:'1-3 年',s:52},{v:'y3',label:'3-5 年',s:66},
+ {v:'y5',label:'5-8 年',s:82},{v:'y8',label:'8 年以上',s:92}
+];
+var COMPANY=[
+ {v:'private',label:'私企 · 快节奏',hint:'节奏紧凑',s:55},
+ {v:'state',label:'国企',hint:'',s:82},
+ {v:'foreign',label:'外企',hint:'',s:78},
+ {v:'public',label:'体制内',hint:'',s:90},
+ {v:'outsourcing',label:'派遣 · 外包',hint:'灵活协作',s:40},
+ {v:'freelance',label:'自由职业',hint:'自己掌舵',s:66}
+];
+var MOAT=[
+ {v:'u',label:'随插随拔的 U 盘',hint:'可替代性高',s:30},
+ {v:'wall',label:'承上启下的承重墙',hint:'团队依赖',s:66},
+ {v:'key',label:'掌握关键资源',hint:'影响力较大',s:92}
+];
+var HOME=[{v:'away',label:'异地打拼',hint:'租房支出较多',s:60},{v:'local',label:'家乡工作',hint:'有家有饭',s:90}];
+
+var STEPS=[
+ {letter:'A',title:'生存数据',tip:'你的时间成本账',groups:[
+   {key:'city',label:'所在城市等级',hint:'',type:'single',opts:CITY},
+   {key:'salary',label:'税前年薪总包（含年终奖）',hint:'填你实际拿到的税前总额',type:'number',placeholder:'例如 250000',unit:'¥'},
+   {key:'rhythm',label:'每周工作节奏',hint:'',type:'single',opts:RHYTHM},
+   {key:'hours',label:'日均工时（小时，含隐形加班）',hint:'从打卡到打卡',type:'number',placeholder:'例如 9.5',unit:'h/天'},
+   {key:'commute',label:'往返通勤（小时/天）',hint:'家与公司来回的总时间',type:'number',placeholder:'例如 2',unit:'h/天'},
+   {key:'rest',label:'日均摸鱼（小时/天）',hint:'带薪发呆也算收入',type:'number',placeholder:'例如 1',unit:'h/天'}
+ ]},
+ {letter:'B',title:'环境关系',tip:'你的环境账',groups:[
+   {key:'env',label:'工作环境',hint:'',type:'single',opts:ENV},
+   {key:'leader',label:'你的直属领导',hint:'',type:'single',opts:LEADER},
+   {key:'team',label:'同事氛围',hint:'',type:'single',opts:TEAM},
+   {key:'benefit',label:'福利待遇',hint:'可多选',type:'multi',opts:BENEFIT},
+   {key:'growth',label:'这份工作的成长空间',hint:'',type:'single',opts:GROWTH}
+ ]},
+ {letter:'C',title:'个人资本',tip:'你的身价账',groups:[
+   {key:'edu',label:'学历水平',hint:'',type:'single',opts:EDU},
+   {key:'school',label:'学校类型',hint:'',type:'single',opts:SCHOOL},
+   {key:'years',label:'工作年限',hint:'',type:'single',opts:YEARS},
+   {key:'company',label:'企业性质',hint:'',type:'single',opts:COMPANY},
+   {key:'moat',label:'你的独特优势（护城河）',hint:'',type:'single',opts:MOAT},
+   {key:'home',label:'是否在家乡工作',hint:'',type:'single',opts:HOME}
+ ]}
+];
+
+function optHTML(key,o,multi){
+  var sel=multi?(state.answers[key]||[]).indexOf(o.v)>=0:state.answers[key]===o.v;
+  return '<button type="button" class="opt'+(sel?' selected':'')+'" data-key="'+key+'" data-val="'+o.v+'" data-multi="'+(multi?1:0)+'" aria-pressed="'+sel+'"><span class="opt-label">'+esc(o.label)+'</span>'+(o.hint?'<span class="opt-hint">'+esc(o.hint)+'</span>':'')+'</button>';
+}
+function groupHTML(g){
+  var h='<div class="q-block" data-field="'+g.key+'"><div class="q-label-row"><div class="q-label">'+g.label+'</div>'+(g.hint?'<div class="q-hint">'+g.hint+'</div>':'')+'</div>';
+  if(g.type==='number'){
+    h+='<div class="num-wrap">'+(g.unit==='¥'?'<span class="unit">¥</span>':'')+'<input type="number" inputmode="decimal" min="0" data-key="'+g.key+'" placeholder="'+g.placeholder+'" value="'+esc(state.answers[g.key]||'')+'">'+(g.unit!=='¥'?'<span class="unit">'+g.unit+'</span>':'')+'</div>';
+  }else{
+    h+=g.opts.map(function(o){return optHTML(g.key,o,g.type==='multi')}).join('');
+  }
+  return h+'</div>';
+}
+
+function renderCover(){
+  state.page='cover';
+  dock.style.display='none';
+  var h='<div class="brand-row"><div class="brand-left"><span class="mini-badge">B班</span>这B班值不值</div></div>';
+  h+='<div class="hero"><div class="hero-orb" id="orb">B班</div><h1>这B班值不值</h1><p class="lead">你的班，到底值多少钱？</p><p class="desc">把工资、工时、通勤、摸鱼、领导与同事全部摆上秤，认真（且有点扎心）地称一称。</p></div>';
+  h+='<div class="chips"><span class="chip">⏱ 约 2 分钟</span><span class="chip">🎈 结果仅供娱乐</span></div>';
+  h+='<div class="cover-card">';
+  var intro=[
+   ['1','生存数据','城市、年薪、工时、通勤、摸鱼——你的时间成本账'],
+   ['2','环境与关系','工位、领导、同事、福利、成长空间——你的环境账'],
+   ['3','个人资本','学历、年限、护城河——你的身价账']
+  ];
+  h+=intro.map(function(x){return '<div class="cover-item"><span class="num-badge">'+x[0]+'</span><div><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div></div>'}).join('');
+  h+='</div><button class="start-btn" id="startBtn">开始测算</button>';
+  h+='<div class="foot-note">结果仅供娱乐 · 不构成职业决策建议<br>';
+  if(saved&&saved.result)h+='<button class="resume-link" id="resumeBtn">查看上次生成的报告 →</button>';
+  h+='</div>';
+  view.innerHTML=h;
+  $('#startBtn').addEventListener('click',function(){beep(720);goStep(0)});
+  if(saved&&saved.result)$('#resumeBtn').addEventListener('click',function(){state.result=saved.result;state.answers=saved.answers||{};renderReport()});
+  var clicks=0;
+  $('#orb').addEventListener('click',function(){clicks++;beep(500+clicks*60);if(clicks>=5){toast('别戳啦，开始测一测吧 ✨');clicks=0}});
+}
+
+function goStep(i){state.page='step';state.step=i;renderStep();window.scrollTo({top:0,behavior:'smooth'})}
+function renderStep(){
+  var s=STEPS[state.step];
+  dock.style.display='flex';
+  var h='<div class="step-head"><div class="brand-left"><span class="mini-badge">B班</span>这B班值不值</div><div class="step-count">第 '+(state.step+1)+' 步 / 共 3 步</div></div>';
+  h+='<div class="tabs">'+STEPS.map(function(x,i){
+    var cls=i===state.step?'on':(i<state.step?'done':'');
+    var st=i<=state.step?(' style="--l:'+(i===0?'12%':'0')+';--r:'+(i===state.step?'12%':'0')+'"'):'';
+    return '<button class="tab '+cls+'" data-go="'+i+'"'+st+'>'+x.title+'</button>';
+  }).join('')+'</div>';
+  h+='<div class="q-card"><div class="q-card-head"><span class="letter-badge">'+s.letter+'</span><b>'+s.title+'</b><span>'+s.tip+'</span></div><div class="q-body">'+s.groups.map(groupHTML).join('')+'</div></div>';
+  view.innerHTML=h;
+  dock.innerHTML='<button class="btn ghost" id="prevBtn"'+(state.step===0?' disabled':'')+'>上一步</button><button class="btn primary" id="nextBtn">'+(state.step===2?'生成测评报告':'下一步：'+STEPS[state.step+1].title)+'</button>';
+  $('#prevBtn').addEventListener('click',function(){beep(480);goStep(state.step-1)});
+  $('#nextBtn').addEventListener('click',next);
+  Array.prototype.forEach.call(view.querySelectorAll('.tab'),function(t){t.addEventListener('click',function(){var i=+t.dataset.go;if(i<=state.step){beep(520);goStep(i)}})});
+}
+function next(){
+  var missing=[]; var s=STEPS[state.step];
+  s.groups.forEach(function(g){
+    var v=state.answers[g.key];
+    if(g.type==='multi'){if(!v||!v.length)missing.push(g.key)}
+    else if(g.type==='number'){
+      var n=parseFloat(v);
+      if(v===''||v===undefined||isNaN(n)||n<0||(g.key==='salary'&&n<=0)||(g.key==='hours'&&n<=0))missing.push(g.key);
+    }else if(!v)missing.push(g.key);
+  });
+  if(missing.length){
+    var first=view.querySelector('[data-field="'+missing[0]+'"]');
+    if(first){first.classList.add('miss');first.scrollIntoView({behavior:'smooth',block:'center'})}
+    toast(missing.length>1?'还有 '+missing.length+' 项没填哦～':'还有一项没填哦～');
+    beep(300);return;
+  }
+  beep(700);
+  if(state.step<2){goStep(state.step+1)}else{state.result=compute(state.answers);save();renderReport();window.scrollTo({top:0,behavior:'smooth'});if(state.result.index>=3.2)confetti()}
+}
+
+view.addEventListener('click',function(e){
+  var opt=e.target.closest('.opt'); if(!opt)return;
+  var key=opt.dataset.key,val=opt.dataset.val,multi=opt.dataset.multi==='1';
+  if(multi){
+    var arr=state.answers[key]||[];
+    if(opt.dataset.val==='none'){
+      arr=arr.indexOf('none')>=0?[]:['none'];
+    }else{
+      arr=arr.filter(function(x){return x!=='none'});
+      var i=arr.indexOf(val); if(i>=0)arr.splice(i,1);else arr.push(val);
+    }
+    state.answers[key]=arr;
+    var box=opt.closest('.q-block');
+    Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+      var on=arr.indexOf(b.dataset.val)>=0;
+      b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on);
+    });
+  }else{
+    state.answers[key]=val;
+    var box2=opt.closest('.q-block');
+    Array.prototype.forEach.call(box2.querySelectorAll('.opt'),function(b){
+      var on=b===opt;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',on);
+    });
+  }
+  opt.closest('.q-block').classList.remove('miss');
+  beep(560);save();
+});
+view.addEventListener('input',function(e){
+  if(e.target.tagName==='INPUT'&&e.target.dataset.key){state.answers[e.target.dataset.key]=e.target.value;e.target.closest('.q-block').classList.remove('miss');save()}
+});
+
+function val(arr,key){var o=arr.find(function(x){return x.v===key});return o||arr[0]}
+function compute(a){
+  var city=val(CITY,a.city),rhythm=val(RHYTHM,a.rhythm);
+  var yearDays=rhythm.days*12, salary=parseFloat(a.salary),hours=parseFloat(a.hours),commute=parseFloat(a.commute),rest=parseFloat(a.rest);
+  var nominal=salary/(yearDays*hours), real=salary/(yearDays*(hours+commute)), corrected=salary/(yearDays*Math.max(1,hours+commute-rest));
+  var env=val(ENV,a.env),leader=val(LEADER,a.leader),team=val(TEAM,a.team),growth=val(GROWTH,a.growth);
+  var edu=val(EDU,a.edu),school=val(SCHOOL,a.school),years=val(YEARS,a.years),company=val(COMPANY,a.company),moat=val(MOAT,a.moat),homeVal=val(HOME,a.home);
+  var benefits=a.benefit||[];
+  var benefitScore=35+benefits.filter(function(x){return x!=='none'}).length*22-(benefits.indexOf('none')>=0?15:0);
+  benefitScore=clamp(benefitScore,15,100);
+  var wage=clamp(Math.round(real/city.base*70),5,100);
+  var commuteScore=clamp(Math.round(100-commute*15),5,100);
+  var relation=clamp(Math.round(env.s*.3+leader.s*.4+team.s*.3+(benefitScore-50)*.08),5,100);
+  var growthScore=clamp(Math.round(growth.s+(edu.s-60)*.08),5,100);
+  var price=clamp(Math.round(edu.s*.2+school.s*.2+years.s*.2+company.s*.15+moat.s*.25),5,100);
+  var index=r2((real/city.base)*(0.6+relation/100*0.7)*(0.7+growthScore/100*0.6)*(0.7+price/100*0.6));
+  index=clamp(index,0,4.6);
+  return {
+    index:index,nominal:nominal,real:real,corrected:corrected,yearDays:yearDays,hours:hours,commute:commute,rest:rest,
+    salary:salary,city:city,home:homeVal,env:env,leader:leader,team:team,growth:growth,benefit:benefitScore,
+    edu:edu,school:school,years:years,company:company,moat:moat,
+    dims:[{label:'时薪含金量',v:wage},{label:'通勤舒适度',v:commuteScore},{label:'关系环境',v:relation},{label:'成长潜力',v:growthScore},{label:'身价议价权',v:price}]
+  };
+}
+var BANDS=[
+ {max:.6,label:'想歇歇',color:'#e05a5a',desc:'这份工作目前让你有些疲惫。先把节奏放慢一点，照顾好自己的状态最重要。'},
+ {max:1,label:'有点累',color:'#e8874f',desc:'投入和回报之间还有些落差。可以梳理一下时间都花在了哪里，给生活留一点空间。'},
+ {max:1.8,label:'一般般',color:'#d3a53f',desc:'这份工作平平淡淡，没有太多惊喜，也没有太多失望。稳住节奏，慢慢找自己的方向。'},
+ {max:2.5,label:'还不错',color:'#4a90e2',desc:'这份工作带来了不少成就感，整体是一份令人满意的选择，值得继续经营。'},
+ {max:3.2,label:'挺舒服',color:'#37b39b',desc:'时间、关系和成长都比较合拍，工作体验不错，也更有余力安排自己的生活。'},
+ {max:4,label:'很自在',color:'#2fa98b',desc:'各方面都比较舒展，你在这份工作里有不错的掌控感和成长空间。'},
+ {max:99,label:'非常理想',color:'#7c6ee0',desc:'难得的合拍组合：付出有回响，生活有留白。好好享受当下的节奏吧。'}
+];
+function band(i){return BANDS.find(function(b){return i<b.max})||BANDS[BANDS.length-1]}
+function gaugePos(v){
+  var stops=[0,.6,1,1.8,2.5,3.2,4],pos=[0,14,28,44,60,78,100];
+  if(v>=4)return 100;
+  for(var i=0;i<stops.length-1;i++){if(v<=stops[i+1]){var t=(v-stops[i])/(stops[i+1]-stops[i]);return pos[i]+t*(pos[i+1]-pos[i])}}
+  return 100;
+}
+function lod(s){return s>=80?'good':(s>=55?'mid':'warn')}
+function buildReviews(m){
+  var r=[];
+  function add(tag,level,text){r.push({tag:tag,level:level,text:text})}
+  var real=m.real;
+  add('时薪水平',real>=85?'good':(real>=50?'mid':'warn'),'你的真实时薪 '+r2(real)+' 元/小时，'+(real>=85?'处于较高水平，日常安排更有余量。':real>=50?'处于中等水平，收支安排比较平稳。':'还有提升空间，可以先看看时间都花在哪里。'));
+  add('通勤情况',m.commute<=1?'good':(m.commute<=2?'mid':'warn'),m.commute<=1?'通勤时间较短，路上不会占用太多精力。':m.commute<=2?'通勤时间适中，可以利用这段路听听书或放松一下。':'通勤时间偏长，建议给自己安排一些路上的小确幸。');
+  add('城市生存',m.city.base>=62?'mid':(m.city.base>=50?'mid':'good'),m.city.base>=62?'生活成本较高，但机会和平台也更多，适合正在积累的阶段。':m.city.base>=50?'生活成本与机会相对均衡，节奏比较适合长期安排。':'生活节奏更舒展，日常开销压力相对小一些。');
+  add('家乡与否',m.home.v==='local'?'good':'mid',m.home.v==='local'?'在家乡工作，生活半径熟悉，也方便照顾家人。':'在外打拼，记得按时吃饭休息，照顾好自己。');
+  add('办公环境',lod(m.env.s),m.env.s>=82?'办公环境不错，能让你更投入地进入状态。':m.env.s>=55?'工作环境舒适适中，能满足日常需求。':'环境还有改善空间，可以用小布置提升舒适感。');
+  add('领导关系',lod(m.leader.s),m.leader.s>=85?'和领导沟通顺畅，遇到事有人带，工作推进更从容。':m.leader.s>=55?'你和领导各司其职，关系普通但稳定可靠。':'目标变动较多，建议把关键事项记录下来对齐。');
+  add('同事氛围',lod(m.team.s),m.team.s>=82?'团队氛围友善，同事之间互相支持，协作更愉快。':m.team.s>=55?'同事关系平静，保持礼貌的距离也挺舒服。':'协作成本略高，明确边界会让彼此轻松一些。');
+  add('工作强度',m.hours<=8?'good':(m.hours<=10?'mid':'warn'),m.hours<=8?'工作强度适中，有足够时间照顾个人生活。':m.hours<=10?'节奏偏紧凑，注意给自己安排放松的缝隙。':'投入时间较长，记得留一点完全属于自己的时间。');
+  add('休息与摸鱼',m.rest>=1.5?'good':(m.rest>=.5?'mid':'warn'),m.rest>=1.5?'有充足的放松回血时间，有助于恢复精力。':m.rest>=.5?'有少量喘息时间，见缝插针地放松一下吧。':'连轴转的时间偏多，试试给自己留十分钟发呆。');
+  add('福利情况',lod(m.benefit),m.benefit>=75?'福利比较贴心，日常小细节都有被照顾到。':m.benefit>=45?'福利处于常规水平，基本需求能满足。':'福利还有提升空间，可以关注一下周边的便利资源。');
+  add('学历加成',lod(m.edu.s),m.edu.s>=82?'学历背景为职业发展打下不错基础，选择面更宽。':m.edu.s>=55?'学历是你的稳定底色，结合实际经验会更有底气。':'学历不是单一标尺，持续积累经验同样有分量。');
+  add('经验积累',lod(m.years.s),m.years.s>=82?'经验积累比较扎实，对行业和自己的优势更清楚。':m.years.s>=55?'几年的经验让你更了解行业，发展正稳步向上。':'现在正是积累期，把每个任务当成新的练习。');
+  add('企业性质',lod(m.company.s),m.company.s>=80?'当前组织稳定性较高，可以更从容地规划未来。':m.company.s>=55?'组织节奏与你的适配度不错，保持观察和调整。':'节奏较快或较灵活，注意给自己留出安全边界。');
+  add('护城河',lod(m.moat.s),m.moat.s>=85?'你掌握关键资源，在团队里有较强的影响力。':m.moat.s>=55?'你是承上启下的角色，掌握流程或资源，议价权在手。':'可替代性偏高，可以深耕一项别人不容易复制的技能。');
+  add('成长空间',lod(m.growth.s),m.growth.s>=85?'能接触到核心项目，能力成长比较明显。':m.growth.s>=55?'工作按部就班，偶尔有新挑战，抓住每次新任务。':'重复度较高，可以主动给自己加一点新课题。');
+  return r;
+}
+function radarPt(i,ratio){var ang=-Math.PI/2+i*2*Math.PI/5;return [160+Math.cos(ang)*92*ratio,126+Math.sin(ang)*92*ratio]}
+function radarSVG(dims){
+  var h='<svg viewBox="0 0 320 260" role="img" aria-label="五维含金量雷达图">';
+  [.2,.4,.6,.8,1].forEach(function(t){
+    var pts=[];for(var i=0;i<5;i++)pts.push(radarPt(i,t).map(function(n){return n.toFixed(1)}).join(','));
+    h+='<polygon class="radar-grid" points="'+pts.join(' ')+'"/>';
+  });
+  for(var i=0;i<5;i++){var p=radarPt(i,1);h+='<line class="radar-axis" x1="160" y1="126" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'"/>'}
+  var data=dims.map(function(d,i){return radarPt(i,d.v/100).map(function(n){return n.toFixed(1)}).join(',')}).join(' ');
+  h+='<polygon class="radar-data" points="'+data+'"/>';
+  dims.forEach(function(d,i){
+    var p=radarPt(i,d.v/100);h+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.5" fill="#fff" stroke="#c96a86" stroke-width="2"/>';
+    var lp=radarPt(i,1.27),anchor=Math.abs(lp[0]-160)<12?'middle':(lp[0]>160?'start':'end');
+    h+='<text class="radar-label" x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+3).toFixed(1)+'" text-anchor="'+anchor+'">'+d.label+'</text>';
+    h+='<text class="radar-val" x="'+lp[0].toFixed(1)+'" y="'+(lp[1]+15).toFixed(1)+'" text-anchor="'+anchor+'">'+d.v+'</text>';
+  });
+  return h+'</svg>';
+}
+function barsSVG(m){
+  var vals=[r2(m.nominal),r2(m.real),r2(m.corrected)],names=['名义时薪','真实时薪','校正时薪'];
+  var max=Math.ceil(Math.max.apply(null,vals)/20)*20||100;
+  var h='<svg viewBox="0 0 320 230" role="img" aria-label="时薪三重拆解柱状图">';
+  for(var g=0;g<=4;g++){
+    var y=180-g*37.5;
+    h+='<line class="grid-line" x1="34" y1="'+y+'" x2="306" y2="'+y+'"/>';
+    h+='<text x="30" y="'+(y+3)+'" text-anchor="end" font-size="9" fill="#a99ca7">¥'+Math.round(max*g/4)+'</text>';
+  }
+  var colors=['#c9a9b8','#d782a2','#35b393'];
+  vals.forEach(function(v,i){
+    var bh=v/max*150,x=70+i*86,y=180-bh;
+    h+='<rect class="bar" x="'+x+'" y="'+y.toFixed(1)+'" width="46" height="'+bh.toFixed(1)+'" rx="6" fill="'+colors[i]+'" style="animation-delay:'+(i*.12)+'s"/>';
+    h+='<text class="bar-value" x="'+(x+23)+'" y="'+(y-6).toFixed(1)+'" text-anchor="middle">¥'+v+'</text>';
+    h+='<text class="bar-label" x="'+(x+23)+'" y="202" text-anchor="middle">'+names[i]+'</text>';
+    var tips=['扣掉通勤前的账面时薪','扣掉通勤后的真实时薪','把放松时间回血后的时薪'];
+    h+='<rect x="'+x+'" y="'+y.toFixed(1)+'" width="46" height="'+Math.max(bh,12).toFixed(1)+'" fill="transparent" data-tip="'+names[i]+' '+tips[i]+'：¥'+v+'/小时"/>';
+  });
+  return h+'</svg>';
+}
+function donutSVG(m){
+  var work=Math.min(m.hours,20),commute=Math.min(m.commute,6),rest=Math.min(m.rest,6),sleep=7.5;
+  var free=Math.max(0,24-work-commute-rest-sleep);
+  var segs=[{v:work,c:'#d782a2',n:'上班'},{v:commute,c:'#eeb4c6',n:'通勤'},{v:rest,c:'#e8c66b',n:'摸鱼'},{v:sleep,c:'#c9a9b8',n:'睡眠'},{v:free,c:'#35b393',n:'自由时间'}];
+  var C=2*Math.PI*74,h='<svg viewBox="0 0 320 240" role="img" aria-label="一天24小时分配环形图">';
+  h+='<circle cx="160" cy="112" r="74" fill="none" stroke="#f2e9ee" stroke-width="29"/>';
+  var offset=0;
+  segs.forEach(function(s){
+    var len=s.v/24*C;
+    h+='<circle class="donut-seg" cx="160" cy="112" r="74" stroke="'+s.c+'" stroke-dasharray="0 '+C.toFixed(1)+'" stroke-dashoffset="'+(-offset).toFixed(1)+'" transform="rotate(-90 160 112)" data-len="'+len.toFixed(1)+' '+C.toFixed(1)+'" data-tip="'+s.n+' '+r2(s.v)+' 小时"/>';
+    offset+=len;
+  });
+  h+='<text class="donut-center" x="160" y="110" text-anchor="middle">24h</text><text class="donut-center-sub" x="160" y="128" text-anchor="middle">一天复盘</text>';
+  h+='</svg><div class="legend">'+segs.map(function(s){return '<span><i style="background:'+s.c+'"></i>'+s.n+' '+r2(s.v)+'h</span>'}).join('')+'</div>';
+  return h;
+}
+function shareText(m){
+  var b=band(m.index);
+  return '【这B班值不值】我的指数：'+m.index+'（'+b.label+'）\n真实时薪 ¥'+r2(m.real)+'/小时 · 通勤 '+r2(m.commute)+' 小时/天\n五维：'+m.dims.map(function(d){return d.label+' '+d.v}).join(' / ')+'\n'+b.desc+'\n仅供娱乐，来测测你的班值不值～';
+}
+function renderReport(){
+  state.page='report';state.step=2;
+  dock.style.display='none';
+  var m=state.result,b=band(m.index),reviews=buildReviews(m);
+  var weakest=m.dims.slice().sort(function(x,y){return x.v-y.v})[0];
+  var h='<div class="step-head"><div class="brand-left"><span class="mini-badge">B班</span>这B班值不值</div></div>';
+  h+='<div class="report-head-card"><div class="report-strip"><span>● 你的工作性价比报告</span></div><div class="score-area">';
+  h+='<div class="score-pill" style="background:'+b.color+'">'+b.label+'</div>';
+  h+='<div class="score-num" id="scoreNum" style="color:'+b.color+'">0.00<span class="score-unit">工作性价比指数</span></div>';
+  h+='<div class="score-range">参考区间：0 ~ 4+（值越高越值）</div>';
+  h+='<p class="score-desc" style="color:'+b.color+'">'+b.desc+'</p>';
+  h+='<div class="gauge"><div class="gauge-bar"></div><div class="gauge-mark" id="gaugeMark"></div></div>';
+  h+='<div class="gauge-labels"><div>想歇歇</div><div>有点累</div><div>一般般</div><div>还不错</div><div>挺舒服</div><div>很自在</div><div>非常理想</div></div>';
+  h+='</div></div>';
+  h+='<div class="chart-card"><h2>五维含金量</h2><p class="sub">时薪含金量 / 通勤舒适度 / 关系环境 / 成长潜力 / 身价议价权（0-100）</p>'+radarSVG(m.dims)+'</div>';
+  h+='<div class="chart-card"><h2>时薪三重拆解</h2><p class="sub">名义时薪 vs 扣掉通勤的真实时薪 vs 放松回血后的校正时薪（元/小时）</p>'+barsSVG(m)+'</div>';
+  h+='<div class="chart-card"><h2>你的一天 24 小时</h2><p class="sub">工作时间 + 通勤 + 摸鱼 + 睡眠 + 留给自己的时间（小时）</p>'+donutSVG(m)+'</div>';
+  h+='<div class="chart-card"><h2>逐项点评</h2><p class="sub">看看每个维度的小结</p>'+reviews.map(function(x){return '<div class="review-card '+x.level+'"><span class="review-tag">'+x.tag+'</span><p>'+x.text+'</p></div>'}).join('')+'</div>';
+  var advice='你的工作性价比处于'+b.label+'水平，有亮点也有可以调整的地方。整体节奏和回报基本匹配你的当下状态。';
+  if(weakest.v<70)advice+=' 优先可以关注「'+weakest.label+'」（'+weakest.v+' 分），从一个小变化开始，体验就会不一样。';
+  else advice+=' 五个维度都在不错的位置，继续保持现在的生活节奏就好。';
+  h+='<div class="advice"><h2>综合建议</h2><p>'+advice+'</p></div>';
+  h+='<div class="report-actions"><button class="btn primary" id="saveImgBtn">↓ 保存为图片</button></div>';
+  h+='<div class="report-actions" style="margin-top:4px"><button class="btn line" id="copyBtn">复制分享文案</button><button class="btn line" id="backEditBtn">返回修改</button><button class="btn line" id="againBtn">重新测算</button></div>';
+  h+='<div class="formula">本测试参考工作性价比测算口径生成，仅供娱乐。<br>口径：年工作天数 = 月计工作日 × 12；指数 = 真实时薪 ÷ 城市基准 × 环境 × 成长 × 身价系数。</div>';
+  view.innerHTML=h;
+  countUp($('#scoreNum'),m.index,b.color);
+  setTimeout(function(){$('#gaugeMark').style.left='calc('+gaugePos(m.index).toFixed(1)+'% - 2px)'},120);
+  setTimeout(function(){
+    Array.prototype.forEach.call(view.querySelectorAll('.donut-seg'),function(c){c.style.strokeDasharray=c.dataset.len});
+  },160);
+  $('#saveImgBtn').addEventListener('click',function(){beep(700);saveReportImage(m)});
+  $('#copyBtn').addEventListener('click',function(){
+    var txt=shareText(m);
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('分享文案已复制 ✓');beep(760)},function(){fallbackCopy(txt)})}
+    else fallbackCopy(txt);
+  });
+  $('#backEditBtn').addEventListener('click',function(){beep(480);goStep(2)});
+  $('#againBtn').addEventListener('click',function(){beep(600);state.answers={};state.result=null;save();renderCover();window.scrollTo({top:0,behavior:'smooth'})});
+}
+function saveReportImage(m){
+  toast('正在生成图片…');
+  try{
+    var W=520,S=2,PAD=18,CW=W-PAD*2,MAXH=4600;
+    var b=band(m.index),reviews=buildReviews(m);
+    var weakest=m.dims.slice().sort(function(x,y){return x.v-y.v})[0];
+    var advice='你的工作性价比处于'+b.label+'水平，有亮点也有可以调整的地方。整体节奏和回报基本匹配你的当下状态。';
+    advice+=weakest.v<70?(' 优先可以关注「'+weakest.label+'」（'+weakest.v+' 分），从一个小变化开始，体验就会不一样。'):' 五个维度都在不错的位置，继续保持现在的生活节奏就好。';
+
+    function rr(c,x,y,w,h,r){
+      c.beginPath();c.moveTo(x+r,y);c.lineTo(x+w-r,y);c.quadraticCurveTo(x+w,y,x+w,y+r);
+      c.lineTo(x+w,y+h-r);c.quadraticCurveTo(x+w,y+h,x+w-r,y+h);c.lineTo(x+r,y+h);
+      c.quadraticCurveTo(x,y+h,x,y+h-r);c.lineTo(x,y+r);c.quadraticCurveTo(x,y,x+r,y);c.closePath();
+    }
+    function fillRR(c,x,y,w,h,r,col){rr(c,x,y,w,h,r);c.fillStyle=col;c.fill()}
+    function strokeRR(c,x,y,w,h,r,col,lw){rr(c,x,y,w,h,r);c.strokeStyle=col;c.lineWidth=lw||1;c.stroke()}
+    function txt(c,s,x,y,font,col,align){c.font=font;c.fillStyle=col;c.textAlign=align||'left';c.textBaseline='alphabetic';c.fillText(s,x,y)}
+    function wrap(c,s,maxW){
+      var lines=[],line='';
+      for(var i=0;i<s.length;i++){
+        var t=line+s.charAt(i);
+        if(c.measureText(t).width>maxW&&line){lines.push(line);line=s.charAt(i)}else line=t;
+      }
+      if(line)lines.push(line);
+      if(lines.length>1&&lines[lines.length-1].length===1&&/[。，、；：！？）】》]/.test(lines[lines.length-1])){
+        lines[lines.length-2]+=lines.pop();
+      }
+      return lines;
+    }
+    function para(c,s,x,y,maxW,font,col,lh){
+      c.font=font;c.fillStyle=col;c.textAlign='left';c.textBaseline='top';
+      var lines=wrap(c,s,maxW);
+      for(var i=0;i<lines.length;i++)c.fillText(lines[i],x,y+i*lh);
+      return y+lines.length*lh;
+    }
+    function card(c,y,h){fillRR(c,PAD,y,CW,h,18,'rgba(255,255,255,.92)');strokeRR(c,PAD,y,CW,h,18,'rgba(240,222,230,.95)',1)}
+
+    var tmp=document.createElement('canvas');tmp.width=W*S;tmp.height=MAXH*S;
+    var c=tmp.getContext('2d');c.scale(S,S);
+    var bg=c.createLinearGradient(0,0,0,MAXH);
+    bg.addColorStop(0,'#fff9fb');bg.addColorStop(.46,'#fdf0f5');bg.addColorStop(1,'#fbe9f1');
+    c.fillStyle=bg;c.fillRect(0,0,W,MAXH);
+
+    var y=22;
+    var badgeG=c.createLinearGradient(PAD,y,PAD+30,y+30);
+    badgeG.addColorStop(0,'#d97c98');badgeG.addColorStop(1,'#b55877');
+    fillRR(c,PAD,y,30,30,15,badgeG);
+    txt(c,'B班',PAD+15,y+21,'bold 10.5px sans-serif','#fff','center');
+    txt(c,'这B班值不值',PAD+40,y+22,'bold 16px sans-serif','#2c2a33');
+    y=66;
+
+    c.font='600 13.5px sans-serif';
+    var descLines=wrap(c,b.desc,CW-44).length;
+    var hh=277+descLines*25;
+    card(c,y,hh);
+    c.save();rr(c,PAD,y,CW,hh,18);c.clip();
+    var sg=c.createLinearGradient(PAD,y,PAD+CW,y+42);
+    sg.addColorStop(0,'#a95876');sg.addColorStop(1,'#c27995');
+    c.fillStyle=sg;c.fillRect(PAD,y,CW,42);c.restore();
+    txt(c,'● 你的工作性价比报告',PAD+17,y+27,'bold 13.5px sans-serif','#fff');
+    var sy=y+42;
+    c.font='bold 16px sans-serif';var pw=c.measureText(b.label).width+44;
+    fillRR(c,(W-pw)/2,sy+20,pw,30,15,b.color);
+    txt(c,b.label,W/2,sy+41,'bold 16px sans-serif','#fff','center');
+    c.font='bold 62px sans-serif';var num=m.index.toFixed(2),nw=c.measureText(num).width;
+    c.font='600 14px sans-serif';var uw=c.measureText('工作性价比指数').width;
+    var sx=(W-nw-uw-4)/2;
+    txt(c,num,sx,sy+110,'bold 62px sans-serif',b.color);
+    txt(c,'工作性价比指数',sx+nw+4,sy+108,'600 14px sans-serif','#6d6874');
+    txt(c,'参考区间：0 ~ 4+（值越高越值）',W/2,sy+134,'11px sans-serif','#a29ba7','center');
+    var dy=para(c,b.desc,PAD+22,sy+150,CW-44,'600 13.5px sans-serif',b.color,25)+6;
+    var gx=PAD+18,gw=CW-36;
+    var gg=c.createLinearGradient(gx,0,gx+gw,0);
+    ['#e05a5a','#e8874f','#e8b64c','#4a90e2','#37b39b','#2fa98b','#7c6ee0'].forEach(function(col,i){gg.addColorStop(i/6,col)});
+    fillRR(c,gx,dy,gw,9,5,gg);
+    var gp=gx+gw*gaugePos(m.index)/100;
+    fillRR(c,gp-2,dy-7,5,23,3,'#fff');strokeRR(c,gp-2,dy-7,5,23,3,b.color,2);
+    c.beginPath();c.arc(gp,dy+13,4.5,0,7);c.fillStyle=b.color;c.fill();
+    ['想歇歇','有点累','一般般','还不错','挺舒服','很自在','非常理想'].forEach(function(l,i){
+      txt(c,l,gx+gw*(i+.5)/7,dy+30,'9.5px sans-serif','#a99ca7','center');
+    });
+    y+=hh+14;
+
+    var rh=326;card(c,y,rh);
+    txt(c,'五维含金量',PAD+17,y+26,'bold 15px sans-serif','#2c2a33');
+    txt(c,'时薪含金量 / 通勤舒适度 / 关系环境 / 成长潜力 / 身价议价权（0-100）',PAD+17,y+46,'11px sans-serif','#a29ba7');
+    var rcx=W/2,rcy=y+46+128,R=90;
+    function pt(i,ratio){var a=-Math.PI/2+i*2*Math.PI/5;return [rcx+Math.cos(a)*R*ratio,rcy+Math.sin(a)*R*ratio]}
+    [.2,.4,.6,.8,1].forEach(function(t){
+      c.beginPath();for(var i=0;i<5;i++){var p=pt(i,t);if(i)c.lineTo(p[0],p[1]);else c.moveTo(p[0],p[1])}
+      c.closePath();c.strokeStyle='#eadfe5';c.lineWidth=1;c.stroke();
+    });
+    for(var i=0;i<5;i++){var p=pt(i,1);c.beginPath();c.moveTo(rcx,rcy);c.lineTo(p[0],p[1]);c.strokeStyle='#eadfe5';c.lineWidth=1;c.stroke()}
+    c.beginPath();m.dims.forEach(function(d,i){var p=pt(i,d.v/100);if(i)c.lineTo(p[0],p[1]);else c.moveTo(p[0],p[1])});
+    c.closePath();c.fillStyle='rgba(201,106,134,.25)';c.fill();c.strokeStyle='#c96a86';c.lineWidth=2;c.stroke();
+    m.dims.forEach(function(d,i){
+      var p=pt(i,d.v/100);c.beginPath();c.arc(p[0],p[1],3.5,0,7);c.fillStyle='#fff';c.fill();c.strokeStyle='#c96a86';c.lineWidth=2;c.stroke();
+      var lp=pt(i,1.27),al=Math.abs(lp[0]-rcx)<12?'center':(lp[0]>rcx?'left':'right');
+      txt(c,d.label,lp[0],lp[1]+3,'10px sans-serif','#7d717c',al);
+      txt(c,String(d.v),lp[0],lp[1]+16,'bold 10px sans-serif','#a9506f',al);
+    });
+    y+=rh+14;
+
+    var bh=296;card(c,y,bh);
+    txt(c,'时薪三重拆解',PAD+17,y+26,'bold 15px sans-serif','#2c2a33');
+    txt(c,'名义时薪 vs 扣掉通勤的真实时薪 vs 放松回血后的校正时薪（元/小时）',PAD+17,y+46,'11px sans-serif','#a29ba7');
+    var vals=[r2(m.nominal),r2(m.real),r2(m.corrected)],names=['名义时薪','真实时薪','校正时薪'];
+    var vmax=Math.ceil(Math.max.apply(null,vals)/20)*20||100;
+    var bx=PAD+34,bwid=CW-68,baseY=y+46+180;
+    for(var g=0;g<=4;g++){
+      var gy=baseY-g*37.5;
+      c.beginPath();c.moveTo(bx,gy);c.lineTo(bx+bwid,gy);c.setLineDash([3,4]);c.strokeStyle='#eee6eb';c.lineWidth=1;c.stroke();c.setLineDash([]);
+      txt(c,'¥'+Math.round(vmax*g/4),bx-6,gy+3,'9px sans-serif','#a99ca7','right');
+    }
+    ['#c9a9b8','#d782a2','#35b393'].forEach(function(col,i){
+      var v=vals[i],barH=v/vmax*150,x=bx+20+i*(bwid-86)/3;
+      fillRR(c,x,baseY-barH,46,Math.max(barH,3),6,col);
+      txt(c,'¥'+v,x+23,baseY-barH-7,'bold 10.5px sans-serif','#5c525d','center');
+      txt(c,names[i],x+23,baseY+22,'11px sans-serif','#726873','center');
+    });
+    y+=bh+14;
+
+    var dh=296;card(c,y,dh);
+    txt(c,'你的一天 24 小时',PAD+17,y+26,'bold 15px sans-serif','#2c2a33');
+    txt(c,'工作时间 + 通勤 + 摸鱼 + 睡眠 + 留给自己的时间（小时）',PAD+17,y+46,'11px sans-serif','#a29ba7');
+    var work=Math.min(m.hours,20),commute=Math.min(m.commute,6),rest=Math.min(m.rest,6),sleep=7.5;
+    var free=Math.max(0,24-work-commute-rest-sleep);
+    var segs=[{v:work,c:'#d782a2',n:'上班'},{v:commute,c:'#eeb4c6',n:'通勤'},{v:rest,c:'#e8c66b',n:'摸鱼'},{v:sleep,c:'#c9a9b8',n:'睡眠'},{v:free,c:'#35b393',n:'自由时间'}];
+    var dcx=W/2,dcy=y+46+105,DR=74;
+    c.beginPath();c.arc(dcx,dcy,DR,0,7);c.strokeStyle='#f2e9ee';c.lineWidth=29;c.stroke();
+    var ang=-Math.PI/2;
+    segs.forEach(function(s){
+      var a=s.v/24*Math.PI*2;
+      c.beginPath();c.arc(dcx,dcy,DR,ang+.008,ang+a-.008);c.strokeStyle=s.c;c.lineWidth=29;c.stroke();
+      ang+=a;
+    });
+    txt(c,'24h',dcx,dcy+6,'bold 21px sans-serif','#4a434e','center');
+    txt(c,'一天复盘',dcx,dcy+24,'10px sans-serif','#a397a2','center');
+    var lx=PAD+16;
+    segs.forEach(function(s){
+      c.beginPath();c.arc(lx+4,y+46+215,4.5,0,7);c.fillStyle=s.c;c.fill();
+      txt(c,s.n+' '+r2(s.v)+'h',lx+12,y+46+219,'10.5px sans-serif','#6d6874');
+      lx+=92;
+    });
+    y+=dh+14;
+
+    c.font='12.5px sans-serif';
+    var rlines=reviews.map(function(r){return wrap(c,r.text,CW-60)});
+    var rh2=59+17;
+    rlines.forEach(function(l){rh2+=46+l.length*23+10});
+    card(c,y,rh2);
+    txt(c,'逐项点评',PAD+17,y+26,'bold 15px sans-serif','#2c2a33');
+    txt(c,'看看每个维度的小结',PAD+17,y+46,'11px sans-serif','#a29ba7');
+    var ry=y+59;
+    reviews.forEach(function(r,i){
+      var lines=rlines[i],ch=46+lines.length*23;
+      var bg=r.level==='good'?'#f2fbf7':(r.level==='mid'?'#fffaf0':'#fff4f6');
+      var bd=r.level==='good'?'#d6f0e6':(r.level==='mid'?'#f5e8c9':'#f3dbe2');
+      var tf=r.level==='good'?'#3d8d75':(r.level==='mid'?'#a9792c':'#b95a78');
+      var tb=r.level==='good'?'#dff3e9':(r.level==='mid'?'#f8ebcb':'#f8dfe6');
+      fillRR(c,PAD+17,ry,CW-34,ch,14,bg);strokeRR(c,PAD+17,ry,CW-34,ch,14,bd,1);
+      c.font='bold 11px sans-serif';var tw=c.measureText(r.tag).width+20;
+      fillRR(c,PAD+30,ry+12,tw,20,10,tb);
+      txt(c,r.tag,PAD+40,ry+26,'bold 11px sans-serif',tf);
+      para(c,r.text,PAD+30,ry+39,CW-60,'12.5px sans-serif','#7a707a',23);
+      ry+=ch+10;
+    });
+    y+=rh2+14;
+
+    c.font='12.5px sans-serif';var alines=wrap(c,advice,CW-68);
+    var ah=65+alines.length*24+17;
+    card(c,y,ah);
+    txt(c,'综合建议',PAD+17,y+26,'bold 15px sans-serif','#2c2a33');
+    fillRR(c,PAD+17,y+45,CW-34,ah-62,12,'rgba(255,255,255,.78)');
+    strokeRR(c,PAD+17,y+45,CW-34,ah-62,12,'#eee5e9',1);
+    para(c,advice,PAD+30,y+57,CW-68,'12.5px sans-serif','#6e6a74',24);
+    y+=ah+8;
+
+    txt(c,'本测试参考工作性价比测算口径生成，仅供娱乐。',W/2,y+14,'10.5px sans-serif','#b2a5ad','center');
+    c.font='10.5px sans-serif';
+    var fl=wrap(c,'口径：年工作天数 = 月计工作日 × 12；指数 = 真实时薪 ÷ 城市基准 × 环境 × 成长 × 身价系数。',CW-20);
+    fl.forEach(function(l,i){txt(c,l,W/2,y+32+i*18,'10.5px sans-serif','#b2a5ad','center')});
+    y+=36+fl.length*18;
+
+    var out=document.createElement('canvas');out.width=W*S;out.height=Math.min(Math.ceil(y)*S,MAXH*S);
+    out.getContext('2d').drawImage(tmp,0,0,out.width,out.height,0,0,out.width,out.height);
+    out.toBlob(function(blob){
+      if(!blob){toast('生成失败，请重试');return}
+      var dl=document.createElement('a');dl.href=URL.createObjectURL(blob);dl.download='这B班值不值报告.png';
+      document.body.appendChild(dl);dl.click();document.body.removeChild(dl);
+      setTimeout(function(){URL.revokeObjectURL(dl.href)},2000);
+      toast('报告图片已保存 ✓');beep(760);
+    },'image/png');
+  }catch(e){toast('生成失败，请重试')}
+}
+function fallbackCopy(txt){
+  var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('分享文案已复制 ✓')}catch(e){toast('复制失败，请手动选择文字')}
+  document.body.removeChild(ta);
+}
+function countUp(el,target,color){
+  var start=performance.now(),dur=900;
+  function frame(t){
+    var p=Math.min(1,(t-start)/dur),e=1-Math.pow(1-p,3),v=(target*e).toFixed(2);
+    el.innerHTML=v+'<span class="score-unit">工作性价比指数</span>';
+    if(p<1)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function confetti(){
+  var box=$('#confetti'),colors=['#d782a2','#35b393','#e8c66b','#7c6ee0','#eeb4c6'];
+  for(var i=0;i<60;i++){
+    var p=document.createElement('i');p.className='piece';
+    p.style.left=Math.random()*100+'%';p.style.background=colors[i%colors.length];
+    p.style.animationDuration=(1.6+Math.random()*1.4)+'s';p.style.animationDelay=(Math.random()*.5)+'s';
+    box.appendChild(p);(function(node){setTimeout(function(){node.remove()},3600)})(p);
+  }
+  toast('这个班，测得挺值 ✨');
+}
+function showTip(el){
+  var txt=el.getAttribute('data-tip');if(!txt)return;
+  var r=el.getBoundingClientRect();tipEl.textContent=txt;tipEl.style.left=(r.left+r.width/2)+'px';tipEl.style.top=r.top+'px';tipEl.classList.add('show');
+}
+view.addEventListener('mouseover',function(e){var t=e.target.closest('[data-tip]');if(t)showTip(t)});
+view.addEventListener('mouseout',function(e){if(e.target.closest('[data-tip]'))tipEl.classList.remove('show')});
+view.addEventListener('touchstart',function(e){var t=e.target.closest('[data-tip]');if(t){showTip(t);clearTimeout(tipEl._t);tipEl._t=setTimeout(function(){tipEl.classList.remove('show')},1800)}},{passive:true});
+
+renderCover();
+})();
+</script>
+</body>
+</html>
