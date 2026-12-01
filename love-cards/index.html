@@ -221,7 +221,7 @@ const styles = [
   {key:"rose",    name:"玫瑰金", bg:["#4a0a2e","#86124a","#2d0619"], accent:[255,175,205], gold:[255,205,150], panel:[50,0,25],   deco:"petal", decoCount:18, couple:"cheek"},
   {key:"peach",   name:"蜜桃粉", bg:["#b82f5e","#e4688b","#8c1f45"], accent:[255,225,230], gold:[255,235,205], panel:[90,15,40],  deco:"dot",   decoCount:24, couple:"hand"},
   {key:"night",   name:"绯夜",   bg:["#0e1038","#2b1a63","#08091f"], accent:[170,190,255], gold:[205,215,255], panel:[5,5,30],   deco:"star",  decoCount:28, couple:"moon"},
-  {key:"sunset",  name:"暖阳橙", bg:["#9c2b0e","#e0661a","#6b1808"], accent:[255,220,170], gold:[255,230,170], panel:[80,20,0],   deco:"petal", decoCount:16, couple:"sun"},
+  {key:"sunset",  name:"暖阳橙", bg:["#231e13","#2f2819","#b8a067"], accent:[240,214,160], gold:[232,200,135], panel:[40,32,18],   deco:"petal", decoCount:16, couple:"sun"},
   {key:"wine",    name:"酒心红", bg:["#2a0410","#5e0c2a","#18020a"], accent:[230,165,190], gold:[225,190,150], panel:[25,0,10],   deco:"heart", decoCount:10, couple:"forehead"}
 ];
 
@@ -493,9 +493,12 @@ function drawCard(canvas,opt){
   ctx.fillStyle=rgba(st.gold,1);
   ctx.fillText(labelText,W/2,127);
 
+  // 称呼居左（写信格式）
   ctx.fillStyle="#fff8ef";
   ctx.font='bold 52px "KaiTi","STKaiti","Songti SC",serif';
-  ctx.fillText("to "+opt.to,W/2,226);
+  ctx.textAlign="left";
+  ctx.fillText("to "+opt.to,110,226);
+  ctx.textAlign="center";
 
   ctx.strokeStyle=rgba(st.gold,.6); ctx.lineWidth=1.5;
   ctx.beginPath(); ctx.moveTo(220,286); ctx.lineTo(W/2-32,286); ctx.stroke();
@@ -518,9 +521,12 @@ function drawCard(canvas,opt){
   lines.forEach(function(line,i){ ctx.fillText(line,W/2,startY+i*lineH); });
   ctx.shadowColor="transparent"; ctx.shadowBlur=0; ctx.shadowOffsetY=0;
 
+  // 落款居右（写信格式）
   ctx.fillStyle=rgba(st.gold,1);
   ctx.font='italic 38px "KaiTi","STKaiti","Songti SC",serif';
-  ctx.fillText("爱你的 "+opt.from,W/2,790);
+  ctx.textAlign="right";
+  ctx.fillText("爱你的 "+opt.from,W-110,790);
+  ctx.textAlign="center";
 
   drawCouple(ctx,W/2,935,1.7,st);
 }
