@@ -610,12 +610,13 @@ document.getElementById("batchBtn").addEventListener("click",function(){
 });
 document.getElementById("mixBtn").addEventListener("click",function(){
   const base=Date.now();
+  const sentence=pick(currentTab);   // 5 张共用同一句文案
   const cards=[];
-  for(let i=0;i<5;i++) cards.push(makeCard(currentTab,styles[i],pick(currentTab),base+i*211));
+  for(let i=0;i<5;i++) cards.push(makeCard(currentTab,styles[i],sentence,base));
   cards.forEach(function(c,i){
     setTimeout(function(){ download(c,"心动卡片_"+styles[i].name+"_"+(i+1)+".png"); },i*300);
   });
-  closeDrawer(); toast("正在导出 5 套不同样式的卡片");
+  closeDrawer(); toast("正在导出 5 套样式、同一句文案的卡片");
 });
 
 const layer=document.getElementById("floatLayer");
