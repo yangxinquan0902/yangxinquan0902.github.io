@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>心动卡片</title>
+<title>情侣心动卡片</title>
 <style>
   :root{ --red:#a30f24; --gold:#f0c98a; --ink:#5a1620; }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -63,12 +63,65 @@
     flex:1;min-height:44px;border:1px solid #f0c4cb;border-radius:11px;
     background:#fffafc;color:var(--red);font-size:14px;cursor:pointer;
   }
+  /* 心动视频按钮：高亮呼吸光晕，提醒用户此功能 */
+  .quick button.fx-hot{
+    border:none;color:#fff;font-weight:700;
+    background:linear-gradient(135deg,#ff5f7e,#c4142f);
+    box-shadow:0 6px 18px rgba(196,20,47,.42);
+    animation:fxGlow 2.2s ease-in-out infinite;
+  }
+  @keyframes fxGlow{
+    0%,100%{box-shadow:0 6px 18px rgba(196,20,47,.42)}
+    50%{box-shadow:0 6px 26px rgba(255,95,126,.75)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .quick button.fx-hot{animation:none}
+  }
   .quick-export{
     width:100%;min-height:44px;margin-top:9px;border:none;border-radius:11px;
     background:linear-gradient(135deg,#c4142f,#8c0d1c);color:#fff;
     font-size:14px;cursor:pointer;transition:.2s;
   }
   .quick-export:active{transform:scale(.98)}
+  /* 卡片翻转与浮动动效 */
+  .card-stage{position:relative;perspective:1000px}
+  .card-stage canvas{transition:transform .55s cubic-bezier(.22,.75,.28,1.15),box-shadow .3s}
+  .card-stage.reveal canvas{animation:cardReveal .62s cubic-bezier(.2,.8,.24,1.08)}
+  .card-stage.wobble canvas{animation:cardWobble .5s ease}
+  @keyframes cardReveal{
+    0%{transform:rotateY(72deg) scale(.9);opacity:.25}
+    60%{transform:rotateY(-8deg) scale(1.02);opacity:1}
+    100%{transform:rotateY(0) scale(1)}
+  }
+  @keyframes cardWobble{
+    0%,100%{transform:rotate(0)}
+    25%{transform:rotate(-2.4deg)}
+    55%{transform:rotate(2deg)}
+    80%{transform:rotate(-.8deg)}
+  }
+  /* 点击/导出时的爆心动效 */
+  .burst-heart{
+    position:fixed;z-index:50;pointer-events:none;color:#e8617a;
+    animation:burstUp 1s ease-out forwards;
+  }
+  @keyframes burstUp{
+    0%{transform:translate(-50%,-50%) scale(.4) rotate(0);opacity:.95}
+    70%{opacity:.8}
+    100%{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% - 130px)) scale(var(--sc,1.15)) rotate(var(--rot,10deg));opacity:0}
+  }
+  /* 预览区的呼吸光晕 */
+  .panel{
+    position:relative;overflow:hidden;
+  }
+  .panel::after{
+    content:"";position:absolute;right:-70px;top:-70px;width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle,rgba(163,15,36,.1),transparent 68%);
+    animation:breath 5.5s ease-in-out infinite;pointer-events:none;
+  }
+  @keyframes breath{
+    0%,100%{transform:scale(.9);opacity:.55}
+    50%{transform:scale(1.12);opacity:.9}
+  }
 
   /* 左侧抽屉 */
   .overlay{
@@ -121,6 +174,21 @@
     box-shadow:0 0 0 2px rgba(163,15,36,.12);
   }
   .swatch{display:block;height:30px;border-radius:7px;margin-bottom:5px}
+  textarea{
+    width:100%;min-height:86px;resize:vertical;padding:12px 14px;
+    border:1px solid #f0c4cb;border-radius:11px;background:#fffafc;
+    font-size:15px;line-height:1.7;color:var(--ink);outline:none;transition:.2s;
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(163,15,36,.1)}
+  .custom-actions{display:flex;gap:8px;margin-top:8px}
+  .custom-actions button{
+    flex:1;min-height:40px;border:1px solid #f0c4cb;border-radius:11px;
+    background:#fffafc;color:var(--red);font-size:13px;cursor:pointer;transition:.2s;
+  }
+  .custom-actions button:active{transform:scale(.97)}
+  .check-row{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:#a86b74}
+  .check-row input{width:auto;accent-color:var(--red)}
   .buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:20px}
   button.act{
     min-height:48px;padding:12px 4px;border:none;border-radius:11px;
@@ -147,7 +215,51 @@
     main{max-width:560px;margin:22px auto 50px;padding:0 24px}
     .panel{padding:24px;border-radius:20px}
     canvas{max-width:400px;margin:0 auto}
-    button.act:hover,.tab:hover,.style-btn:hover,.quick button:hover,.quick-export:hover{transform:translateY(-2px)}
+    button.act:hover,.tab:hover,.style-btn:hover,.quick button:hover,.quick-export:hover,
+    .custom-actions button:hover{transform:translateY(-2px)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .float-layer i,.panel::after,.card-stage canvas{animation:none !important;transition:none !important}
+    .burst-heart{display:none}
+  }
+
+  /* 心动视频：和卡片图一样大小的窗口播放 */
+  .cinema{
+    position:fixed;inset:0;z-index:60;
+    background:rgba(12,0,8,.72);
+    backdrop-filter:blur(6px);
+    display:none;place-items:center;overflow:hidden;
+  }
+  .cinema.open{display:grid}
+  .cinema-stage{
+    position:relative;
+    width:min(92vw,400px);aspect-ratio:750/1100;
+    border-radius:18px;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.5);
+  }
+  .cinema canvas{
+    position:absolute;inset:0;width:100%;height:100%;display:block;
+    box-shadow:none;border-radius:0;
+  }
+  .cinema-close{
+    position:absolute;top:10px;right:10px;z-index:2;
+    width:38px;height:38px;border:none;border-radius:12px;
+    background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer;
+    backdrop-filter:blur(8px);transition:.2s;
+  }
+  .cinema-close:hover{background:rgba(255,255,255,.3)}
+  .cinema-save{
+    position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;
+    padding:14px 30px;border:none;border-radius:32px;cursor:pointer;
+    background:linear-gradient(135deg,#c4142f,#8c0d1c);color:#fff;
+    font-size:16px;font-weight:700;letter-spacing:1px;
+    box-shadow:0 10px 24px rgba(70,0,20,.4);
+    transition:.2s;
+  }
+  .cinema-save:hover{transform:translateX(-50%) translateY(-2px)}
+  .cinema-save:disabled{
+    opacity:.72;cursor:default;
+    background:linear-gradient(135deg,#a0111f,#7a0b14);
   }
 </style>
 </head>
@@ -157,17 +269,20 @@
 <button class="menu-btn" id="menuBtn" aria-label="打开设置"><i></i><i></i><i></i></button>
 
 <header>
-  <h1>心动卡片</h1>
+  <h1>情侣心动卡片</h1>
   <p>点左上角菜单，选心情、写名字、挑样式</p>
 </header>
 
 <main>
   <section class="panel">
-    <h2>卡片预览<span class="hint">设置请从左侧抽屉打开</span></h2>
-    <canvas id="card" width="750" height="1100"></canvas>
+    <h2>卡片预览<span class="hint">左右滑一滑 / 点一点卡片也有惊喜</span></h2>
+    <div class="card-stage" id="cardStage">
+      <canvas id="card" width="750" height="1100"></canvas>
+    </div>
     <div class="quick">
       <button id="quickGen" type="button">换一句情话</button>
       <button id="quickSet" type="button">打开设置</button>
+      <button id="quickPlay" class="fx-hot" type="button">心动视频 ✨</button>
     </div>
     <button class="quick-export" id="quickExport" type="button">导出图片</button>
   </section>
@@ -194,8 +309,23 @@
     <label for="fromName">自己的姓名（卡片落款）</label>
     <input id="fromName" type="text" placeholder="例如：阿言" maxlength="12">
 
+    <h2 style="margin-top:22px">写一句自己的情话（可选）</h2>
+    <textarea id="customText" placeholder="想亲手写点什么？留空就用情话库随机换～"></textarea>
+    <div class="custom-actions">
+      <button id="useCustom" type="button">用这句生成</button>
+      <button id="clearCustom" type="button">回到情话库</button>
+    </div>
+
     <h2 style="margin-top:22px">挑选卡片样式（6 套）</h2>
     <div class="style-grid" id="styleGrid"></div>
+
+    <h2 style="margin-top:22px">心动视频特效（5 种）</h2>
+    <div class="style-grid" id="fxGrid"></div>
+
+    <div class="check-row">
+      <input id="showDate" type="checkbox" checked>
+      <label for="showDate" style="margin:0">在卡片角落印上今天的日期</label>
+    </div>
 
     <div class="buttons">
       <button class="act primary" id="genBtn" type="button">生成卡片</button>
@@ -206,16 +336,25 @@
 
     <div class="note">
       <b>使用说明</b><br>
-      1. 输入对方的姓名和自己的姓名。<br>
+      1. 输入对方的姓名和自己的姓名，也可以亲手写一句情话。<br>
       2. 选择卡片分类（早安 / 晚安 / 撩人 / 土味）和喜欢的样式。<br>
-      3. 点「生成卡片」随机换一句情话，满意后点「导出图片」保存。<br>
-      4. 想一次多存几张，可用两个批量导出按钮。<br>
+      3. 点「生成卡片」随机换一句情话；在卡片上左右滑一下也能换。<br>
+      4. 点「心动视频」可以播放爱心短片，在设置里还能挑 5 种特效（爆炸心动 / 星河流星 / 极光霓虹 / 花瓣漫天 / 鎏金烟花）。<br>
+      5. 满意后点「导出图片」保存，想一次多存几张可用批量导出。<br>
       名字留空时，默认显示「你」和「我」。浏览器若提示「允许多个下载」，请选择允许。
     </div>
   </div>
 </aside>
 
 <div class="toast" id="toast"></div>
+
+<div class="cinema" id="cinema">
+  <div class="cinema-stage" id="cinemaStage">
+    <canvas id="cinemaCanvas"></canvas>
+    <button class="cinema-close" id="closeCinema" type="button" aria-label="关闭视频">×</button>
+    <button class="cinema-save" id="saveCinema" type="button">生成视频</button>
+  </div>
+</div>
 
 <script>
 // 以下文案由当前文件夹的四个 md 文档提取整理
@@ -232,17 +371,58 @@ const styles = [
   {key:"wine",    name:"酒心红", bg:["#2a0410","#5e0c2a","#18020a"], accent:[230,165,190], gold:[225,190,150], panel:[25,0,10],   deco:"heart", decoCount:10, couple:"forehead"}
 ];
 
+// 5 套心动视频特效：背景配色 + 粒子配比 + 爆炸风格
+const videoFx=[
+  {key:"boom",   name:"爆炸心动", bg:["#5c0715","#b81230","#ff5f8a","#ffd3de"], fx:"boom",    mix:{heart:.5,spark:.3,petal:.2},  col:"255,240,246", glow:"255,190,215", shake:1},
+  {key:"meteor", name:"星河流星", bg:["#050820","#10173f","#1d2a6e","#3c2a80"], fx:"meteor",  mix:{heart:.15,spark:.6,petal:.25}, col:"205,218,255", glow:"150,180,255", shake:.6},
+  {key:"aurora", name:"极光霓虹", bg:["#04131c","#0a3a44","#0e5e52","#12245e"], fx:"aurora",  mix:{heart:.2,spark:.7,petal:.1},  col:"195,255,235", glow:"110,255,210", shake:0},
+  {key:"petal",  name:"花瓣漫天", bg:["#7a1030","#c23a66","#ff8fb0","#ffd6e2"], fx:"petal",   mix:{heart:.3,spark:.2,petal:.5},  col:"255,228,238", glow:"255,170,200", shake:.4},
+  {key:"gold",   name:"鎏金烟花", bg:["#160b04","#3d1d08","#8a4a12","#d99a2b"], fx:"firework", mix:{heart:.2,spark:.65,petal:.15}, col:"255,235,190", glow:"255,205,120", shake:.8}
+];
+
 const card = document.getElementById("card");
+const cardStage = document.getElementById("cardStage");
 const toInput = document.getElementById("toName");
 const fromInput = document.getElementById("fromName");
+const customInput = document.getElementById("customText");
+const showDateInput = document.getElementById("showDate");
 const drawer = document.getElementById("drawer");
 const overlay = document.getElementById("overlay");
 let currentTab = "morning";
 let currentStyle = styles[0];
+let currentFx = videoFx[0];
 let currentSentence = "";
 let lastSentence = "";
 let seed = 20261201;
 let toastTimer = null;
+let usingCustom = false;
+const storeKey = "loveCards:v1";
+
+function readStore(){
+  try { return JSON.parse(localStorage.getItem(storeKey)) || {}; }
+  catch(e){ return {}; }
+}
+function writeStore(patch){
+  const data = Object.assign(readStore(), patch);
+  try { localStorage.setItem(storeKey, JSON.stringify(data)); } catch(e){}
+}
+function persistState(){
+  writeStore({
+    to: toInput.value,
+    from: fromInput.value,
+    custom: customInput.value,
+    tab: currentTab,
+    styleKey: currentStyle.key,
+    fxKey: currentFx.key,
+    showDate: showDateInput.checked,
+    usingCustom: usingCustom
+  });
+}
+function dateStamp(){
+  const d=new Date();
+  const pad=function(n){return String(n).padStart(2,"0");};
+  return d.getFullYear()+"."+pad(d.getMonth()+1)+"."+pad(d.getDate());
+}
 
 function rgba(arr,a){ return "rgba("+arr[0]+","+arr[1]+","+arr[2]+","+a+")"; }
 function pick(tab){
@@ -514,12 +694,12 @@ function drawCard(canvas,opt){
 
   // 文案区域：无背景框，文字直接落在卡片底色上（装饰已避开此区域）
 
-  let fontSize=46, lines=[], lineH=0;
-  while(fontSize>=32){
+  let fontSize=52, lines=[], lineH=0;
+  while(fontSize>=36){
     ctx.font='bold '+fontSize+'px "KaiTi","STKaiti","Songti SC",serif';
-    lines=wrapText(ctx,opt.sentence,W-170);
-    lineH=Math.round(fontSize*1.5);
-    if((lines.length-1)*lineH<=panelH-70) break;
+    lines=wrapText(ctx,opt.sentence,W-150);
+    lineH=Math.round(fontSize*1.55);
+    if((lines.length-1)*lineH<=panelH-66) break;
     fontSize-=2;
   }
   const startY=panelTop+(panelH-(lines.length-1)*lineH)/2;
@@ -536,17 +716,57 @@ function drawCard(canvas,opt){
   ctx.textAlign="center";
 
   drawCouple(ctx,W/2,935,1.7,st);
+
+  // 今天的小日期：像信纸上悄悄盖的一枚邮戳
+  if(opt.showDate){
+    ctx.save();
+    ctx.font='22px "KaiTi","STKaiti","Songti SC",serif';
+    ctx.fillStyle=rgba(st.gold,.72);
+    ctx.textAlign="center";
+    ctx.fillText(dateStamp(),W/2,1054);
+    ctx.restore();
+  }
 }
 
 function names(){ return { to: toInput.value.trim()||"你", from: fromInput.value.trim()||"我" }; }
 function render(){
   const n=names();
-  drawCard(card,{tab:currentTab,to:n.to,from:n.from,sentence:currentSentence,seed:seed,style:currentStyle});
+  drawCard(card,{tab:currentTab,to:n.to,from:n.from,sentence:currentSentence,seed:seed,style:currentStyle,showDate:showDateInput.checked});
 }
-function regenerate(){
-  currentSentence=pick(currentTab);
-  seed=Math.floor(Math.random()*1e9);
-  render();
+function playReveal(){
+  cardStage.classList.remove("reveal");
+  // 强制回流后再触发，让同一动画可以反复播放
+  void cardStage.offsetWidth;
+  cardStage.classList.add("reveal");
+}
+function regenerate(opts){
+  const keepCustom=opts && opts.keepCustom && usingCustom && customInput.value.trim();
+  if(keepCustom){
+    currentSentence=customInput.value.trim();
+    if(opts.toastKeep) toast("自定义文案保持不变，装饰已换一换");
+  }else{
+    currentSentence=pick(currentTab);
+    seed=Math.floor(Math.random()*1e9);
+  }
+  render(); playReveal(); persistState();
+}
+function burstHearts(x,y,count){
+  for(let i=0;i<count;i++){
+    const el=document.createElement("div");
+    el.className="burst-heart";
+    el.innerHTML='<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M12 21s-7-4.6-9.3-8.4C.8 9.3 2.5 5.7 6 5.7c2 0 3.3 1.1 4 2.4.7-1.3 2-2.4 4-2.4 3.5 0 5.2 3.6 3.3 6.9C19 16.4 12 21 12 21z"/></svg>';
+    el.style.color="#e8617a";
+    const size=14+Math.random()*18;
+    el.style.fontSize=size+"px";
+    el.style.left=x+"px";
+    el.style.top=y+"px";
+    el.style.setProperty("--dx",((Math.random()*140)-70)+"px");
+    el.style.setProperty("--sc",(0.9+Math.random()*0.7).toFixed(2));
+    el.style.setProperty("--rot",((Math.random()*46)-23)+"deg");
+    el.style.animationDelay=(Math.random()*0.1)+"s";
+    document.body.appendChild(el);
+    setTimeout(function(){ el.remove(); },1150);
+  }
 }
 function toast(msg){
   const el=document.getElementById("toast");
@@ -564,15 +784,588 @@ function download(canvas,filename){
 }
 function exportCurrent(){
   const n=names();
-  download(card,"心动卡片_"+labels[currentTab]+"_"+n.to+"_"+n.from+".png");
-  toast("图片已导出");
+  download(card,"情侣心动卡片_"+labels[currentTab]+"_"+n.to+"_"+n.from+".png");
+  const r=card.getBoundingClientRect();
+  burstHearts(r.left+r.width/2,r.top+r.height*0.42,10);
+  toast("图片已导出，记得发给他/她");
 }
 function makeCard(tab,style,sentence,seedValue){
   const n=names();
   const c=document.createElement("canvas");
   c.width=750; c.height=1100;
-  drawCard(c,{tab:tab,to:n.to,from:n.from,sentence:sentence,seed:seedValue,style:style});
+  drawCard(c,{tab:tab,to:n.to,from:n.from,sentence:sentence,seed:seedValue,style:style,showDate:showDateInput.checked});
   return c;
+}
+function setTabActive(tab){
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.classList.toggle("active",b.dataset.tab===tab);
+  });
+}
+function setStyleActive(key){
+  document.querySelectorAll(".style-btn").forEach(function(b){
+    b.classList.toggle("active",b.dataset.key===key);
+  });
+}
+
+// 心动视频：像一支小短片，文字从小到大浮现
+const cinema=document.getElementById("cinema");
+const cinemaStage=document.getElementById("cinemaStage");
+const cinemaCanvas=document.getElementById("cinemaCanvas");
+const closeCinemaBtn=document.getElementById("closeCinema");
+const saveCinemaBtn=document.getElementById("saveCinema");
+let cinemaRAF=null, cinemaStart=0, cinemaParticles=[];
+let cinemaRecorder=null, cinemaChunks=[];
+function clamp01(v){ return Math.max(0,Math.min(1,v)); }
+function easeOutBack(p){
+  const c1=1.70158, c3=c1+1;
+  return 1+c3*Math.pow(p-1,3)+c1*Math.pow(p-1,2);
+}
+function resizeCinemaCanvas(){
+  // 内部渲染固定用高分辨率，录出来才不容易糊
+  cinemaCanvas.width=1080;
+  cinemaCanvas.height=1584;
+}
+function sizeCinemaStage(){
+  const r=card.getBoundingClientRect();
+  if(r.width>0 && r.height>0){
+    cinemaStage.style.width=Math.round(r.width)+"px";
+    cinemaStage.style.height=Math.round(r.height)+"px";
+  }else{
+    cinemaStage.style.width="min(92vw,400px)";
+    cinemaStage.style.height="";
+  }
+}
+function makeCinemaParticles(){
+  cinemaParticles=[];
+  const fx=currentFx;
+  for(let i=0;i<86;i++){
+    const roll=Math.random();
+    const kind=roll<fx.mix.heart?"heart":(roll<fx.mix.heart+fx.mix.spark?"spark":"petal");
+    cinemaParticles.push({
+      x:Math.random()*1.08-0.04,
+      y:Math.random()*1.08-0.04,
+      r:kind==="heart"?7+Math.random()*30:1.2+Math.random()*4,
+      vy:0.02+Math.random()*0.08,
+      vx:(Math.random()-0.5)*0.03,
+      rot:(Math.random()*0.9-0.45),
+      kind:kind,
+      alpha:kind==="heart"?0.10+Math.random()*0.30:0.30+Math.random()*0.55,
+      glow:Math.random()<0.5,
+      col:fx.col,
+      glowCol:fx.glow
+    });
+  }
+}
+// 稳定伪随机：保证每帧碎片位置一致，录制不抖
+function burstRand(i,salt){
+  const x=Math.sin(i*127.1+salt*311.7+1.3)*43758.5453;
+  return x-Math.floor(x);
+}
+function drawCinemaFrame(now){
+  const ctx=cinemaCanvas.getContext("2d");
+  const W=cinemaCanvas.width,H=cinemaCanvas.height;
+  const t=(now-cinemaStart)/1000;
+  const cycle=10;
+  const phase=t%cycle;
+  const fadeOut=clamp01((cycle-phase-0.75)/0.75);
+
+  // 镜头微震：幅度已调到很轻，只有一丝呼吸感（爆炸心动最强也只有几像素）
+  let shakeX=0, shakeY=0;
+  if(currentFx.shake>0){
+    [3,6,9].forEach(function(bs){
+      const sp=clamp01((phase-bs)/0.35);
+      if(sp>0&&sp<1){
+        const amp=(1-sp)*4*currentFx.shake;
+        shakeX+=Math.sin(t*92+bs*13)*amp;
+        shakeY+=Math.cos(t*87+bs*29)*amp;
+      }
+    });
+  }
+
+  // 底色：跟随所选特效的配色，像电影打光（四边留出震动余量）
+  const bg=ctx.createLinearGradient(0,0,W,H);
+  const stops=currentFx.bg;
+  bg.addColorStop(0,stops[0]);
+  bg.addColorStop(.34,stops[1]);
+  bg.addColorStop(.67,stops[2]);
+  bg.addColorStop(1,stops[3]);
+  ctx.fillStyle=bg;
+  ctx.fillRect(-60,-60,W+120,H+120);
+  ctx.save();
+  ctx.translate(shakeX,shakeY);
+
+  // 背景层带轻微镜头推拉/移动，更有短片感
+  ctx.save();
+  const cam=1+0.05*Math.sin(t*0.34)+0.02*Math.sin(t*0.72);
+  const panX=W*0.02*Math.sin(t*0.21);
+  const panY=H*0.018*Math.cos(t*0.17);
+  ctx.translate(W/2,H/2); ctx.scale(cam,cam); ctx.translate(-W/2+panX,-H/2+panY);
+
+  // 缓慢移动的主光源
+  const gx=W*(0.5+0.16*Math.sin(t*0.34));
+  const gy=H*(0.36+0.08*Math.cos(t*0.26));
+  const glow=ctx.createRadialGradient(gx,gy,10,gx,gy,Math.max(W,H)*0.62);
+  glow.addColorStop(0,"rgba(255,255,255,.26)");
+  glow.addColorStop(.45,"rgba(255,255,255,.08)");
+  glow.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=glow; ctx.fillRect(0,0,W,H);
+
+  // 旋转柔光
+  ctx.save();
+  ctx.translate(W/2,H*0.52); ctx.rotate(Math.sin(t*0.28)*0.24);
+  const ray=ctx.createLinearGradient(-W*0.5,0,W*0.5,0);
+  ray.addColorStop(0,"rgba(255,255,255,0)");
+  ray.addColorStop(.5,"rgba(255,255,255,.10)");
+  ray.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=ray;
+  ctx.beginPath();
+  ctx.moveTo(-W*0.6,0); ctx.lineTo(W*0.6,0);
+  ctx.lineTo(W*0.4,H*0.7); ctx.lineTo(-W*0.4,H*0.7);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+
+  // 背景爱心、花瓣与光斑
+  cinemaParticles.forEach(function(p,idx){
+    const y=((p.y - p.vy*t/cycle)%1+1)%1;
+    const x=((p.x + p.vx*t/cycle)%1+1)%1;
+    const px=x*W, py=y*H;
+    ctx.save();
+    ctx.globalAlpha=p.alpha*fadeOut;
+    if(p.glow){ ctx.shadowColor="rgba("+p.glowCol+",.85)"; ctx.shadowBlur=p.r*0.6; }
+    if(p.kind==="heart") heart(ctx,px,py,p.r*1.35,"rgba("+p.col+","+(p.alpha*.75)+")",p.rot);
+    else if(p.kind==="petal") petal(ctx,px,py,p.r*1.5,"rgba("+p.col+","+(p.alpha*.75)+")",p.rot);
+    else sparkle(ctx,px,py,p.r,"rgba("+p.col+","+(p.alpha*.8)+")");
+    ctx.restore();
+  });
+  ctx.restore();
+
+  // 中央大心：随节拍强脉动，爆炸点同步猛跳一下（弱化辉光，避免发糊）
+  const heartP=clamp01((phase-0.75)/0.7);
+  if(heartP>0){
+    let beat=Math.sin(t*2.4)*0.04;
+    [0.85,3,6,9].forEach(function(bs){
+      const bp=clamp01((phase-bs)/0.5);
+      if(bp>0&&bp<1) beat+=(1-bp)*0.16;
+    });
+    ctx.save();
+    ctx.globalAlpha=heartP*fadeOut*0.08;
+    const pulse=1+beat;
+    heart(ctx,W/2,H*0.52,Math.min(W,H)*0.42*pulse,"rgba("+currentFx.col+",.85)",0);
+    ctx.restore();
+  }
+
+  // 爆炸特效：白闪 + 双冲击波 + 放射速度线 + 碎片飞散（小爱心/拖尾火花/余烬）
+  function explode(start,scale){
+    const cx=W/2, cy=H*0.52;
+    // 白闪
+    const flash=clamp01((phase-start)/0.16);
+    if(flash>0&&flash<1){
+      ctx.save();
+      ctx.globalAlpha=(1-flash)*0.5;
+      ctx.fillStyle="#fff";
+      ctx.fillRect(-60,-60,W+120,H+120);
+      ctx.restore();
+    }
+    // 双层冲击波光环
+    [0,0.12].forEach(function(off){
+      const rp=clamp01((phase-start-off)/0.95);
+      if(rp<=0||rp>=1) return;
+      const r=Math.max(W,H)*(0.06+rp*0.64)*scale;
+      ctx.save();
+      ctx.globalAlpha=(1-rp)*0.8;
+      ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+      ctx.lineWidth=Math.max(8,W*0.03*(1-rp));
+      ctx.strokeStyle="rgba(255,246,230,.95)";
+      ctx.shadowColor="rgba(255,190,215,.9)";
+      ctx.shadowBlur=36;
+      ctx.stroke();
+      ctx.restore();
+    });
+    // 放射速度线
+    const lp=clamp01((phase-start)/0.5);
+    if(lp>0&&lp<1){
+      ctx.save();
+      ctx.globalAlpha=(1-lp)*0.6;
+      for(let i=0;i<30;i++){
+        const a=burstRand(i,1)*Math.PI*2;
+        const r1=Math.min(W,H)*(0.14+lp*0.38);
+        const r2=r1+Math.min(W,H)*(0.16+burstRand(i,2)*0.24)*(1-lp);
+        ctx.beginPath();
+        ctx.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);
+        ctx.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2);
+        ctx.lineWidth=Math.max(2,W*0.0045*(1-lp));
+        ctx.strokeStyle="rgba(255,255,255,.9)";
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    // 碎片：小爱心 + 拖尾火花 + 星光余烬
+    const dp=clamp01((phase-start)/1.05);
+    if(dp>0&&dp<1){
+      const ease=1-Math.pow(1-dp,2.2);
+      for(let i=0;i<46;i++){
+        const a=burstRand(i,3)*Math.PI*2;
+        const sp=(0.35+burstRand(i,4)*0.65)*scale;
+        const dist=Math.min(W,H)*0.52*sp*ease;
+        const px=cx+Math.cos(a)*dist;
+        const py=cy+Math.sin(a)*dist+dist*0.14;
+        const s=(8+burstRand(i,5)*17)*scale;
+        const alpha=(1-dp)*0.95;
+        const kind=burstRand(i,6);
+        ctx.save();
+        ctx.globalAlpha=alpha;
+        if(kind<0.4){
+          heart(ctx,px,py,s,"rgba(255,235,242,.95)",a);
+        }else if(kind<0.72){
+          const tx=px-Math.cos(a)*s*2.6, ty=py-Math.sin(a)*s*2.6;
+          const grad=ctx.createLinearGradient(tx,ty,px,py);
+          grad.addColorStop(0,"rgba(255,255,255,0)");
+          grad.addColorStop(1,"rgba(255,242,205,.95)");
+          ctx.strokeStyle=grad;
+          ctx.lineWidth=Math.max(2,s*0.3);
+          ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(px,py); ctx.stroke();
+          sparkle(ctx,px,py,s*0.42,"rgba(255,252,235,.95)");
+        }else{
+          sparkle(ctx,px,py,s*0.5,"rgba(255,250,230,.95)");
+        }
+        ctx.restore();
+      }
+    }
+  }
+  // 流星雨：流星拖着长尾巴划过，尾声轻闪
+  function meteors(start){
+    for(let i=0;i<5;i++){
+      const delay=burstRand(i,11)*0.5;
+      const mp=clamp01((phase-start-delay)/0.55);
+      if(mp<=0||mp>=1) continue;
+      const a=Math.PI*(0.15+burstRand(i,12)*0.25);
+      const sx=W*(0.25+burstRand(i,13)*0.6), sy=H*(0.08+burstRand(i,14)*0.35);
+      const len=Math.min(W,H)*(0.3+burstRand(i,15)*0.2);
+      const dist=mp*len*1.6;
+      const ex=sx+Math.cos(a)*dist, ey=sy+Math.sin(a)*dist;
+      const tx=ex-Math.cos(a)*len*(1-mp*0.4), ty=ey-Math.sin(a)*len*(1-mp*0.4);
+      const grad=ctx.createLinearGradient(tx,ty,ex,ey);
+      grad.addColorStop(0,"rgba(255,255,255,0)");
+      grad.addColorStop(1,"rgba("+currentFx.col+",.95)");
+      ctx.save();
+      ctx.globalAlpha=Math.sin(mp*Math.PI)*0.95;
+      ctx.strokeStyle=grad;
+      ctx.lineWidth=Math.max(2,W*0.006);
+      ctx.shadowColor="rgba("+currentFx.glow+",.9)";
+      ctx.shadowBlur=18;
+      ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(ex,ey); ctx.stroke();
+      sparkle(ctx,ex,ey,6,"rgba(255,255,255,.95)");
+      ctx.restore();
+    }
+    const fp=clamp01((phase-start-0.9)/0.4);
+    if(fp>0&&fp<1){
+      ctx.save();
+      ctx.globalAlpha=(1-fp)*0.28;
+      ctx.fillStyle="#fff";
+      ctx.fillRect(-60,-60,W+120,H+120);
+      ctx.restore();
+    }
+  }
+  // 极光霓虹：流动光带 + 柔和光脉冲
+  function auroraRibbons(){
+    const on=clamp01((phase-0.5)/1);
+    if(on<=0) return;
+    for(let b=0;b<3;b++){
+      ctx.save();
+      ctx.globalAlpha=0.16*on*fadeOut+0.05;
+      ctx.beginPath();
+      const baseY=H*(0.2+b*0.18);
+      ctx.moveTo(-60,baseY);
+      for(let x=-60;x<=W+60;x+=W/24){
+        const y=baseY+Math.sin(x/W*4+t*(0.7+b*0.22)+b*2)*H*0.05+Math.sin(x/W*9+t*0.4)*H*0.02;
+        ctx.lineTo(x,y);
+      }
+      ctx.lineTo(W+60,baseY+H*0.3);
+      ctx.lineTo(-60,baseY+H*0.3);
+      ctx.closePath();
+      const ag=ctx.createLinearGradient(0,baseY-H*0.05,0,baseY+H*0.3);
+      ag.addColorStop(0,"rgba("+currentFx.glow+",0)");
+      ag.addColorStop(.5,"rgba("+currentFx.glow+",.5)");
+      ag.addColorStop(1,"rgba("+currentFx.glow+",0)");
+      ctx.fillStyle=ag;
+      ctx.filter="blur(18px)";
+      ctx.fill();
+      ctx.restore();
+    }
+    [1.5,4.5,7.5].forEach(function(ps){
+      const p=clamp01((phase-ps)/1.6);
+      if(p<=0||p>=1) return;
+      ctx.save();
+      ctx.globalAlpha=(1-p)*0.25;
+      ctx.beginPath(); ctx.arc(W/2,H*0.52,Math.min(W,H)*(0.1+p*0.5),0,Math.PI*2);
+      ctx.lineWidth=Math.max(4,W*0.012*(1-p));
+      ctx.strokeStyle="rgba("+currentFx.col+",.9)";
+      ctx.stroke();
+      ctx.restore();
+    });
+  }
+  // 花瓣风暴：花瓣与爱心旋涡状卷出画面
+  function petalStorm(start){
+    const p=clamp01((phase-start)/1.3);
+    if(p<=0||p>=1) return;
+    const ease=1-Math.pow(1-p,1.8);
+    for(let i=0;i<34;i++){
+      const a0=burstRand(i,21)*Math.PI*2;
+      const a=a0+ease*2.4;
+      const dist=Math.min(W,H)*(0.12+ease*(0.3+burstRand(i,22)*0.3));
+      const px=W/2+Math.cos(a)*dist;
+      const py=H*0.52+Math.sin(a)*dist*1.15;
+      const s=10+burstRand(i,23)*20;
+      ctx.save();
+      ctx.globalAlpha=(1-p)*0.9;
+      ctx.shadowColor="rgba("+currentFx.glow+",.8)";
+      ctx.shadowBlur=16;
+      if(burstRand(i,24)<0.35) heart(ctx,px,py,s,"rgba("+currentFx.col+",.95)",a*2);
+      else petal(ctx,px,py,s*1.3,"rgba("+currentFx.col+",.95)",a*2);
+      ctx.restore();
+    }
+  }
+  // 鎏金烟花：火箭升空后炸开成金色火花环
+  function fireworks(start){
+    for(let k=0;k<3;k++){
+      const s0=start+k*0.45;
+      const p=clamp01((phase-s0)/1.1);
+      if(p<=0||p>=1) continue;
+      const cx=W*(0.3+burstRand(k,31)*0.4);
+      const cy=H*(0.28+burstRand(k,32)*0.3);
+      const riseP=clamp01(p/0.25);
+      if(riseP<1){
+        const ry=H*0.9-(H*0.9-cy)*riseP;
+        ctx.save();
+        ctx.globalAlpha=0.9;
+        const tg=ctx.createLinearGradient(cx,ry+120,cx,ry);
+        tg.addColorStop(0,"rgba(255,255,255,0)");
+        tg.addColorStop(1,"rgba("+currentFx.col+",.95)");
+        ctx.strokeStyle=tg;
+        ctx.lineWidth=Math.max(2,W*0.004);
+        ctx.beginPath(); ctx.moveTo(cx,ry+120); ctx.lineTo(cx,ry); ctx.stroke();
+        ctx.restore();
+      }
+      const bp=clamp01((p-0.25)/0.75);
+      if(bp>0&&bp<1){
+        const ease=1-Math.pow(1-bp,2);
+        for(let i=0;i<26;i++){
+          const a=burstRand(i+k*50,33)*Math.PI*2;
+          const dist=Math.min(W,H)*(0.05+ease*(0.12+burstRand(i,34)*0.22));
+          const px=cx+Math.cos(a)*dist, py=cy+Math.sin(a)*dist+dist*0.1;
+          const tx=px-Math.cos(a)*18, ty=py-Math.sin(a)*18;
+          ctx.save();
+          ctx.globalAlpha=(1-bp)*0.95;
+          const gg=ctx.createLinearGradient(tx,ty,px,py);
+          gg.addColorStop(0,"rgba("+currentFx.col+",0)");
+          gg.addColorStop(1,"rgba(255,246,210,.95)");
+          ctx.strokeStyle=gg;
+          ctx.lineWidth=Math.max(2,W*0.0035);
+          ctx.beginPath(); ctx.moveTo(tx,ty); ctx.lineTo(px,py); ctx.stroke();
+          ctx.restore();
+        }
+        ctx.save();
+        ctx.globalAlpha=(1-bp)*0.7;
+        sparkle(ctx,cx,cy,14*(1-bp),"rgba(255,252,240,.95)");
+        ctx.restore();
+      }
+    }
+  }
+  // 按所选特效播放对应的重头戏
+  if(currentFx.fx==="boom"){
+    explode(0.85,0.55);   // 开场大心炸开，接住文字
+    explode(3,0.8);
+    explode(6,1);         // 中段最猛的一下
+    explode(9,1.1);       // 结尾收束大爆炸
+  }else if(currentFx.fx==="meteor"){
+    meteors(0.85);
+    meteors(3); meteors(6); meteors(9);
+  }else if(currentFx.fx==="aurora"){
+    auroraRibbons();
+  }else if(currentFx.fx==="petal"){
+    petalStorm(0.85);
+    petalStorm(3); petalStorm(6); petalStorm(9);
+  }else{
+    fireworks(0.85);
+    fireworks(3); fireworks(6); fireworks(9);
+  }
+
+  // 文字层
+  const n=names();
+  const st=currentStyle;
+  ctx.textAlign="center"; ctx.textBaseline="middle";
+
+  // 心情标签
+  const labelP=clamp01(phase/0.7);
+  const labelScale=0.55+0.45*easeOutBack(labelP);
+  const labelY=H*0.17;
+  ctx.save();
+  ctx.globalAlpha=labelP*fadeOut;
+  ctx.translate(W/2,labelY); ctx.scale(labelScale,labelScale);
+  ctx.font=(Math.max(22,W*0.058))+'px "KaiTi","STKaiti","Songti SC",serif';
+  const labelText=labels[currentTab]||"心动";
+  const lw=ctx.measureText(labelText).width;
+  const pad=W*0.032;
+  const pillW=lw+pad*2;
+  const pillH=W*0.072;
+  roundRect(ctx,-pillW/2,-pillH/2,pillW,pillH,pillH/2);
+  ctx.fillStyle="rgba(255,255,255,.16)"; ctx.fill();
+  ctx.strokeStyle=rgba(st.gold,.85); ctx.lineWidth=Math.max(2,W*0.0022); ctx.stroke();
+  ctx.fillStyle=rgba(st.gold,1);
+  ctx.fillText(labelText,0,1);
+  ctx.restore();
+
+  // to 你
+  const toP=clamp01((phase-0.4)/0.6);
+  ctx.save();
+  ctx.globalAlpha=toP*fadeOut;
+  ctx.font='bold '+(Math.max(18,W*0.055))+'px "KaiTi","STKaiti","Songti SC",serif';
+  ctx.fillStyle="rgba(255,248,239,.94)";
+  ctx.textAlign="left";
+  ctx.fillText("to "+n.to,W*0.12,H*0.27);
+  ctx.restore();
+
+  // 正文：逐行从小到大，带回弹
+  const text=(currentSentence||"想你，是今天最重要的事。");
+  // 长情话自动缩小字号，保证文字块始终居中且不压到落款
+  let fs=Math.min(160,Math.max(72,W*0.115));
+  let lines,lh;
+  const maxTextH=H*0.40;
+  for(;;){
+    ctx.font='bold '+fs+'px "KaiTi","STKaiti","Songti SC",serif';
+    lines=wrapText(ctx,text,W*0.78);
+    lh=fs*1.42;
+    if((lines.length-1)*lh<=maxTextH || fs<=72) break;
+    fs-=8;
+  }
+  const startY=H*0.50-((lines.length-1)*lh)/2;
+  lines.forEach(function(line,i){
+    const p=clamp01((phase-(1.15+i*0.34))/0.55);
+    // 每行文字落地时，背后炸开一圈柔光，像烟花点亮
+    if(p>0&&p<0.5){
+      const ga=(1-p/0.5)*0.4;
+      const gr=ctx.createRadialGradient(W/2,startY+i*lh,10,W/2,startY+i*lh,fs*2.4);
+      gr.addColorStop(0,"rgba(255,255,255,"+(ga*0.7)+")");
+      gr.addColorStop(1,"rgba(255,255,255,0)");
+      ctx.save();
+      ctx.globalAlpha=ga;
+      ctx.fillStyle=gr;
+      ctx.fillRect(W/2-fs*2.6,startY+i*lh-fs*2.6,fs*5.2,fs*5.2);
+      ctx.restore();
+    }
+    const sc=0.52+0.48*easeOutBack(p);
+    ctx.save();
+    ctx.globalAlpha=p*fadeOut;
+    ctx.translate(W/2,startY+i*lh);
+    ctx.scale(sc,sc);
+    ctx.font='bold '+fs+'px "KaiTi","STKaiti","Songti SC",serif';
+    ctx.fillStyle="#fff8f2";
+    ctx.shadowColor="rgba(70,0,14,.5)";
+    ctx.shadowBlur=fs*0.08;
+    ctx.shadowOffsetY=2;
+    ctx.fillText(line,0,0);
+    ctx.restore();
+  });
+
+  // 落款：更醒目，避免被背景吃掉
+  const fromP=clamp01((phase-3.6)/0.6);
+  ctx.save();
+  ctx.globalAlpha=fromP*fadeOut;
+  ctx.font='bold italic '+(Math.max(26,W*0.062))+'px "KaiTi","STKaiti","Songti SC",serif';
+  ctx.fillStyle="#fff6e6";
+  ctx.textAlign="right";
+  ctx.shadowColor="rgba(70,0,18,.62)";
+  ctx.shadowBlur=24;
+  ctx.shadowOffsetY=4;
+  ctx.fillText("爱你的 "+n.from,W*0.88,H*0.78);
+  ctx.restore();
+
+  // 结尾柔光闪一下
+  const ending=clamp01((phase-9.2)/0.9);
+  if(ending>0){
+    ctx.save();
+    ctx.globalAlpha=(1-ending)*fadeOut*0.5;
+    const shine=ctx.createRadialGradient(W/2,H*0.52,10,W/2,H*0.52,Math.max(W,H)*0.55);
+    shine.addColorStop(0,"rgba(255,255,255,.5)");
+    shine.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle=shine; ctx.fillRect(0,0,W,H);
+    ctx.restore();
+  }
+
+  ctx.restore(); // 结束镜头震动
+
+  // 柔边暗角，更像短片画面
+  const vignette=ctx.createRadialGradient(W/2,H*0.52,Math.min(W,H)*0.42,W/2,H*0.52,Math.max(W,H)*0.78);
+  vignette.addColorStop(0,"rgba(0,0,0,0)");
+  vignette.addColorStop(1,"rgba(20,0,10,.34)");
+  ctx.fillStyle=vignette; ctx.fillRect(0,0,W,H);
+
+  // 第一帧：用当前默认卡片内容开场，再淡入动画
+  const introA=1-clamp01(phase/0.55);
+  if(introA>0){
+    ctx.save();
+    ctx.globalAlpha=introA;
+    ctx.drawImage(card,0,0,W,H);
+    ctx.restore();
+  }
+
+  cinemaRAF=requestAnimationFrame(drawCinemaFrame);
+}
+function playCinema(){
+  cinema.classList.add("open");
+  sizeCinemaStage();
+  resizeCinemaCanvas();
+  makeCinemaParticles();
+  cinemaStart=performance.now();
+  cancelAnimationFrame(cinemaRAF);
+  cinemaRAF=requestAnimationFrame(drawCinemaFrame);
+}
+function stopCinema(){
+  cancelAnimationFrame(cinemaRAF);
+  cinemaRAF=null;
+  if(cinemaRecorder && cinemaRecorder.state==="recording") cinemaRecorder.stop();
+  cinemaRecorder=null;
+  cinema.classList.remove("open");
+  saveCinemaBtn.disabled=false;
+}
+function recordCinema(){
+  if(!cinemaCanvas.captureStream || !window.MediaRecorder){
+    toast("当前浏览器不支持直接保存视频"); return;
+  }
+  if(cinemaRecorder && cinemaRecorder.state==="recording") return;
+  const stream=cinemaCanvas.captureStream(30);
+  // 优先录 MP4，微信里可以直接打开；浏览器不支持时再退回 WebM
+  const mime=["video/mp4;codecs=avc1.42E01E","video/mp4;codecs=avc1.4D401F","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"]
+    .find(function(m){ return MediaRecorder.isTypeSupported(m); });
+  const ext=mime && mime.indexOf("video/mp4")===0 ? "mp4" : "webm";
+  // 更高码率，保证爆炸粒子和文字都清晰不发糊
+  const bitrate=16_000_000;
+  try { cinemaRecorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:bitrate}:undefined); }
+  catch(e){ toast("视频录制启动失败"); return; }
+  cinemaChunks=[];
+  cinemaRecorder.ondataavailable=function(e){ if(e.data && e.data.size) cinemaChunks.push(e.data); };
+  cinemaRecorder.onstop=function(){
+    const blob=new Blob(cinemaChunks,{type:mime||"video/webm"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");
+    a.href=url;
+    a.download="心动视频_"+new Date().toISOString().slice(0,10)+"."+ext;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); },1200);
+    cinemaRecorder=null;
+    saveCinemaBtn.disabled=false;
+    saveCinemaBtn.textContent="生成视频";
+    toast(ext==="mp4" ? "MP4 已保存，可直接发到微信" : "已保存视频（浏览器不支持 MP4，改存 WebM）");
+  };
+  cinemaStart=performance.now();
+  makeCinemaParticles();
+  cinemaRecorder.start();
+  saveCinemaBtn.disabled=true;
+  saveCinemaBtn.textContent="正在生成视频…";
+  toast("正在生成 10 秒心动视频，请稍候…");
+  setTimeout(function(){
+    if(cinemaRecorder && cinemaRecorder.state==="recording") cinemaRecorder.stop();
+  },10300);
 }
 
 document.getElementById("menuBtn").addEventListener("click",openDrawer);
@@ -580,48 +1373,131 @@ document.getElementById("quickSet").addEventListener("click",openDrawer);
 document.getElementById("closeDrawer").addEventListener("click",closeDrawer);
 overlay.addEventListener("click",closeDrawer);
 
+// 恢复上次的名字、情话草稿和卡片设置
+(function restoreState(){
+  const saved=readStore();
+  if(typeof saved.to==="string") toInput.value=saved.to;
+  if(typeof saved.from==="string") fromInput.value=saved.from;
+  if(typeof saved.custom==="string") customInput.value=saved.custom;
+  if(labels[saved.tab]){
+    currentTab=saved.tab;
+    setTabActive(currentTab);
+  }
+  const savedStyle=styles.find(function(s){return s.key===saved.styleKey;});
+  if(savedStyle) currentStyle=savedStyle;
+  const savedFx=videoFx.find(function(f){return f.key===saved.fxKey;});
+  if(savedFx) currentFx=savedFx;
+  if(typeof saved.showDate==="boolean") showDateInput.checked=saved.showDate;
+  if(saved.usingCustom && customInput.value.trim()){
+    usingCustom=true;
+    currentSentence=customInput.value.trim();
+  }
+})();
+
 const styleGrid=document.getElementById("styleGrid");
-styles.forEach(function(st,idx){
+styles.forEach(function(st){
   const b=document.createElement("button");
-  b.className="style-btn"+(idx===0?" active":"");
+  b.className="style-btn"+(st===currentStyle?" active":"");
   b.type="button";
+  b.dataset.key=st.key;
   b.innerHTML='<span class="swatch" style="background:linear-gradient(135deg,'+st.bg[0]+','+st.bg[1]+','+st.bg[2]+')"></span><span>'+st.name+'</span>';
   b.addEventListener("click",function(){
-    document.querySelectorAll(".style-btn").forEach(function(x){x.classList.remove("active");});
-    b.classList.add("active");
+    setStyleActive(st.key);
     currentStyle=st;
     seed=Math.floor(Math.random()*1e9);
-    render();
+    render(); playReveal(); persistState();
   });
   styleGrid.appendChild(b);
 });
 
+// 视频特效选择
+const fxGrid=document.getElementById("fxGrid");
+function setFxActive(key){
+  document.querySelectorAll("#fxGrid .style-btn").forEach(function(x){
+    x.classList.toggle("active",x.dataset.key===key);
+  });
+}
+videoFx.forEach(function(fx){
+  const b=document.createElement("button");
+  b.className="style-btn"+(fx===currentFx?" active":"");
+  b.type="button";
+  b.dataset.key=fx.key;
+  b.innerHTML='<span class="swatch" style="background:linear-gradient(135deg,'+fx.bg.join(",")+')"></span><span>'+fx.name+'</span>';
+  b.addEventListener("click",function(){
+    setFxActive(fx.key);
+    currentFx=fx;
+    persistState();
+    toast("视频特效已换成「"+fx.name+"」，点「心动视频」看看效果");
+  });
+  fxGrid.appendChild(b);
+});
+
 document.querySelectorAll(".tab").forEach(function(btn){
   btn.addEventListener("click",function(){
-    document.querySelectorAll(".tab").forEach(function(b){b.classList.remove("active");});
-    btn.classList.add("active");
+    setTabActive(btn.dataset.tab);
     currentTab=btn.dataset.tab;
-    regenerate();
+    regenerate({keepCustom:true});
   });
 });
-[toInput,fromInput].forEach(function(input){ input.addEventListener("input",render); });
+[toInput,fromInput].forEach(function(input){
+  input.addEventListener("input",function(){ render(); persistState(); });
+});
 
 document.getElementById("genBtn").addEventListener("click",function(){
-  regenerate(); closeDrawer(); toast("已生成一张新的心动卡片");
+  regenerate(); closeDrawer(); toast("已生成一张新的情侣心动卡片");
 });
 document.getElementById("quickGen").addEventListener("click",function(){
-  regenerate(); toast("已换一句情话");
+  regenerate({keepCustom:true,toastKeep:true});
+  if(!(usingCustom && customInput.value.trim())) toast("已换一句情话");
+});
+document.getElementById("useCustom").addEventListener("click",function(){
+  const text=customInput.value.trim();
+  if(!text){ toast("先写一句你自己的情话吧"); customInput.focus(); return; }
+  usingCustom=true;
+  currentSentence=text;
+  seed=Math.floor(Math.random()*1e9);
+  render(); playReveal(); persistState();
+  toast("已换上你亲手写的那句");
+});
+document.getElementById("clearCustom").addEventListener("click",function(){
+  customInput.value="";
+  usingCustom=false;
+  regenerate();
+});
+customInput.addEventListener("input",persistState);
+showDateInput.addEventListener("change",function(){
+  render(); persistState();
+  toast(showDateInput.checked?"会印上今天的日期":"日期已隐藏");
 });
 document.getElementById("exportBtn").addEventListener("click",function(){
   exportCurrent(); closeDrawer();
 });
 document.getElementById("quickExport").addEventListener("click",exportCurrent);
+document.getElementById("quickPlay").addEventListener("click",function(){
+  closeDrawer();
+  playCinema();
+});
+closeCinemaBtn.addEventListener("click",stopCinema);
+// 点弹窗外的空白区域也能关闭视频
+cinema.addEventListener("click",function(e){
+  if(e.target===cinema && cinema.classList.contains("open")) stopCinema();
+});
+saveCinemaBtn.addEventListener("click",recordCinema);
+window.addEventListener("resize",function(){
+  if(cinema.classList.contains("open")){
+    sizeCinemaStage();
+    resizeCinemaCanvas();
+  }
+});
+window.addEventListener("keydown",function(e){
+  if(e.key==="Escape" && cinema.classList.contains("open")) stopCinema();
+});
 document.getElementById("batchBtn").addEventListener("click",function(){
   const base=Date.now();
   const cards=[];
   for(let i=0;i<5;i++) cards.push(makeCard(currentTab,currentStyle,pick(currentTab),base+i*137));
   cards.forEach(function(c,i){
-    setTimeout(function(){ download(c,"心动卡片_"+labels[currentTab]+"_"+(i+1)+".png"); },i*300);
+    setTimeout(function(){ download(c,"情侣心动卡片_"+labels[currentTab]+"_"+(i+1)+".png"); },i*300);
   });
   closeDrawer(); toast("正在导出 5 张不同文案的卡片");
 });
@@ -631,9 +1507,33 @@ document.getElementById("mixBtn").addEventListener("click",function(){
   const cards=[];
   for(let i=0;i<5;i++) cards.push(makeCard(currentTab,styles[i],sentence,seed));
   cards.forEach(function(c,i){
-    setTimeout(function(){ download(c,"心动卡片_"+styles[i].name+"_"+(i+1)+".png"); },i*300);
+    setTimeout(function(){ download(c,"情侣心动卡片_"+styles[i].name+"_"+(i+1)+".png"); },i*300);
   });
   closeDrawer(); toast("正在导出 5 套样式、当前文案的卡片");
+});
+
+// 卡片本体的小互动：轻点会冒心，左右滑一下换一句
+let gestureStart=null;
+cardStage.addEventListener("pointerdown",function(e){
+  gestureStart={x:e.clientX,y:e.clientY,time:Date.now()};
+});
+cardStage.addEventListener("pointerup",function(e){
+  if(!gestureStart) return;
+  const dx=e.clientX-gestureStart.x;
+  const dy=e.clientY-gestureStart.y;
+  const dt=Date.now()-gestureStart.time;
+  gestureStart=null;
+  if(Math.abs(dx)>46 && Math.abs(dx)>Math.abs(dy)*1.1 && dt<650){
+    regenerate({keepCustom:true,toastKeep:true});
+    if(!(usingCustom && customInput.value.trim())) toast("换到了新的一句");
+    return;
+  }
+  if(Math.abs(dx)<12 && Math.abs(dy)<12 && dt<420){
+    burstHearts(e.clientX,e.clientY,5);
+    cardStage.classList.remove("wobble");
+    void cardStage.offsetWidth;
+    cardStage.classList.add("wobble");
+  }
 });
 
 const layer=document.getElementById("floatLayer");
@@ -646,8 +1546,8 @@ for(let i=0;i<18;i++){
   layer.appendChild(e);
 }
 
-currentSentence=pick(currentTab);
-render();
+if(!usingCustom || !currentSentence) currentSentence=pick(currentTab);
+render(); playReveal();
 </script>
 </body>
 </html>
