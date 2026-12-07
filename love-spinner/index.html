@@ -868,6 +868,14 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
         $('titleText').textContent = title;
         document.title = '情侣转盘 · ' + title;
       }
+      // 内容切换后：指针归位到第1格，红框文字同步为新场景第1条
+      state.spinning = false; state.spin = null; state.charging = false;
+      state.rotation = -Math.PI/2;
+      lastTickSeg = -1;
+      stage.classList.remove('charging');
+      currentPrizeEl.classList.remove('rewardFx');
+      setCurrentLabel(prizes[0]);
+      drawWheel();
     }
     applySkin(currentSkin);
     state.spins = 0; state.score = 0; state.combo = 0; state.best = '—';
