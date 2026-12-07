@@ -168,6 +168,34 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
   width:min(96vw, 1080px);max-height:92vh;overflow:auto;
   padding:28px 26px;border-radius:26px;text-align:left;
 }
+/* ---- 自定义滚动条（深色霓虹，跟随皮肤色） ---- */
+.configCard, .configCard textarea, .history{
+  scrollbar-width:thin;
+  scrollbar-color:rgba(97,245,255,.45) rgba(255,255,255,.05);
+}
+.configCard::-webkit-scrollbar,
+.configCard textarea::-webkit-scrollbar,
+.history::-webkit-scrollbar{width:9px;height:9px}
+.configCard::-webkit-scrollbar-track,
+.configCard textarea::-webkit-scrollbar-track,
+.history::-webkit-scrollbar-track{
+  background:rgba(255,255,255,.04);border-radius:99px;margin:6px 0;
+}
+.configCard::-webkit-scrollbar-thumb,
+.configCard textarea::-webkit-scrollbar-thumb,
+.history::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--neon),var(--neon2));
+  border-radius:99px;border:2px solid rgba(10,14,30,.85);
+  box-shadow:0 0 10px rgba(97,245,255,.45);
+}
+.configCard::-webkit-scrollbar-thumb:hover,
+.configCard textarea::-webkit-scrollbar-thumb:hover,
+.history::-webkit-scrollbar-thumb:hover{
+  background:linear-gradient(180deg,#fff,var(--neon));
+}
+.configCard::-webkit-scrollbar-button,
+.configCard textarea::-webkit-scrollbar-button,
+.history::-webkit-scrollbar-button{display:none}
 .configStack{display:flex;flex-direction:column;gap:18px}
 .configSection{
   position:relative;z-index:1;
