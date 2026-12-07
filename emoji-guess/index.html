@@ -86,7 +86,51 @@ body{
 .big-btn::after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:rotate(22deg);animation:shine 3s infinite}
 @keyframes shine{0%{left:-60%}60%,100%{left:130%}}
 .big-btn:active{transform:translateY(6px);box-shadow:0 2px 0 #d18c00,0 6px 14px rgba(255,160,30,.3)}
-.foot{margin-bottom:12px;font-size:10px;color:#8d7ba8;letter-spacing:1px}
+.foot{margin-top:8px;margin-bottom:14px;font-size:10px;color:#8d7ba8;letter-spacing:1px}
+
+/* 移动端适配：小屏压缩垂直间距，保证一屏放下不贴边 */
+@media(max-width:430px),(max-height:780px){
+  .floaters span{font-size:20px;opacity:.4}
+  .screen{padding:14px 14px 10px}
+  .start-badge{margin-top:10px;padding:6px 14px}
+  .start-logo{margin-top:10px}
+  .start-logo h1{font-size:33px}
+  .start-logo .sub{margin-top:6px}
+  .demo-card{margin-top:16px;padding:11px 14px}
+  .demo-emojis{margin:6px 0}
+  .demo-emojis b{width:34px;height:34px;font-size:21px;border-radius:10px}
+  .rule{gap:6px}
+  .rule i{padding:3px 7px}
+  .levels{margin-top:16px;gap:7px}
+  .lv{padding:9px 3px;border-radius:13px}
+  .lv span{font-size:9px}
+  .intro-card{margin-top:16px;padding:11px 12px;gap:8px}
+  .steps{gap:10px}
+  .step .ic{width:33px;height:33px;font-size:17px;border-radius:11px}
+  .pv{padding-top:8px}
+  .pv-emojis{margin-top:6px;gap:6px}
+  .pv-emojis b{width:32px;height:32px;font-size:19px;border-radius:9px}
+  .pv-hint{margin-top:6px}
+  .big-btn{margin-bottom:8px;padding:13px 16px;font-size:16px;border-radius:16px}
+  .foot{margin-top:6px;margin-bottom:12px}
+  .hud{gap:6px}
+  .chip{padding:8px 13px;font-size:15px}
+  .progress-wrap{margin-top:12px}
+  .nav-bar{margin-top:12px;gap:6px}
+  .nav{gap:3px}
+  .nav button{width:26px;height:26px;font-size:11px;border-radius:8px}
+  .nav-arrow{width:26px;height:26px;font-size:16px;border-radius:8px}
+  .rank-line{margin-top:12px}
+  .combo{top:148px}
+}
+/* 超小屏（如 iPhone SE）：进一步压缩，确保按钮完整可见 */
+@media(max-width:360px){
+  .demo-card{margin-top:12px}
+  .levels{margin-top:12px}
+  .intro-card{margin-top:12px}
+  .demo-emojis b{width:31px;height:31px;font-size:19px}
+  .big-btn{padding:12px 14px;font-size:15px}
+}
 
 /* 游戏页 */
 .hud{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:3}
