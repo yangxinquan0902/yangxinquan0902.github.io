@@ -118,8 +118,8 @@ body{
   .progress-wrap{margin-top:12px}
   .nav-bar{margin-top:12px;gap:6px}
   .nav{gap:3px}
-  .nav button{width:26px;height:26px;font-size:11px;border-radius:8px}
-  .nav-arrow{width:26px;height:26px;font-size:16px;border-radius:8px}
+  .nav button{height:28px;font-size:11px;border-radius:8px}
+  .nav-arrow{width:28px;height:28px;font-size:16px;border-radius:8px}
   .rank-line{margin-top:12px}
   .combo{top:148px}
 }
@@ -139,12 +139,12 @@ body{
 .chip .v{color:var(--gold);font-variant-numeric:tabular-nums}
 .progress-wrap{width:100%;margin-top:16px;height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;position:relative;z-index:3}
 .progress-bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--gold),var(--pink));box-shadow:0 0 14px rgba(255,213,74,.7);transition:width .5s cubic-bezier(.2,.9,.3,1)}
-.nav-bar{width:100%;display:flex;align-items:center;gap:10px;margin-top:16px;position:relative;z-index:4}
-.nav-arrow{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:.2s;font-family:inherit;padding:0}
+.nav-bar{width:100%;display:flex;align-items:center;gap:8px;margin-top:16px;position:relative;z-index:4}
+.nav-arrow{width:32px;height:32px;flex:none;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:.2s;font-family:inherit;padding:0}
 .nav-arrow:hover:not(:disabled){background:rgba(255,255,255,.2);transform:scale(1.08)}
 .nav-arrow:disabled{opacity:.25;cursor:not-allowed}
-.nav{display:flex;gap:7px;flex:1;justify-content:center}
-.nav button{width:32px;height:32px;flex:none;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#cbb8e8;font-size:13px;font-weight:900;cursor:pointer;transition:.2s;padding:0}
+.nav{display:flex;gap:5px;flex:1;justify-content:center;min-width:0}
+.nav button{flex:1 1 0;min-width:0;width:auto;max-width:34px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#cbb8e8;font-size:13px;font-weight:900;cursor:pointer;transition:.2s;padding:0}
 .nav button:hover{transform:translateY(-2px)}
 .nav button.cur{background:linear-gradient(135deg,var(--gold),#ff9a3d);color:#3b2b00;border-color:#ffe08a;transform:translateY(-3px) scale(1.1);box-shadow:0 5px 14px rgba(255,180,50,.5)}
 .nav button.ok{background:rgba(62,232,143,.22);border-color:var(--green);color:#8bffc4}
