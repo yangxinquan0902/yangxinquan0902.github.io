@@ -124,7 +124,7 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
   45%{transform:scale(1.16)}
 }
 .menuBtn{
-  position:fixed;top:18px;left:18px;z-index:90;
+  position:fixed;left:18px;bottom:18px;z-index:90;
   touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
   width:56px;height:56px;border-radius:16px;
   border:1px solid var(--border);background:rgba(14,19,40,.88);
@@ -171,6 +171,22 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
   width:min(96vw, 1080px);max-height:92vh;overflow:auto;
   padding:28px 26px;border-radius:26px;text-align:left;
 }
+.configClose{
+  position:absolute;top:16px;right:18px;z-index:12;
+  width:46px;height:46px;border-radius:14px;
+  display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.06);color:var(--muted);
+  font-size:1.5rem;line-height:1;cursor:pointer;
+  transition:background .18s,color .18s,transform .18s,border-color .18s;
+}
+.configClose:hover{
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  color:#061024;border-color:transparent;transform:rotate(90deg);
+  box-shadow:0 6px 20px rgba(97,245,255,.35);
+}
+.configClose:active{transform:rotate(90deg) scale(.92)}
+.configCard h3{padding-right:60px}
 /* ---- 自定义滚动条（深色霓虹，跟随皮肤色） ---- */
 .configCard, .configCard textarea, .history{
   scrollbar-width:thin;
@@ -381,6 +397,7 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
 
 <div class="modal" id="configModal">
   <div class="rewardCard configCard">
+    <button class="configClose" id="configClose" aria-label="关闭配置">✕</button>
     <h3>⚙️ 配置</h3>
     <div class="configStack">
       <section class="configSection">
@@ -918,7 +935,7 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
       dragging=false;
       configBtn.classList.remove('dragging');
       if(btnDragMoved){
-        localStorage.setItem('menuBtnPos', JSON.stringify({
+        localStorage.setItem('menuBtnPos2', JSON.stringify({
           left: configBtn.style.left, top: configBtn.style.top
         }));
       }
@@ -927,7 +944,7 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     configBtn.addEventListener('pointercancel', endDrag);
     // restore saved position
     try{
-      const pos = JSON.parse(localStorage.getItem('menuBtnPos')||'null');
+      const pos = JSON.parse(localStorage.getItem('menuBtnPos2')||'null');
       if(pos && pos.left && pos.top){
         configBtn.style.left = pos.left;
         configBtn.style.top = pos.top;
@@ -935,6 +952,7 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     }catch(err){}
   })();
   configModal.addEventListener('click', e=>{ if(e.target.id==='configModal') configModal.classList.remove('on'); });
+  $('configClose').addEventListener('click', ()=>configModal.classList.remove('on'));
   // 内容或标题变化即时生效（防抖，避免每敲一个字都重建转盘）
   let applyTimer = null;
   function applyContent(){
