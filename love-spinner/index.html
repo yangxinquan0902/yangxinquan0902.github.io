@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情侣转盘</title>
+<style>
+:root{
+  --bg:#050713;
+  --bg2:#0b1024;
+  --tint1:rgba(97,245,255,.16);
+  --tint2:rgba(255,91,246,.15);
+  --tint3:rgba(255,212,94,.11);
+  --ink:#f7f9ff;
+  --muted:#9aa6c4;
+  --neon:#61f5ff;
+  --neon2:#ff5bf6;
+  --neon3:#ffd45e;
+  --card:rgba(18,24,48,.84);
+  --border:rgba(120,170,255,.16);
+  --radius:22px;
+  font-size:16px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1000px 620px at 12% -10%, var(--tint1), transparent 60%),
+    radial-gradient(900px 620px at 92% 8%, var(--tint2), transparent 62%),
+    radial-gradient(800px 600px at 50% 110%, var(--tint3), transparent 62%),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+  color:var(--ink);
+  font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(110,160,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110,160,255,.05) 1px, transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(circle at 50% 30%, #000 10%, transparent 75%);
+}
+.app{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:26px 20px 40px}
+.header{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:20px;text-align:center}
+.title-block h1{
+  display:inline-block;max-width:96%;
+  margin:0 0 12px;padding:10px 26px;border-radius:18px;
+  background:linear-gradient(100deg,var(--neon),var(--neon2));
+  color:#fff;font-size:2.05rem;font-weight:900;letter-spacing:1px;
+  -webkit-text-stroke:1.6px rgba(24,12,45,.85);
+  paint-order:stroke fill;
+  text-shadow:0 2px 0 rgba(24,12,45,.55);
+  box-shadow:0 10px 28px rgba(0,0,0,.32);
+  transition:background .3s;
+}
+.title-block p{
+  margin:0;color:var(--neon2);font-size:1.02rem;font-weight:700;letter-spacing:2px;
+  text-shadow:0 0 12px rgba(255,255,255,.12);
+  transition:color .3s;
+}
+.brandTag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 18px;border-radius:99px;margin-bottom:12px;
+  background:linear-gradient(90deg,rgba(97,245,255,.14),rgba(255,91,246,.14));
+  border:1px solid rgba(97,245,255,.3);
+  color:#fff;font-size:1rem;font-weight:700;letter-spacing:2px;
+  box-shadow:0 0 18px rgba(97,245,255,.15);
+}
+main{display:grid;grid-template-columns:1fr;gap:22px}
+.stage{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;min-height:560px;padding:18px 12px 12px;
+}
+.ring{
+  position:relative;width:min(90vw,560px);aspect-ratio:1;
+  border-radius:50%;
+  background:conic-gradient(from 0deg,#61f5ff33,#ff5bf633,#ffd45e33,#61f5ff33);
+  padding:12px;
+  box-shadow:0 0 0 1px rgba(97,245,255,.16),0 0 40px rgba(97,245,255,.10),0 22px 60px rgba(0,0,0,.45);
+}
+.wheelWrap{position:relative;width:100%;height:100%;filter:drop-shadow(0 12px 34px rgba(0,0,0,.45))}
+canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
+.pointer{
+  position:absolute;top:-2%;left:50%;transform:translateX(-50%);
+  width:64px;height:84px;z-index:5;pointer-events:none;
+  filter:drop-shadow(0 0 12px rgba(255,91,246,.6));
+}
+.pointer svg{width:100%;height:100%}
+.chargeFx{
+  position:absolute;inset:-8%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,212,94,.28),transparent 65%);
+  opacity:0;transition:opacity .18s;
+}
+.stage.charging .chargeFx{opacity:1}
+.hubBtn{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:22%;aspect-ratio:1;border:0;border-radius:50%;
+  background:radial-gradient(circle at 30% 25%, #fff2, #0d1330 68%);
+  color:#fff;font-size:1.12rem;font-weight:800;cursor:pointer;letter-spacing:1px;
+  border:1px solid rgba(97,245,255,.35);
+  box-shadow:0 0 24px rgba(97,245,255,.18), inset 0 0 20px rgba(97,245,255,.08);
+  text-shadow:0 0 10px rgba(97,245,255,.6);
+  transition:transform .16s, box-shadow .16s;
+  touch-action:none;user-select:none;-webkit-user-select:none;
+}
+.hubBtn:hover{transform:translate(-50%,-50%) scale(1.05)}
+.hubBtn:active,.stage.charging .hubBtn{transform:translate(-50%,-50%) scale(.94)}
+.hubBtn small{display:block;font-size:.64rem;color:var(--muted);font-weight:500;margin-top:2px}
+.hubHeart{
+  display:inline-block;margin-right:5px;font-size:1.15em;line-height:1;
+  background:linear-gradient(135deg,#ff9ecb,#ff4d88);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 6px rgba(255,77,136,.8));
+  animation:heartBeat 1.8s ease-in-out infinite;
+}
+@keyframes heartBeat{
+  0%,100%{transform:scale(1)}
+  15%{transform:scale(1.22)}
+  30%{transform:scale(1)}
+  45%{transform:scale(1.16)}
+}
+.menuBtn{
+  position:fixed;top:18px;left:18px;z-index:90;
+  touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;
+  width:56px;height:56px;border-radius:16px;
+  border:1px solid var(--border);background:rgba(14,19,40,.88);
+  color:var(--ink);font-size:1.3rem;cursor:pointer;
+  display:grid;place-items:center;
+  box-shadow:0 8px 22px rgba(0,0,0,.28), inset 0 0 14px rgba(97,245,255,.06);
+  backdrop-filter:blur(6px);
+}
+.menuBtn:hover{border-color:rgba(97,245,255,.45);box-shadow:0 0 20px rgba(97,245,255,.28)}
+.menuBtn.dragging{cursor:grabbing;opacity:.85}
+.menuBtn .bars{display:flex;flex-direction:column;gap:5px}
+.menuBtn .bars i{width:22px;height:2.5px;border-radius:99px;background:currentColor;display:block}
+.title-block{position:relative;padding-right:0}
+.currentPrize{
+  position:relative;top:auto;left:auto;transform:none;
+  z-index:8;padding:14px 0;margin-bottom:16px;
+  color:#fff;font-size:2.8rem;font-weight:900;letter-spacing:1px;
+  white-space:normal;max-width:92%;line-height:1.35;
+  text-align:center;text-shadow:0 0 18px rgba(255,255,255,.22);
+}
+.currentPrize.rewardFx{
+  color:#fff;
+  text-shadow:0 0 10px rgba(255,255,255,.85), 0 0 26px rgba(255,255,255,.45);
+  animation:rewardPop .8s ease-out;
+}
+@keyframes rewardPop{
+  0%{transform:scale(.9);opacity:.7}
+  45%{transform:scale(1.08)}
+  100%{transform:scale(1);opacity:1}
+}
+.skinGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.skinCard{
+  position:relative;padding:8px 10px;border-radius:12px;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  font-size:.82rem;color:#fff;text-align:left;
+}
+.skinCard small{display:block;font-size:.62rem;color:rgba(0,0,0,.72);margin-top:2px}
+.skinCard.on{border-color:var(--neon);box-shadow:0 0 14px rgba(97,245,255,.22)}
+.skinCard .swatches{display:flex;gap:4px;margin-top:5px}
+.skinCard .swatches i{width:11px;height:11px;border-radius:50%;display:block}
+.rewardCard.configCard{
+  width:min(96vw, 1080px);max-height:92vh;overflow:auto;
+  padding:28px 26px;border-radius:26px;text-align:left;
+}
+.configStack{display:flex;flex-direction:column;gap:18px}
+.configSection{
+  position:relative;z-index:1;
+  padding:16px 18px;border-radius:18px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+}
+.configSection h4{margin:0 0 10px;font-size:1.02rem;color:#fff}
+.configSection .subLabel{display:block;margin-bottom:6px;font-size:.85rem;color:var(--muted)}
+.configSection input{
+  width:100%;padding:10px 12px;border-radius:12px;margin-bottom:10px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+  color:#e6edff;font-size:.92rem;
+}
+.configSection input:focus{outline:none;border-color:rgba(97,245,255,.45)}
+.configCard textarea{
+  width:100%;min-height:140px;resize:vertical;border-radius:12px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+  color:#e6edff;padding:11px 12px;font-size:.86rem;line-height:1.5;font-family:inherit;
+}
+.configCard textarea:focus{outline:none;border-color:rgba(97,245,255,.45)}
+.historyWrap{padding-top:14px;border-top:1px solid rgba(255,255,255,.08);margin-top:6px}
+.historyWrap h2{margin:0 0 10px;font-size:1.02rem}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px 18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);backdrop-filter:blur(7px);
+}
+.card h2{margin:0 0 10px;font-size:1.02rem}
+.hint{
+  font-size:.84rem;color:var(--muted);line-height:1.6;
+  padding:10px 12px;border-radius:14px;background:rgba(97,245,255,.06);
+  border:1px dashed rgba(97,245,255,.22);
+}
+.kbd{
+  padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.14);font-size:.78rem;
+}
+.switchRow{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.toggle{position:relative;width:50px;height:26px;border-radius:99px;border:1px solid var(--border);background:#121834;cursor:pointer}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#8fa0c0;transition:.2s}
+.toggle.on{background:rgba(97,245,255,.14);border-color:rgba(97,245,255,.45)}
+.toggle.on::after{left:26px;background:var(--neon);box-shadow:0 0 12px rgba(97,245,255,.7)}
+.progressWrap{margin-top:14px}
+.bar{height:9px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,var(--neon3),var(--neon2));transition:width .3s}
+.barLabel{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-bottom:6px}
+.history{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto;scrollbar-width:thin}
+.history li{
+  display:flex;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.05);margin-bottom:8px;font-size:.86rem;
+}
+.history li strong{color:#fff}
+.historyHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.historyHead h4{margin:0}
+.delBtn{
+  border:0;border-radius:8px;padding:2px 9px;cursor:pointer;flex-shrink:0;
+  background:rgba(255,255,255,.07);color:var(--muted);font-size:.8rem;line-height:1.5;
+  transition:background .15s,color .15s;
+}
+.delBtn:hover{background:rgba(255,90,120,.22);color:#ff8aa0}
+.clearBtn{
+  border:1px solid rgba(255,90,120,.35);border-radius:10px;padding:4px 12px;
+  background:rgba(255,90,120,.1);color:#ff8aa0;font-size:.8rem;cursor:pointer;
+  transition:background .15s;
+}
+.clearBtn:hover{background:rgba(255,90,120,.22)}
+.pill{font-size:.7rem;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.normal{color:#a9d9ff;background:rgba(120,180,255,.14)}
+.rare{color:#7ff0ff;background:rgba(97,245,255,.15)}
+.epic{color:#ffa4ff;background:rgba(255,91,246,.16)}
+.legendary{color:#ffd45e;background:rgba(255,212,94,.16)}
+.legendary{text-shadow:0 0 12px rgba(255,212,94,.55)}
+#fxCanvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+.flash{
+  position:fixed;inset:0;pointer-events:none;z-index:49;opacity:0;
+  background:radial-gradient(circle at 50% 40%, rgba(255,255,255,.7), rgba(97,245,255,.25) 35%, transparent 68%);
+}
+.flash.on{animation:flash .55s ease-out}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+.modal{
+  position:fixed;inset:0;display:none;place-items:center;z-index:80;
+  background:rgba(3,6,16,.62);backdrop-filter:blur(7px);
+}
+.modal.on{display:grid}
+.rewardCard{
+  width:min(88vw,380px);padding:30px 26px;border-radius:26px;text-align:center;
+  background:linear-gradient(160deg,#141a3c,#0a0f26);
+  border:1px solid rgba(255,255,255,.14);position:relative;overflow:hidden;
+  animation:pop .32s cubic-bezier(.2,1.5,.4,1);
+  box-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 50px rgba(97,245,255,.12);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.rewardCard .emoji{font-size:3.4rem;line-height:1;filter:drop-shadow(0 0 18px rgba(97,245,255,.4))}
+.rewardCard h3{margin:12px 0 4px;font-size:1.8rem;letter-spacing:1px}
+.rewardCard p{margin:0;color:var(--muted);font-size:.92rem}
+.rewardCard .pill{margin-top:12px;display:inline-block;font-size:.82rem;padding:5px 14px}
+.rewardCard:not(.configCard) button{
+  position:relative;margin-top:22px;width:100%;padding:12px;border:0;border-radius:14px;
+  font-size:1rem;font-weight:700;color:#061024;cursor:pointer;
+  background:linear-gradient(90deg,var(--neon),var(--neon2));box-shadow:0 8px 26px rgba(97,245,255,.22);
+}
+.rewardCard button:hover{filter:brightness(1.08)}
+@media(max-width:920px){
+  main{grid-template-columns:1fr}
+  .header{flex-direction:column;align-items:flex-start}
+  .stage{min-height:520px}
+  .currentPrize{font-size:2rem;padding:8px 0;margin-bottom:10px}
+}
+@media(max-width:560px){
+  .skinGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<button class="menuBtn" id="configBtn" aria-label="设置">
+  <span class="bars"><i></i><i></i><i></i></span>
+</button>
+
+<canvas id="fxCanvas"></canvas>
+<div class="flash" id="flash"></div>
+
+<div class="app">
+  <header class="header">
+    <div class="title-block">
+      <h1 id="titleText">爆转幸运盘 · Ultra Spin</h1>
+      <p id="subTitle">长按中心 · 抽取今晚的升温话题</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" id="stage">
+      <div class="currentPrize" id="currentPrize">🎯 长按蓄力开始</div>
+      <div class="ring">
+        <div class="wheelWrap">
+          <canvas id="wheelCanvas"></canvas>
+          <div class="pointer" id="pointer">
+            <svg viewBox="0 0 64 84" fill="none">
+              <path d="M32 2C36 22 54 40 54 58C54 72 44 82 32 82C20 82 10 72 10 58C10 40 28 22 32 2Z"
+                    fill="url(#pg)" stroke="rgba(255,255,255,.75)" stroke-width="2"/>
+              <circle cx="32" cy="54" r="7" fill="#fff"/>
+              <defs>
+                <linearGradient id="pg" x1="10" y1="2" x2="54" y2="82">
+                  <stop stop-color="#ff5bf6"/>
+                  <stop offset=".55" stop-color="#61f5ff"/>
+                  <stop offset="1" stop-color="#ffd45e"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="chargeFx"></div>
+          <button class="hubBtn" id="hubBtn"><span class="hubHeart">♥</span>情侣转盘<small>长按蓄力</small></button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="configModal">
+  <div class="rewardCard configCard">
+    <h3>⚙️ 配置</h3>
+    <div class="configStack">
+      <section class="configSection">
+        <h4>🎨 皮肤选择</h4>
+        <div class="skinGrid" id="skinGrid"></div>
+      </section>
+
+      <section class="configSection">
+        <h4>✏️ 内容定义</h4>
+        <label class="subLabel" for="titleInput">标题</label>
+        <input id="titleInput" placeholder="输入转盘标题，例如：情侣一定要聊的42个升温话题">
+        <label class="subLabel" for="contentInput">内容</label>
+        <textarea id="contentInput" placeholder="支持自定义内容，格式示例：&#10;1. 说一说对彼此的第一印象&#10;2. 分享今天发生的趣事和食物&#10;3. 第一次拥抱和接吻的感觉"></textarea>
+      </section>
+
+      <section class="configSection">
+        <h4>🎮 玩法说明</h4>
+        <div class="hint">
+          🎮 按住 <span class="kbd">情侣转盘</span> 按钮或 <span class="kbd">空格</span> 蓄力，松手后转盘高速爆转，指针落点即奖品。<br>
+          🔥 连续出稀有奖会进入 <b>暴走状态</b>；第 5 次未出高稀有奖，下次必得传说！
+        </div>
+        <div class="switchRow">
+          <span style="font-size:.9rem;color:var(--muted)">🔊 游戏音效</span>
+          <div class="toggle on" id="soundToggle" aria-label="音效开关"></div>
+        </div>
+      </section>
+
+      <section class="configSection">
+        <div class="historyHead">
+          <h4>🧾 使用记录</h4>
+          <button class="clearBtn" id="clearHistory">全部删除</button>
+        </div>
+        <ul class="history" id="history"></ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const TAU = Math.PI * 2;
+  const $ = id => document.getElementById(id);
+
+  let prizes = [
+    {name:'88 元红包', rarity:'epic', heat:52, weight:8},
+    {name:'幸运盲盒', rarity:'rare', heat:26, weight:16},
+    {name:'9 折券', rarity:'normal', heat:12, weight:24},
+    {name:'传说大礼', rarity:'legendary', heat:120, weight:2},
+    {name:'10 元现金', rarity:'normal', heat:14, weight:20},
+    {name:'稀有皮肤', rarity:'epic', heat:42, weight:6},
+    {name:'双倍热度', rarity:'rare', heat:18, weight:14},
+    {name:'再来一转', rarity:'rare', heat:8, weight:10}
+  ];
+  const rarities = {
+    normal:{label:'普通奖励', colors:['#7fd4ff','#4f8cff'], glow:'rgba(127,212,255,.6)'},
+    rare:{label:'稀有奖励', colors:['#61f5ff','#3ea8ff'], glow:'rgba(97,245,255,.7)'},
+    epic:{label:'史诗奖励', colors:['#ff8bff','#ff5bf6'], glow:'rgba(255,91,246,.8)'},
+    legendary:{label:'传说奖励', colors:['#ffe38a','#ffb44d'], glow:'rgba(255,212,94,.9)'}
+  };
+  const skins = {
+    neon:{
+      label:'Neon 霓虹', desc:'赛博霓虹 · 默认',
+      vars:{
+        '--neon':'#61f5ff','--neon2':'#ff5bf6','--neon3':'#ffd45e',
+        '--bg':'#050713','--bg2':'#0b1024',
+        '--tint1':'rgba(97,245,255,.16)','--tint2':'rgba(255,91,246,.15)','--tint3':'rgba(255,212,94,.11)'
+      },
+      rarities:{
+        normal:['#7fd4ff','#4f8cff'], rare:['#61f5ff','#3ea8ff'],
+        epic:['#ff8bff','#ff5bf6'], legendary:['#ffe38a','#ffb44d']
+      },
+      rim:['#61f5ff','#ff5bf6','#ffd45e']
+    },
+    sunset:{
+      label:'Sunset 落日', desc:'暖橙 + 紫罗兰',
+      vars:{
+        '--neon':'#ff9f6e','--neon2':'#c86bff','--neon3':'#ffd45e',
+        '--bg':'#160a12','--bg2':'#241028',
+        '--tint1':'rgba(255,159,110,.18)','--tint2':'rgba(200,107,255,.18)','--tint3':'rgba(255,212,94,.12)'
+      },
+      rarities:{
+        normal:['#ffc59b','#ff7a59'], rare:['#ffb37a','#ff5f6d'],
+        epic:['#d79bff','#8a5bff'], legendary:['#ffe38a','#ff9f43']
+      },
+      rim:['#ff9f6e','#c86bff','#ffd45e']
+    },
+    mint:{
+      label:'Mint 薄荷', desc:'清爽蓝绿',
+      vars:{
+        '--neon':'#5effc3','--neon2':'#4fc3ff','--neon3':'#ffe38a',
+        '--bg':'#04140f','--bg2':'#07201c',
+        '--tint1':'rgba(94,255,195,.16)','--tint2':'rgba(79,195,255,.16)','--tint3':'rgba(255,227,138,.10)'
+      },
+      rarities:{
+        normal:['#a6ffe0','#3ddad0'], rare:['#7ff0ff','#4fc3ff'],
+        epic:['#b7ff8a','#54d06b'], legendary:['#ffe38a','#ffc94d']
+      },
+      rim:['#5effc3','#4fc3ff','#ffe38a']
+    },
+    candy:{
+      label:'Candy 糖果', desc:'粉紫甜系',
+      vars:{
+        '--neon':'#ff8ad4','--neon2':'#9a7bff','--neon3':'#ffd6e8',
+        '--bg':'#160a1c','--bg2':'#241028',
+        '--tint1':'rgba(255,138,212,.18)','--tint2':'rgba(154,123,255,.18)','--tint3':'rgba(255,214,232,.10)'
+      },
+      rarities:{
+        normal:['#ffc8ef','#ff8ad4'], rare:['#e3b6ff','#9a7bff'],
+        epic:['#ffd6e8','#ff6fae'], legendary:['#ffe38a','#ffb3d9']
+      },
+      rim:['#ff8ad4','#9a7bff','#ffd6e8']
+    },
+    ocean:{
+      label:'Ocean 深海', desc:'深海蓝 · 冷冽',
+      vars:{
+        '--neon':'#2ee6ff','--neon2':'#2f6bff','--neon3':'#b3f6ff',
+        '--bg':'#020a18','--bg2':'#05152b',
+        '--tint1':'rgba(46,230,255,.18)','--tint2':'rgba(47,107,255,.18)','--tint3':'rgba(179,246,255,.10)'
+      },
+      rarities:{
+        normal:['#8fd6ff','#2f6bff'], rare:['#4ff0ff','#19b9ff'],
+        epic:['#9f8bff','#5b4bff'], legendary:['#ffe38a','#ffb44d']
+      },
+      rim:['#2ee6ff','#2f6bff','#b3f6ff']
+    },
+    aurora:{
+      label:'Aurora 极光', desc:'极光绿紫',
+      vars:{
+        '--neon':'#5effa1','--neon2':'#8a5bff','--neon3':'#b7f7ff',
+        '--bg':'#04140f','--bg2':'#14102b',
+        '--tint1':'rgba(94,255,161,.18)','--tint2':'rgba(138,91,255,.18)','--tint3':'rgba(183,247,255,.10)'
+      },
+      rarities:{
+        normal:['#a8ffdc','#39e6b0'], rare:['#86f7ff','#38bdf8'],
+        epic:['#d0a6ff','#9a5bff'], legendary:['#ffe38a','#ffc04d']
+      },
+      rim:['#5effa1','#8a5bff','#b7f7ff']
+    },
+    lava:{
+      label:'Lava 熔岩', desc:'炽热红橙',
+      vars:{
+        '--neon':'#ff5f6d','--neon2':'#ff9f43','--neon3':'#ffe38a',
+        '--bg':'#170505','--bg2':'#2b0b0b',
+        '--tint1':'rgba(255,95,109,.20)','--tint2':'rgba(255,159,67,.20)','--tint3':'rgba(255,227,138,.12)'
+      },
+      rarities:{
+        normal:['#ffb199','#ff5f6d'], rare:['#ff9a8b','#ff5252'],
+        epic:['#ff8ad4','#c44dff'], legendary:['#ffe38a','#ff8a3d']
+      },
+      rim:['#ff5f6d','#ff9f43','#ffe38a']
+    },
+    noirGold:{
+      label:'Noir Gold 暗金', desc:'黑金高级感',
+      vars:{
+        '--neon':'#ffd45e','--neon2':'#d4a017','--neon3':'#fff2c4',
+        '--bg':'#050505','--bg2':'#141210',
+        '--tint1':'rgba(255,212,94,.16)','--tint2':'rgba(212,160,23,.16)','--tint3':'rgba(255,242,196,.10)'
+      },
+      rarities:{
+        normal:['#e8e8e8','#8a8a8a'], rare:['#c4b5ff','#7f5bff'],
+        epic:['#ffd6a5','#ff9f43'], legendary:['#ffe38a','#d4a017']
+      },
+      rim:['#ffd45e','#d4a017','#fff2c4']
+    }
+  };
+  let currentSkin = localStorage.getItem('wheelSkin') || 'neon';
+  let segCount = prizes.length, segAngle = TAU / segCount;
+  const wheelC = $('wheelCanvas'), wctx = wheelC.getContext('2d');
+  const fxC = $('fxCanvas'), fctx = fxC.getContext('2d');
+  const stage = $('stage'), pointer = $('pointer'), hubBtn = $('hubBtn');
+  const soundToggle = $('soundToggle'), historyEl = $('history');
+
+  const state = {
+    rotation: -Math.PI/2,
+    spinning: false,
+    score:0, spins:0, combo:0, best:'—',
+    overdrive:0, pity:0, sound:true,
+    charging:false, power:0, spin:null
+  };
+  let particles = [], rings = [], lastTickSeg = -1, chargeOsc = null, audioCtx = null;
+  const currentPrizeEl = $('currentPrize');
+
+  function setCurrentLabel(p){
+    if(!p) return;
+    const idx = prizes.indexOf(p);
+    currentPrizeEl.textContent = idx >= 0 ? `${idx+1}. ${p.name}` : p.name;
+  }
+  function highlightPrize(p){
+    setCurrentLabel(p);
+    currentPrizeEl.classList.remove('rewardFx');
+    void currentPrizeEl.offsetWidth;
+    currentPrizeEl.classList.add('rewardFx');
+  }
+
+  /* ---------- wheel rendering ---------- */
+  function resize(){
+    const rect = wheelC.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    wheelC.width = rect.width * dpr;
+    wheelC.height = rect.height * dpr;
+    wctx.setTransform(dpr,0,0,dpr,0,0);
+    drawWheel();
+    fxC.width = innerWidth * dpr;
+    fxC.height = innerHeight * dpr;
+    fctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function drawWheel(){
+    const rect = wheelC.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    const cx = w/2, cy = h/2, R = Math.min(w,h)/2 - 6;
+    wctx.clearRect(0,0,w,h);
+    wctx.save(); wctx.translate(cx,cy); wctx.rotate(state.rotation);
+    const r0 = R*.44, r1 = R;
+    prizes.forEach((p,i)=>{
+      const a0 = i*segAngle - segAngle/2, a1 = a0 + segAngle;
+      const c = rarities[p.rarity].colors;
+      const g = wctx.createRadialGradient(0,0,r0,0,0,r1);
+      g.addColorStop(0, shade(c[0],-18));
+      g.addColorStop(.72, shade(c[0],6));
+      g.addColorStop(1, shade(c[1],-6));
+      wctx.beginPath();
+      wctx.moveTo(Math.cos(a0)*r0, Math.sin(a0)*r0);
+      wctx.arc(0,0,r1,a0,a1);
+      wctx.arc(0,0,r0,a1,a0,true);
+      wctx.closePath();
+      wctx.fillStyle = g; wctx.fill();
+      wctx.strokeStyle = 'rgba(255,255,255,.22)'; wctx.lineWidth = 2; wctx.stroke();
+
+      const mid = a0 + segAngle/2;
+      wctx.save(); wctx.rotate(mid);
+      const fontSize = Math.max(11, Math.min(R*.085, R*segAngle*.30));
+      wctx.font = `700 ${fontSize}px "Microsoft YaHei",sans-serif`;
+      const label = ellipsisText(wctx, `${i+1}. ${p.name}`, R*.48);
+      wctx.fillStyle = '#fff'; wctx.textAlign='center'; wctx.textBaseline='middle';
+      wctx.shadowColor = 'rgba(0,0,0,.55)'; wctx.shadowBlur = 4;
+      wctx.fillText(label, R*.72, 0);
+      wctx.restore();
+    });
+    wctx.restore();
+    // rim
+    const rimColors = skins[currentSkin].rim;
+    const rim = wctx.createLinearGradient(0,0,w,h);
+    rim.addColorStop(0,rimColors[0]); rim.addColorStop(.5,rimColors[1]); rim.addColorStop(1,rimColors[2]);
+    wctx.beginPath(); wctx.arc(cx,cy,R+4,0,TAU);
+    wctx.strokeStyle = rim; wctx.lineWidth = 8; wctx.stroke();
+  }
+  function shade(hex, amt){
+    const n = parseInt(hex.slice(1),16);
+    const r = Math.max(0,Math.min(255,(n>>16)+amt));
+    const g = Math.max(0,Math.min(255,((n>>8)&255)+amt));
+    const b = Math.max(0,Math.min(255,(n&255)+amt));
+    return `rgb(${r},${g},${b})`;
+  }
+  function wrapText(ctx, text, maxWidth){
+    const lines = [];
+    let line = '';
+    for(const ch of text){
+      const test = line + ch;
+      if(ctx.measureText(test).width > maxWidth && line){
+        lines.push(line);
+        line = ch;
+      }else{
+        line = test;
+      }
+    }
+    if(line) lines.push(line);
+    return lines.length ? lines : [text];
+  }
+  function ellipsisText(ctx, text, maxWidth){
+    if(ctx.measureText(text).width <= maxWidth) return text;
+    let out = '';
+    for(const ch of text){
+      if(ctx.measureText(out + ch + '…').width > maxWidth) break;
+      out += ch;
+    }
+    return out + '…';
+  }
+
+  /* ---------- game logic ---------- */
+  function pickPrize(forceHigh){
+    if(forceHigh){
+      const pool = prizes.filter(p=>p.rarity==='epic'||p.rarity==='legendary');
+      const total = pool.reduce((s,p)=>s+p.weight,0);
+      let roll = Math.random()*total;
+      for(const p of pool){ roll -= p.weight; if(roll<=0) return p; }
+      return pool[0];
+    }
+    if(state.overdrive >= 100){
+      const pool = prizes.filter(p=>p.rarity!=='normal');
+      return pool[Math.floor(Math.random()*pool.length)];
+    }
+    const total = prizes.reduce((s,p)=>s+p.weight,0);
+    let roll = Math.random()*total;
+    for(const p of prizes){ roll -= p.weight; if(roll<=0) return p; }
+    return prizes[0];
+  }
+  function spin(){
+    if(state.spinning) return;
+    const forceHigh = state.pity >= 4;
+    const boosted = state.overdrive >= 100;
+    const prize = pickPrize(forceHigh);
+    const idx = prizes.indexOf(prize);
+    const power = state.charging ? state.power : .55 + Math.random()*.4;
+    // pointer sits at screen top (-PI/2); segment idx is centered at local angle idx*segAngle,
+    // so final rotation must satisfy: idx*segAngle + rotation === -PI/2 (mod TAU)
+    const finalMod = ((-Math.PI/2 - idx*segAngle) % TAU + TAU) % TAU;
+    const target = TAU*6 + power*TAU*4 + finalMod;
+    const start = state.rotation, dur = 4200 + power*1200;
+    state.spin = {start, target, t0:performance.now(), dur, prize, idx};
+    state.spinning = true; state.power = 0; state.charging = false;
+    stage.classList.remove('charging');
+    playWhoosh(); updateHud();
+  }
+  function finishSpin(){
+    const s = state.spin;
+    state.rotation = s.target % TAU;
+    state.spinning = false;
+    const p = s.prize;
+    state.spins++;
+    if(p.rarity==='normal'){ state.combo=0; state.pity++; }
+    else{
+      state.combo++;
+      state.pity = (p.rarity==='epic'||p.rarity==='legendary') ? 0 : state.pity+1;
+      state.overdrive = Math.min(100, state.overdrive + {rare:12, epic:26, legendary:40}[p.rarity]);
+    }
+    state.score += p.heat;
+    if(state.best==='—'||p.heat > (rankOf(state.best)||0)) state.best = p.name;
+    addHistory(p); updateHud(); drawWheel();
+    setCurrentLabel(p);
+    const pos = pointer.getBoundingClientRect();
+    explode(pos.left+pos.width/2, pos.top+pos.height*.62, p.rarity);
+    playWin(p.rarity);
+    highlightPrize(p);
+    if(state.overdrive>=100) setTimeout(()=>state.overdrive=0, 1600);
+    state.spin=null;
+  }
+  function rankOf(name){
+    const p = prizes.find(x=>x.name===name);
+    return p ? p.heat : 0;
+  }
+
+  /* ---------- UI ---------- */
+  function updateHud(){
+    // stats UI was removed; keep hook for future overlays
+  }
+  function addHistory(p){
+    const li = document.createElement('li');
+    li.innerHTML = `<strong>${p.name}</strong><button class="delBtn" title="删除此条">✕</button>`;
+    li.querySelector('.delBtn').addEventListener('click', ()=>li.remove());
+    historyEl.prepend(li);
+    while(historyEl.children.length>24) historyEl.lastChild.remove();
+  }
+
+  $('clearHistory').addEventListener('click', ()=>{ historyEl.innerHTML=''; });
+
+  /* ---------- skins & custom content ---------- */
+  const configModal = $('configModal'), skinGrid = $('skinGrid'), contentInput = $('contentInput'), titleInput = $('titleInput');
+  function buildSkinGrid(){
+    skinGrid.innerHTML = '';
+    Object.entries(skins).forEach(([key, sk])=>{
+      const b = document.createElement('button');
+      b.className = 'skinCard' + (key===currentSkin ? ' on' : '');
+      b.innerHTML = `${sk.label}<small>${sk.desc}</small>
+        <div class="swatches">${sk.rim.map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;
+      b.style.background = `linear-gradient(135deg, ${sk.rim[0]}, ${sk.rim[1]}, ${sk.rim[2]})`;
+      b.style.borderColor = sk.rim[0];
+      b.style.color = '#061024';
+      b.style.textShadow = '0 1px 5px rgba(255,255,255,.45)';
+      b.addEventListener('click', ()=>{
+        currentSkin = key;
+        localStorage.setItem('wheelSkin', key);
+        applySkin(key);
+        buildSkinGrid();
+      });
+      skinGrid.appendChild(b);
+    });
+  }
+  function applySkin(key){
+    const sk = skins[key] || skins.neon;
+    Object.entries(sk.vars).forEach(([k,v])=>document.documentElement.style.setProperty(k,v));
+    Object.keys(sk.rarities).forEach(r=>{
+      rarities[r].colors = sk.rarities[r];
+      const [a,b] = sk.rarities[r];
+      rarities[r].glow = `${a}b3`; // semi-transparent glow
+    });
+    drawWheel();
+  }
+  function parseCustomContent(text){
+    const lines = text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    let title = '';
+    const items = [];
+    lines.forEach(line=>{
+      if(!title && /^#{1,6}\s*/.test(line)){
+        title = line.replace(/^#{1,6}\s*/, '').trim();
+        return;
+      }
+      const m = line.match(/^(?:\d+[.、)]|[-*+])\s*(.+)$/);
+      if(m){
+        let name = m[1].trim();
+        let rarity = 'normal';
+        const tag = name.match(/^\[(普通|稀有|史诗|传说)\]\s*/);
+        if(tag){
+          rarity = {'普通':'normal','稀有':'rare','史诗':'epic','传说':'legendary'}[tag[1]];
+          name = name.replace(tag[0], '').trim();
+        }
+        items.push({name, rarity});
+      }
+    });
+    return {title, items};
+  }
+  function rebuildPrizes(items){
+    if(!items.length) return false;
+    prizes = items.map((it, i)=>{
+      const heat = {normal:10, rare:20, epic:40, legendary:100}[it.rarity];
+      const weight = {normal:10, rare:6, epic:3, legendary:1}[it.rarity];
+      return {name: it.name, rarity: it.rarity, heat, weight};
+    });
+    segCount = prizes.length;
+    segAngle = TAU / segCount;
+    lastTickSeg = -1;
+    drawWheel();
+    return true;
+  }
+  /* menu button: toggle config modal + draggable */
+  const configBtn = $('configBtn');
+  let btnDragMoved = false;
+  configBtn.addEventListener('click', ()=>{
+    if(btnDragMoved){ btnDragMoved=false; return; }
+    if(configModal.classList.contains('on')){
+      configModal.classList.remove('on');
+      return;
+    }
+    titleInput.value = localStorage.getItem('wheelTitle') || $('titleText').textContent || '';
+    contentInput.value = localStorage.getItem('wheelContent') || '';
+    buildSkinGrid();
+    configModal.classList.add('on');
+  });
+  (function makeMenuDraggable(){
+    let dragging=false, sx=0, sy=0, ox=0, oy=0;
+    configBtn.addEventListener('pointerdown', e=>{
+      if(e.pointerType==='mouse' && e.button!==0) return;
+      dragging=true; btnDragMoved=false;
+      const r = configBtn.getBoundingClientRect();
+      sx=e.clientX; sy=e.clientY; ox=r.left; oy=r.top;
+      configBtn.setPointerCapture(e.pointerId);
+    });
+    configBtn.addEventListener('pointermove', e=>{
+      if(!dragging) return;
+      const dx=e.clientX-sx, dy=e.clientY-sy;
+      if(!btnDragMoved && Math.abs(dx)<5 && Math.abs(dy)<5) return;
+      btnDragMoved=true;
+      configBtn.classList.add('dragging');
+      const w=configBtn.offsetWidth, h=configBtn.offsetHeight;
+      const x=Math.max(4, Math.min(innerWidth-w-4, ox+dx));
+      const y=Math.max(4, Math.min(innerHeight-h-4, oy+dy));
+      configBtn.style.left=x+'px'; configBtn.style.top=y+'px';
+    });
+    const endDrag = ()=>{
+      if(!dragging) return;
+      dragging=false;
+      configBtn.classList.remove('dragging');
+      if(btnDragMoved){
+        localStorage.setItem('menuBtnPos', JSON.stringify({
+          left: configBtn.style.left, top: configBtn.style.top
+        }));
+      }
+    };
+    configBtn.addEventListener('pointerup', endDrag);
+    configBtn.addEventListener('pointercancel', endDrag);
+    // restore saved position
+    try{
+      const pos = JSON.parse(localStorage.getItem('menuBtnPos')||'null');
+      if(pos && pos.left && pos.top){
+        configBtn.style.left = pos.left;
+        configBtn.style.top = pos.top;
+      }
+    }catch(err){}
+  })();
+  configModal.addEventListener('click', e=>{ if(e.target.id==='configModal') configModal.classList.remove('on'); });
+  // 内容或标题变化即时生效（防抖，避免每敲一个字都重建转盘）
+  let applyTimer = null;
+  function applyContent(){
+    const text = contentInput.value.trim();
+    const customTitle = titleInput.value.trim();
+    let title = customTitle;
+    let items = [];
+    if(text){
+      const parsed = parseCustomContent(text);
+      if(!title && parsed.title) title = parsed.title;
+      items = parsed.items;
+    }
+    if(rebuildPrizes(items)){
+      localStorage.setItem('wheelContent', text);
+      if(title){
+        localStorage.setItem('wheelTitle', title);
+        $('titleText').textContent = title;
+        document.title = '情侣转盘 · ' + title;
+      }
+    }
+    applySkin(currentSkin);
+    state.spins = 0; state.score = 0; state.combo = 0; state.best = '—';
+    state.overdrive = 0; state.pity = 0;
+    historyEl.innerHTML = '';
+    updateHud();
+  }
+  function scheduleApply(){ clearTimeout(applyTimer); applyTimer = setTimeout(applyContent, 300); }
+  contentInput.addEventListener('input', scheduleApply);
+  titleInput.addEventListener('input', scheduleApply);
+
+  soundToggle.addEventListener('click', ()=>{
+    state.sound = !state.sound;
+    soundToggle.classList.toggle('on', state.sound);
+  });
+
+  /* ---------- interaction ---------- */
+  function startCharge(e){
+    e.preventDefault();
+    if(state.spinning) return;
+    initAudio();
+    state.charging = true; state.power = 0;
+    stage.classList.add('charging');
+    startChargeSound();
+  }
+  function releaseCharge(){
+    if(!state.charging) return;
+    stopChargeSound();
+    spin();
+  }
+  hubBtn.addEventListener('pointerdown', startCharge);
+  window.addEventListener('pointerup', releaseCharge);
+  window.addEventListener('keydown', e=>{
+    if(e.code==='Space' && !state.charging){ e.preventDefault(); startCharge(e); }
+  });
+  window.addEventListener('keyup', e=>{ if(e.code==='Space') releaseCharge(); });
+
+  /* ---------- animation ---------- */
+  function easeOutQuint(t){ return 1 - Math.pow(1-t,5); }
+  function animate(now){
+    requestAnimationFrame(animate);
+    if(state.charging){
+      state.power = Math.min(1, state.power + .012);
+      const s = 1 - state.power*.18;
+      pointer.style.transform = `translateX(-50%) scale(${s}) rotate(${Math.sin(now*.03)*2}deg)`;
+      if(chargeOsc) chargeOsc.frequency.value = 160 + state.power*420;
+    } else if(!state.spinning){
+      pointer.style.transform = 'translateX(-50%)';
+    }
+    if(state.spinning && state.spin){
+      const s = state.spin;
+      const t = Math.min(1,(now-s.t0)/s.dur);
+      state.rotation = s.start + (s.target-s.start)*easeOutQuint(t);
+      // pointer at screen top (-PI/2): local angle under pointer = (-PI/2 - rotation) mod TAU
+      const ptr = ((-Math.PI/2 - state.rotation) % TAU + TAU) % TAU;
+      const seg = Math.round(ptr/segAngle) % prizes.length;
+      if(seg!==lastTickSeg){
+        lastTickSeg=seg;
+        playTick(1-t*.7);
+        setCurrentLabel(prizes[seg % prizes.length]);
+      }
+      if(Math.sin(now*.02)>0) pointer.style.transform =
+        `translateX(-50%) rotate(${Math.sin(now*.045)*2.2}deg)`;
+      drawWheel();
+      if(t>=1) finishSpin();
+    }
+    drawParticles();
+  }
+  requestAnimationFrame(animate);
+
+  /* ---------- particles ---------- */
+  function explode(x,y,rarity){
+    const r = rarities[rarity];
+    const count = {normal:40, rare:80, epic:130, legendary:240}[rarity];
+    for(let i=0;i<count;i++){
+      const a = Math.random()*TAU, sp = 2+Math.random()*(rarity==='legendary'?13:8);
+      particles.push({
+        x,y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-2,
+        size:2+Math.random()*5, life:1, decay:.012+Math.random()*.02,
+        color: r.colors[Math.random()<.5?0:1], shape: Math.random()<.3?'rect':'dot'
+      });
+    }
+    rings.push({x,y,r:8,max:rarity==='legendary'?260:160, life:1, color:r.glow});
+    if(rarity!=='normal'){
+      const f=$('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+    }
+  }
+  function drawParticles(){
+    fctx.clearRect(0,0,innerWidth,innerHeight);
+    particles = particles.filter(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.vy+=.13; p.vx*=.99; p.life-=p.decay;
+      if(p.life<=0) return false;
+      fctx.globalAlpha = Math.max(0,p.life);
+      fctx.fillStyle = p.color;
+      fctx.shadowColor = p.color; fctx.shadowBlur = 12;
+      if(p.shape==='rect') fctx.fillRect(p.x,p.y,p.size,p.size*1.6);
+      else{ fctx.beginPath(); fctx.arc(p.x,p.y,p.size,0,TAU); fctx.fill(); }
+      return true;
+    });
+    rings = rings.filter(rg=>{
+      rg.r += (rg.max-rg.r)*.14; rg.life-=.028;
+      if(rg.life<=0) return false;
+      fctx.globalAlpha = Math.max(0,rg.life);
+      fctx.strokeStyle = rg.color; fctx.lineWidth=4;
+      fctx.beginPath(); fctx.arc(rg.x,rg.y,rg.r,0,TAU); fctx.stroke();
+      return true;
+    });
+    fctx.globalAlpha = 1; fctx.shadowBlur = 0;
+  }
+
+  /* ---------- audio ---------- */
+  function initAudio(){
+    if(audioCtx || !state.sound) return;
+    try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); }catch(e){}
+  }
+  function beep(freq,dur,type='sine',vol=.18,when=0){
+    if(!audioCtx||!state.sound) return;
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol,audioCtx.currentTime+when);
+    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+when+dur);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(audioCtx.currentTime+when); o.stop(audioCtx.currentTime+when+dur);
+  }
+  function playTick(v){ beep(620+Math.random()*120,.04,'square',.05*v); }
+  function startChargeSound(){
+    if(!audioCtx||!state.sound||chargeOsc) return;
+    chargeOsc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    chargeOsc.type='sawtooth'; chargeOsc.frequency.value=160;
+    g.gain.value=.045;
+    chargeOsc.connect(g).connect(audioCtx.destination);
+    chargeOsc.start();
+  }
+  function stopChargeSound(){
+    if(chargeOsc){ try{chargeOsc.stop();}catch(e){} chargeOsc=null; }
+  }
+  function playWhoosh(){
+    if(!audioCtx||!state.sound) return;
+    const len = audioCtx.sampleRate*.7;
+    const buf = audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+    const src = audioCtx.createBufferSource(); src.buffer=buf;
+    const f = audioCtx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=520;
+    const g = audioCtx.createGain(); g.gain.value=.22;
+    src.connect(f).connect(g).connect(audioCtx.destination); src.start();
+  }
+  function playWin(rarity){
+    const notes = rarity==='legendary' ? [523,659,784,1046,1318]
+      : rarity==='epic' ? [523,659,784,1046]
+      : rarity==='rare' ? [523,659,784] : [523,659];
+    notes.forEach((n,i)=>beep(n,.22,'triangle',.22,i*.09));
+    if(rarity==='legendary'||rarity==='epic') beep(120,.5,'sine',.3);
+  }
+
+  window.addEventListener('resize', resize);
+
+  // load saved custom content so title/items survive refresh
+  (function loadSaved(){
+    const savedTitle = localStorage.getItem('wheelTitle');
+    if(savedTitle){
+      $('titleText').textContent = savedTitle;
+      document.title = '情侣转盘 · ' + savedTitle;
+    }
+    const saved = localStorage.getItem('wheelContent');
+    if(!saved) return;
+    const {title, items} = parseCustomContent(saved);
+    if(rebuildPrizes(items)){
+      const finalTitle = savedTitle || title;
+      if(finalTitle){
+        $('titleText').textContent = finalTitle;
+        document.title = finalTitle;
+      }
+    }
+  })();
+
+  applySkin(currentSkin);
+  resize(); updateHud(); setCurrentLabel(prizes[0]);
+})();
+</script>
+</body>
+</html>
