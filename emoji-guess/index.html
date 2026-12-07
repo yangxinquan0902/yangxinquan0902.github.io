@@ -90,26 +90,26 @@ body{
 
 /* 游戏页 */
 .hud{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:3}
-.chip{display:flex;align-items:center;padding:7px 12px;border-radius:13px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(10px);font-weight:800;font-size:15px}
-.chip small{display:block;font-size:9px;font-weight:600;color:var(--muted);letter-spacing:1px}
+.chip{display:flex;align-items:center;padding:9px 16px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(10px);font-weight:800;font-size:16px}
+.chip small{display:block;font-size:10px;font-weight:600;color:var(--muted);letter-spacing:1px}
 .chip .v{color:var(--gold);font-variant-numeric:tabular-nums}
-.progress-wrap{width:100%;margin-top:10px;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;position:relative;z-index:3}
+.progress-wrap{width:100%;margin-top:16px;height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;position:relative;z-index:3}
 .progress-bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--gold),var(--pink));box-shadow:0 0 14px rgba(255,213,74,.7);transition:width .5s cubic-bezier(.2,.9,.3,1)}
-.nav-bar{width:100%;display:flex;align-items:center;gap:6px;margin-top:10px;position:relative;z-index:4}
-.nav-arrow{width:30px;height:30px;flex:none;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:.2s;font-family:inherit;padding:0}
+.nav-bar{width:100%;display:flex;align-items:center;gap:10px;margin-top:16px;position:relative;z-index:4}
+.nav-arrow{width:34px;height:34px;flex:none;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:.2s;font-family:inherit;padding:0}
 .nav-arrow:hover:not(:disabled){background:rgba(255,255,255,.2);transform:scale(1.08)}
 .nav-arrow:disabled{opacity:.25;cursor:not-allowed}
-.nav{display:flex;gap:4px;flex:1;justify-content:center}
-.nav button{width:29px;height:29px;flex:none;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#cbb8e8;font-size:12px;font-weight:900;cursor:pointer;transition:.2s;padding:0}
+.nav{display:flex;gap:7px;flex:1;justify-content:center}
+.nav button{width:32px;height:32px;flex:none;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#cbb8e8;font-size:13px;font-weight:900;cursor:pointer;transition:.2s;padding:0}
 .nav button:hover{transform:translateY(-2px)}
 .nav button.cur{background:linear-gradient(135deg,var(--gold),#ff9a3d);color:#3b2b00;border-color:#ffe08a;transform:translateY(-3px) scale(1.1);box-shadow:0 5px 14px rgba(255,180,50,.5)}
 .nav button.ok{background:rgba(62,232,143,.22);border-color:var(--green);color:#8bffc4}
 .nav button.no{background:rgba(255,84,112,.22);border-color:var(--red);color:#ff9db0}
 .nav button.skip{background:rgba(255,213,74,.16);border-color:var(--gold);color:#ffe08a}
-.rank-line{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:9px;font-size:11px;color:var(--muted);position:relative;z-index:3}
+.rank-line{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:15px;font-size:12px;color:var(--muted);position:relative;z-index:3}
 .rank-line b{color:#ffe9a8}
 #lvTag{color:var(--cyan);font-weight:800}
-.combo{position:absolute;top:138px;right:16px;z-index:6;opacity:0;transform:scale(.5) rotate(-10deg);transition:.3s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+.combo{position:absolute;top:166px;right:16px;z-index:6;opacity:0;transform:scale(.5) rotate(-10deg);transition:.3s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
 .combo.show{opacity:1;transform:scale(1) rotate(-6deg)}
 .combo span{display:inline-block;background:linear-gradient(135deg,#ff5fa2,#ffb03a);padding:6px 11px;border-radius:999px;font-weight:900;font-size:12px;box-shadow:0 6px 20px rgba(255,80,150,.5);animation:comboPop .5s infinite alternate}
 @keyframes comboPop{from{transform:scale(1)}to{transform:scale(1.08)}}
