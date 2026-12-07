@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#150a2e">
+<title>EMOJI 猜成语 · 三级挑战</title>
+<style>
+:root{
+  --bg1:#150a2e; --bg2:#0b1633; --ink:#fff; --muted:#b9a9d6;
+  --gold:#ffd54a; --pink:#ff5fa2; --cyan:#3ee8ff; --purple:#a06bff;
+  --green:#3ee88f; --red:#ff5470; --card:#fffdf5;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",-apple-system,BlinkMacSystemFont,sans-serif;
+  background:radial-gradient(1200px 800px at 10% -10%,#2a1356 0%,transparent 55%),
+             radial-gradient(900px 700px at 100% 100%,#0d2c4d 0%,transparent 55%),
+             linear-gradient(160deg,var(--bg1),var(--bg2));
+  color:var(--ink);overflow:hidden;
+}
+.app{position:relative;width:100%;max-width:520px;height:100vh;height:100svh;margin:0 auto;overflow:hidden}
+@media(min-width:600px){
+  .app{height:calc(100vh - 32px);margin:16px auto;border-radius:30px;
+    box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none;animation:orbMove 14s ease-in-out infinite alternate}
+.orb.a{width:280px;height:280px;background:#7b2ff7;top:-90px;left:-80px}
+.orb.b{width:240px;height:240px;background:#00c2ff;bottom:-80px;right:-70px;animation-delay:-5s}
+.orb.c{width:200px;height:200px;background:#ff3d9a;top:45%;left:60%;opacity:.28;animation-delay:-9s}
+@keyframes orbMove{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,50px) scale(1.18)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99}
+
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:18px 16px;overflow-y:auto;overflow-x:hidden}
+.screen.active{display:flex;animation:screenIn .5s cubic-bezier(.2,.9,.25,1.1)}
+@keyframes screenIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+
+/* 开始页 */
+.floaters{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.floaters span{position:absolute;font-size:28px;left:var(--x);top:var(--y);opacity:.7;animation:floaty var(--d) ease-in-out infinite alternate;animation-delay:var(--dl);transform:rotate(var(--r))}
+@keyframes floaty{from{transform:translateY(0) rotate(var(--r))}to{transform:translateY(-26px) rotate(calc(var(--r) + 14deg))}}
+.start-badge{margin-top:22px;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:11px;letter-spacing:1px;color:#ffe9a8;backdrop-filter:blur(8px)}
+.start-logo{margin-top:14px;text-align:center;position:relative;z-index:2}
+.start-logo .kicker{font-size:12px;color:var(--cyan);letter-spacing:5px;font-weight:700}
+.start-logo h1{margin:6px 0 0;font-size:39px;line-height:1.05;font-weight:900;letter-spacing:2px;
+  background:linear-gradient(100deg,#fff 10%,var(--gold) 45%,var(--pink) 75%,var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 18px rgba(255,180,60,.25));animation:titleFloat 4s ease-in-out infinite}
+@keyframes titleFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+.start-logo .sub{margin-top:8px;font-size:12px;color:var(--muted)}
+.demo-card{margin-top:40px;width:100%;background:var(--card);border-radius:20px;padding:13px 16px;color:#3b2b12;position:relative;overflow:hidden;
+  box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,213,74,.7)}
+.demo-card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,190,60,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,190,60,.13) 1px,transparent 1px);background-size:18px 18px;pointer-events:none}
+.demo-card .label{font-size:11px;font-weight:800;color:#a06b00;letter-spacing:2px;position:relative}
+.demo-emojis{display:flex;justify-content:center;gap:7px;margin:7px 0;flex-wrap:wrap;position:relative}
+.demo-emojis b{display:grid;place-items:center;width:38px;height:38px;font-size:23px;background:#fff;border-radius:11px;box-shadow:0 4px 0 #f0d9a0,0 6px 12px rgba(0,0,0,.12);animation:popIn .6s backwards cubic-bezier(.2,1.4,.4,1)}
+.rule{display:flex;justify-content:center;gap:8px;font-size:10px;color:#7a6335;font-weight:700;flex-wrap:wrap;position:relative}
+.rule i{font-style:normal;background:#fff0c2;padding:3px 8px;border-radius:999px}
+.levels{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:40px;position:relative;z-index:2}
+.lv{padding:10px 4px;border-radius:15px;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);cursor:pointer;transition:.22s;user-select:none}
+.lv b{display:block;font-size:14px}
+.lv span{display:block;font-size:9px;color:var(--muted);margin-top:3px;line-height:1.35}
+.lv.on{background:linear-gradient(135deg,rgba(255,213,74,.3),rgba(255,95,162,.22));border-color:var(--gold);box-shadow:0 0 22px rgba(255,190,60,.3);transform:translateY(-4px)}
+.lv.on b{color:var(--gold)}
+.intro-card{width:100%;flex:none;margin-top:40px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;
+  background:linear-gradient(150deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:20px;
+  padding:12px 16px;position:relative;z-index:2;backdrop-filter:blur(8px);overflow:hidden}
+.intro-card::before{content:"✦";position:absolute;top:10px;left:14px;color:var(--gold);font-size:16px;opacity:.6;animation:titleFloat 3s infinite}
+.intro-card::after{content:"✧";position:absolute;bottom:12px;right:16px;color:var(--cyan);font-size:20px;opacity:.5;animation:titleFloat 4s infinite reverse}
+.intro-head{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:900;text-align:center}
+.steps{display:flex;justify-content:center;gap:14px;width:100%}
+.step{text-align:center;flex:1}
+.step .ic{display:grid;place-items:center;width:36px;height:36px;margin:0 auto;border-radius:12px;background:rgba(255,255,255,.12);font-size:19px}
+.step .tx{font-size:10px;color:#e8dcff;margin-top:4px;font-weight:700}
+.pv{width:100%;text-align:center;border-top:1px dashed rgba(255,255,255,.16);padding-top:9px}
+.pv-label{font-size:11px;color:var(--cyan);font-weight:900;letter-spacing:1px}
+.pv-emojis{display:flex;justify-content:center;gap:7px;margin-top:7px;flex-wrap:wrap}
+.pv-emojis b{display:grid;place-items:center;width:36px;height:36px;font-size:21px;background:#fffdf5;border-radius:10px;box-shadow:0 4px 0 rgba(0,0,0,.22);animation:popIn .5s backwards cubic-bezier(.2,1.4,.4,1)}
+.pv-hint{font-size:10px;color:var(--muted);margin-top:7px}
+.intro-foot{font-size:10px;color:#ffe9a8;font-weight:700;text-align:center}
+.big-btn{margin-top:auto;margin-bottom:10px;width:100%;max-width:340px;position:relative;border:0;cursor:pointer;
+  padding:15px 18px;border-radius:18px;font-size:18px;font-weight:900;letter-spacing:2px;color:#4a2b00;
+  background:linear-gradient(180deg,#ffe479,#ffc02e);box-shadow:0 8px 0 #d18c00,0 14px 28px rgba(255,160,30,.35);
+  transition:transform .15s,box-shadow .15s;overflow:hidden;font-family:inherit}
+.big-btn::after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:rotate(22deg);animation:shine 3s infinite}
+@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+.big-btn:active{transform:translateY(6px);box-shadow:0 2px 0 #d18c00,0 6px 14px rgba(255,160,30,.3)}
+.foot{margin-bottom:12px;font-size:10px;color:#8d7ba8;letter-spacing:1px}
+
+/* 游戏页 */
+.hud{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:3}
+.chip{display:flex;align-items:center;padding:7px 12px;border-radius:13px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(10px);font-weight:800;font-size:15px}
+.chip small{display:block;font-size:9px;font-weight:600;color:var(--muted);letter-spacing:1px}
+.chip .v{color:var(--gold);font-variant-numeric:tabular-nums}
+.progress-wrap{width:100%;margin-top:10px;height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;position:relative;z-index:3}
+.progress-bar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--gold),var(--pink));box-shadow:0 0 14px rgba(255,213,74,.7);transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.nav-bar{width:100%;display:flex;align-items:center;gap:6px;margin-top:10px;position:relative;z-index:4}
+.nav-arrow{width:30px;height:30px;flex:none;border-radius:9px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#fff;font-size:20px;line-height:1;cursor:pointer;transition:.2s;font-family:inherit;padding:0}
+.nav-arrow:hover:not(:disabled){background:rgba(255,255,255,.2);transform:scale(1.08)}
+.nav-arrow:disabled{opacity:.25;cursor:not-allowed}
+.nav{display:flex;gap:4px;flex:1;justify-content:center}
+.nav button{width:29px;height:29px;flex:none;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#cbb8e8;font-size:12px;font-weight:900;cursor:pointer;transition:.2s;padding:0}
+.nav button:hover{transform:translateY(-2px)}
+.nav button.cur{background:linear-gradient(135deg,var(--gold),#ff9a3d);color:#3b2b00;border-color:#ffe08a;transform:translateY(-3px) scale(1.1);box-shadow:0 5px 14px rgba(255,180,50,.5)}
+.nav button.ok{background:rgba(62,232,143,.22);border-color:var(--green);color:#8bffc4}
+.nav button.no{background:rgba(255,84,112,.22);border-color:var(--red);color:#ff9db0}
+.nav button.skip{background:rgba(255,213,74,.16);border-color:var(--gold);color:#ffe08a}
+.rank-line{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:9px;font-size:11px;color:var(--muted);position:relative;z-index:3}
+.rank-line b{color:#ffe9a8}
+#lvTag{color:var(--cyan);font-weight:800}
+.combo{position:absolute;top:138px;right:16px;z-index:6;opacity:0;transform:scale(.5) rotate(-10deg);transition:.3s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
+.combo.show{opacity:1;transform:scale(1) rotate(-6deg)}
+.combo span{display:inline-block;background:linear-gradient(135deg,#ff5fa2,#ffb03a);padding:6px 11px;border-radius:999px;font-weight:900;font-size:12px;box-shadow:0 6px 20px rgba(255,80,150,.5);animation:comboPop .5s infinite alternate}
+@keyframes comboPop{from{transform:scale(1)}to{transform:scale(1.08)}}
+.timer{position:relative;width:56px;height:56px;flex:none}
+.timer svg{width:56px;height:56px;transform:rotate(-90deg)}
+.timer .track{fill:none;stroke:rgba(255,255,255,.14);stroke-width:5}
+.timer .fill{fill:none;stroke:var(--cyan);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .12s linear,stroke .3s}
+.timer.danger .fill{stroke:var(--red)}
+.timer.danger{animation:shake .4s infinite}
+.timer .num{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:16px;font-variant-numeric:tabular-nums}
+
+.card-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;position:relative;z-index:2;min-height:0}
+.q-label{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:800;margin-bottom:8px}
+.puzzle-card{width:100%;background:var(--card);border-radius:22px;padding:18px 14px 14px;color:#3b2b12;position:relative;overflow:hidden;
+  box-shadow:0 18px 42px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,213,74,.75);transform-style:preserve-3d;transition:transform .15s ease-out}
+.puzzle-card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,190,60,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,190,60,.12) 1px,transparent 1px);background-size:20px 20px;pointer-events:none}
+.puzzle-card::after{content:"✦";position:absolute;top:6px;right:12px;color:var(--pink);font-size:18px;animation:titleFloat 3s infinite}
+.emoji-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1;min-height:62px}
+.emoji-row .em{display:grid;place-items:center;min-width:52px;height:52px;padding:0 5px;font-size:31px;background:#fff;border-radius:13px;
+  box-shadow:0 5px 0 #f0d9a0,0 8px 14px rgba(0,0,0,.12);animation:popIn .55s backwards cubic-bezier(.2,1.5,.4,1)}
+@keyframes popIn{0%{opacity:0;transform:scale(.3) translateY(18px) rotate(-12deg)}70%{opacity:1;transform:scale(1.12) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+.hint-line{margin-top:10px;min-height:18px;text-align:center;font-size:12px;font-weight:800;color:#d14400;position:relative;z-index:1}
+.hint-line.done{color:#178a55}
+.options{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px;position:relative;z-index:3}
+.opt{position:relative;display:flex;align-items:center;gap:9px;padding:11px 10px;min-height:52px;border:0;border-radius:14px;cursor:pointer;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:var(--ink);font-size:15px;font-weight:800;letter-spacing:1px;
+  transition:transform .15s,background .2s,box-shadow .2s;overflow:hidden;text-align:left;font-family:inherit}
+.opt::before{content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transition:left .5s}
+.opt:hover::before{left:130%}
+.opt:hover:not(:disabled){transform:translateY(-3px);background:rgba(255,255,255,.18);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.opt:active:not(:disabled){transform:translateY(1px) scale(.98)}
+.opt .key{width:24px;height:24px;flex:none;display:grid;place-items:center;border-radius:7px;background:rgba(255,213,74,.18);color:var(--gold);font-size:11px;font-weight:900}
+.opt .tick{margin-left:auto;opacity:0;font-size:17px;transition:.25s}
+.opt.correct{background:linear-gradient(135deg,#1d8f5a,#2bc47d);border-color:#5cf0ad;box-shadow:0 0 22px rgba(60,232,143,.45)}
+.opt.correct .tick{opacity:1}
+.opt.wrong{background:linear-gradient(135deg,#a32445,#d93a5c);border-color:#ff8099}
+.opt.wrong .tick{opacity:1}
+.opt:disabled{cursor:default}
+.opt.dimmed{opacity:.25;pointer-events:none;filter:grayscale(1)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.actions{width:100%;display:flex;gap:9px;margin-top:11px;margin-bottom:14px;position:relative;z-index:3}
+.act{flex:1;padding:10px 4px;border-radius:13px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#e8dcff;font-size:12px;font-weight:800;cursor:pointer;transition:.2s;font-family:inherit}
+.act:hover:not(:disabled){background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.act:active:not(:disabled){transform:scale(.97)}
+.act:disabled{opacity:.35;cursor:not-allowed}
+
+/* 反馈弹层 */
+.feedback{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(8,4,24,.72);backdrop-filter:blur(6px)}
+.feedback.show{display:flex;animation:fadeIn .25s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fb-card{width:100%;max-width:380px;background:var(--card);border-radius:24px;padding:24px 20px;text-align:center;color:#3b2b12;
+  box-shadow:0 25px 60px rgba(0,0,0,.5);animation:fbIn .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes fbIn{from{opacity:0;transform:scale(.7) translateY(30px)}to{opacity:1;transform:none}}
+.feedback.correct .fb-card{box-shadow:0 0 0 4px var(--green),0 25px 60px rgba(0,0,0,.5)}
+.feedback.wrong .fb-card,.feedback.timeout .fb-card,.feedback.skip .fb-card{box-shadow:0 0 0 4px var(--red),0 25px 60px rgba(0,0,0,.5)}
+.fb-icon{font-size:52px;line-height:1;animation:iconPop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes iconPop{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.25) rotate(10deg)}100%{transform:scale(1)}}
+.fb-title{font-size:23px;font-weight:900;margin-top:9px}
+.fb-gain{display:inline-block;margin-top:7px;padding:4px 13px;border-radius:999px;background:#fff0c2;color:#c47a00;font-weight:900;font-size:14px}
+.fb-answer{margin-top:14px;padding:12px;border-radius:14px;background:#f6f0df;font-size:13px;line-height:1.6}
+.fb-answer b{display:block;font-size:24px;color:#d14400;letter-spacing:4px;margin-bottom:3px}
+.fb-next{margin-top:14px;font-size:11px;color:#9a8b67}
+
+/* 结算页 */
+.end-top{margin-top:18px;text-align:center;position:relative;z-index:2}
+.trophy{font-size:70px;animation:titleFloat 3s ease-in-out infinite;filter:drop-shadow(0 10px 20px rgba(255,200,60,.4))}
+.end-top h2{margin:5px 0 0;font-size:24px;letter-spacing:2px}
+.rank-badge{display:inline-block;margin-top:10px;padding:8px 20px;border-radius:999px;font-weight:900;font-size:16px;
+  background:linear-gradient(135deg,#ffd54a,#ff8a3d);color:#4a2b00;box-shadow:0 8px 24px rgba(255,160,40,.4)}
+.stats{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:20px;position:relative;z-index:2}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px;text-align:center;backdrop-filter:blur(8px)}
+.stat .n{font-size:26px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat .l{font-size:11px;color:var(--muted);letter-spacing:1px;margin-top:2px}
+.wrong-box{width:100%;margin-top:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;position:relative;z-index:2;max-height:140px;overflow-y:auto}
+.wrong-box h3{margin:0 0 7px;font-size:12px;color:var(--pink);letter-spacing:2px}
+.wrong-item{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
+.wrong-item span:last-child{color:var(--gold);font-weight:800}
+.end-btns{width:100%;display:flex;gap:10px;margin-top:auto;padding:16px 0 22px;position:relative;z-index:2}
+.end-btns .big-btn{margin:0;max-width:none;flex:1.4;font-size:15px;padding:14px 8px}
+.ghost-btn{flex:1;border-radius:18px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+.ghost-btn:active{transform:scale(.97)}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+  <canvas id="fx"></canvas>
+
+  <!-- 开始页 -->
+  <section id="s-start" class="screen active">
+    <div class="floaters">
+      <span style="--x:8%;--y:14%;--d:3.2s;--dl:0s;--r:-12deg">🐍</span>
+      <span style="--x:82%;--y:11%;--d:4.1s;--dl:-1s;--r:14deg">🦊</span>
+      <span style="--x:12%;--y:50%;--d:3.6s;--dl:-2s;--r:8deg">🚩</span>
+      <span style="--x:85%;--y:56%;--d:4.6s;--dl:-.5s;--r:-18deg">🐼</span>
+      <span style="--x:70%;--y:76%;--d:3.9s;--dl:-3s;--r:10deg">🌈</span>
+      <span style="--x:20%;--y:84%;--d:4.4s;--dl:-1.8s;--r:-8deg">💎</span>
+      <span style="--x:7%;--y:38%;--d:3.5s;--dl:-1.2s;--r:12deg">🐯</span>
+      <span style="--x:91%;--y:40%;--d:4.2s;--dl:-2.5s;--r:-10deg">🎨</span>
+      <span style="--x:6%;--y:70%;--d:3.8s;--dl:-.7s;--r:16deg">🎁</span>
+      <span style="--x:92%;--y:70%;--d:4.8s;--dl:-3.2s;--r:6deg">⚔️</span>
+    </div>
+    <div class="start-badge">🎉 团建 · 年会 · 派对 欢乐必备</div>
+    <div class="start-logo">
+      <div class="kicker">EMOJI GUESS</div>
+      <h1>emoji<br>猜成语</h1>
+      <div class="sub">三级难度 · 随时切换题目</div>
+    </div>
+    <div class="demo-card">
+      <div class="label">👇 看图猜猜看</div>
+      <div class="demo-emojis"><b>🐍</b><b>➕</b><b>🦶</b></div>
+      <div class="rule"><i>⏱ 每题25秒</i><i>🎚 三级难度</i><i>🔁 随机10题</i><i>💡 三级提示</i></div>
+    </div>
+    <div class="levels" id="levels">
+      <div class="lv on" data-lv="1"><b>🌱 入门</b><span>高频成语<br>表情直观</span></div>
+      <div class="lv" data-lv="2"><b>⚔️ 进阶</b><span>稍有难度<br>需要联想</span></div>
+      <div class="lv" data-lv="3"><b>👑 高手</b><span>典故冷门<br>脑洞大开</span></div>
+    </div>
+    <div class="intro-card">
+      <div class="intro-head">🎮 玩法速览</div>
+      <div class="steps">
+        <div class="step"><div class="ic">👀</div><div class="tx">看表情</div></div>
+        <div class="step"><div class="ic">💭</div><div class="tx">猜成语</div></div>
+        <div class="step"><div class="ic">⚡</div><div class="tx">抢时间</div></div>
+      </div>
+      <div class="pv">
+        <div class="pv-label" id="pvLabel">🌱 入门级 · 示例题</div>
+        <div class="pv-emojis" id="pvEmojis"></div>
+        <div class="pv-hint">⏱ 每题 25 秒 · 🔥 连对加成 · 💡 三级提示</div>
+      </div>
+      <div class="intro-foot">准备好了吗？点击开始挑战 🚀</div>
+    </div>
+    <button class="big-btn" id="btn-start">开 始 挑 战 🚀</button>
+    <div class="foot">每级随机抽 10 题 · 无需联网 · 即开即玩</div>
+  </section>
+
+  <!-- 游戏页 -->
+  <section id="s-game" class="screen">
+    <div class="hud">
+      <div class="chip"><div><small>SCORE</small><span class="v" id="score">0</span></div></div>
+      <div class="chip"><div><small>题目</small><span class="v" id="progress">1/10</span></div></div>
+      <div class="timer" id="timer">
+        <svg viewBox="0 0 56 56"><circle class="track" cx="28" cy="28" r="24"/><circle class="fill" id="ring" cx="28" cy="28" r="24"/></svg>
+        <div class="num" id="tnum">25</div>
+      </div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="pbar"></div></div>
+    <div class="nav-bar">
+      <button class="nav-arrow" id="btn-prev" title="上一题">‹</button>
+      <div class="nav" id="nav"></div>
+      <button class="nav-arrow" id="btn-next" title="下一题">›</button>
+    </div>
+    <div class="rank-line"><span id="lvTag">🌱 入门级</span> · 段位 <b id="rankName">🥉 青铜小白</b></div>
+    <div class="combo" id="combo"><span>🔥 COMBO ×<span id="comboN">2</span></span></div>
+
+    <div class="card-area">
+      <div class="q-label">— 猜猜这是什么成语 —</div>
+      <div class="puzzle-card" id="puzzle">
+        <div class="emoji-row" id="emojis"></div>
+        <div class="hint-line" id="hintLine"></div>
+      </div>
+      <div class="options" id="options"></div>
+      <div class="actions">
+        <button class="act" id="btn-hint">💡 提示 <span style="opacity:.6">-30</span></button>
+        <button class="act" id="btn-skip">⏭ 跳过</button>
+        <button class="act" id="btn-sound">🔊 音效</button>
+      </div>
+    </div>
+
+    <div class="feedback" id="feedback">
+      <div class="fb-card">
+        <div class="fb-icon" id="fbIcon">🎉</div>
+        <div class="fb-title" id="fbTitle">答对了！</div>
+        <div class="fb-gain" id="fbGain">+100</div>
+        <div class="fb-answer"><b id="fbAnswer">画蛇添足</b><span id="fbTip">释义</span></div>
+        <div class="fb-next" id="fbNext">点击继续下一题…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结算页 -->
+  <section id="s-end" class="screen">
+    <div class="end-top">
+      <div class="trophy" id="trophy">🏆</div>
+      <h2 id="endTitle">入门级 挑战完成！</h2>
+      <div class="rank-badge" id="endRank">🥇 猜谜达人</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n" id="endScore">0</div><div class="l">总得分</div></div>
+      <div class="stat"><div class="n" id="endAcc">0%</div><div class="l">正确率</div></div>
+      <div class="stat"><div class="n" id="endCombo">0</div><div class="l">最高连击</div></div>
+      <div class="stat"><div class="n" id="endTime">0s</div><div class="l">总用时</div></div>
+    </div>
+    <div class="wrong-box" id="wrongBox"><h3>📕 错题回顾</h3><div id="wrongList"></div></div>
+    <div class="end-btns">
+      <button class="ghost-btn" id="btn-levels">🎚 换难度</button>
+      <button class="big-btn" id="btn-again">再玩一次 🔁</button>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ============ 三级题库（每级 18 题，开局随机抽 10） ============ */
+const BANK={
+1:[
+ {e:['🐔','🪽','🥚','💥'],a:'鸡飞蛋打',o:['鸡犬不宁','杀鸡取卵','鹤立鸡群'],t:'鸡飞走、蛋打破，比喻两头落空、一无所得。'},
+ {e:['🚪','⛰️'],a:'开门见山',o:['开门揖盗','山穷水尽','别有洞天'],t:'一开门就看见山，比喻说话做事直截了当。'},
+ {e:['✋','💎'],a:'掌上明珠',o:['明珠暗投','唾手可得','了如指掌'],t:'手掌上的明珠，比喻极受珍爱的人或物。'},
+ {e:['❤️','🌸','😡','💥'],a:'心花怒放',o:['心急如焚','怒发冲冠','花好月圆'],t:'心里像花开一样，形容极其高兴。'},
+ {e:['7️⃣','⬆️','8️⃣','⬇️'],a:'七上八下',o:['七零八落','四面八方','颠三倒四'],t:'形容心里慌乱不安、心神不定。'},
+ {e:['3️⃣','❤️','2️⃣','💭'],a:'三心二意',o:['一心一意','三言两语','心猿意马'],t:'又想这样又想那样，比喻犹豫不决、不专心。'},
+ {e:['👥','⛰️','👥','🌊'],a:'人山人海',o:['人声鼎沸','摩肩接踵','人杰地灵'],t:'形容聚集的人非常多。'},
+ {e:['🐭','😱'],a:'胆小如鼠',o:['胆大包天','鼠目寸光','抱头鼠窜'],t:'胆子小得像老鼠，形容非常胆小。'},
+ {e:['🐟','💧','😊'],a:'如鱼得水',o:['鱼龙混杂','水到渠成','浑水摸鱼'],t:'像鱼得到水，比喻遇到投机合拍的人或环境。'},
+ {e:['🐂','🎹'],a:'对牛弹琴',o:['牛刀小试','弹琴煮鹤','九牛一毛'],t:'比喻对不懂的人讲道理，白费口舌。'},
+ {e:['🕳️','🐸'],a:'井底之蛙',o:['盲人摸象','对牛弹琴','井井有条'],t:'井底的青蛙，比喻见识狭窄的人。'},
+ {e:['🐍','➕','🦶'],a:'画蛇添足',o:['虎头蛇尾','蛇鼠一窝','画龙点睛'],t:'画完蛇又添脚，比喻多此一举。'},
+ {e:['❄️','🎁','🔥'],a:'雪中送炭',o:['锦上添花','火上浇油','雪上加霜'],t:'下雪时送炭，比喻在别人急需时给予帮助。'},
+ {e:['🧵','➕','🌸'],a:'锦上添花',o:['雪中送炭','花团锦簇','锦衣玉食'],t:'在锦缎上再绣花，比喻好上加好。'},
+ {e:['9️⃣','🐂','1️⃣','🪶'],a:'九牛一毛',o:['九牛二虎','一毛不拔','牛毛细雨'],t:'九头牛身上的一根毛，比喻极小部分。'},
+ {e:['🐎','✅','🎉'],a:'马到成功',o:['一马当先','马不停蹄','万马奔腾'],t:'战马一到就获胜，形容事情顺利成功。'},
+ {e:['1️⃣','🐎','⬆️'],a:'一马当先',o:['马到成功','万马奔腾','单枪匹马'],t:'一匹马跑在最前，比喻领先或带头。'},
+ {e:['1️⃣','👀','✅'],a:'一目了然',o:['有目共睹','目不转睛','了如指掌'],t:'一眼就能看清楚，形容非常明显。'},
+ {e:['1️⃣','❤️','1️⃣','💭'],a:'一心一意',o:['三心二意','一心二用','心无二用'],t:'心思意念专一，没有别的想法。'},
+ {e:['1️⃣','✋','2️⃣','✅'],a:'一举两得',o:['一箭双雕','事半功倍','一石二鸟'],t:'做一件事得到两方面的好处。'},
+ {e:['🔪','2️⃣','✂️'],a:'一刀两断',o:['双管齐下','一分为二','斩草除根'],t:'一刀切成两段，比喻坚决断绝关系。'},
+ {e:['🏹','2️⃣','🦅'],a:'一箭双雕',o:['双管齐下','百发百中','雕梁画栋'],t:'一箭射中两只雕，比喻一举两得。'},
+ {e:['3️⃣','💬','2️⃣','🗣️'],a:'三言两语',o:['三心二意','千言万语','只言片语'],t:'很少的几句话，形容话很少。'},
+ {e:['4️⃣','➡️','8️⃣','➡️'],a:'四面八方',o:['四面楚歌','五湖四海','七零八落'],t:'指各个方向、各个地方。'},
+ {e:['5️⃣','💡','🔟','🎨'],a:'五光十色',o:['五湖四海','光怪陆离','万紫千红'],t:'形容色彩鲜艳、花样繁多。'},
+ {e:['7️⃣','🍂','8️⃣','🍃'],a:'七零八落',o:['七上八下','四分五裂','支离破碎'],t:'形容零散稀疏、杂乱不齐。'},
+ {e:['1️⃣','0️⃣','✅','💯'],a:'十全十美',o:['完美无缺','尽善尽美','白璧无瑕'],t:'十分完美，毫无缺憾。'},
+ {e:['🛤️','🚫'],a:'半途而废',o:['功亏一篑','有始无终','浅尝辄止'],t:'路走到一半就停下，比喻做事不能坚持到底。'},
+ {e:['🔍','➕','💥'],a:'小题大做',o:['大材小用','借题发挥','无事生非'],t:'把小题目当大题目做，比喻夸张处理小事。'},
+ {e:['🚫','➡️','✅'],a:'无中生有',o:['子虚乌有','凭空捏造','捕风捉影'],t:'本来没有却说成有，比喻凭空捏造。'},
+ {e:['👀','👥','✅'],a:'有目共睹',o:['一目了然','众目睽睽','众所周知'],t:'人人都能看见，形容事实极其明显。'},
+ {e:['👀','🚫','🔄'],a:'目不转睛',o:['目瞪口呆','聚精会神','全神贯注'],t:'眼睛一动不动地看，形容注意力集中。'},
+ {e:['👀','😲','😶'],a:'目瞪口呆',o:['瞠目结舌','目不转睛','惊慌失措'],t:'瞪着眼说不出话，形容受惊发愣。'},
+ {e:['😊','💃'],a:'眉飞色舞',o:['兴高采烈','手舞足蹈','得意洋洋'],t:'形容人得意兴奋的神态。'},
+ {e:['✋','💃','🦶','💃'],a:'手舞足蹈',o:['眉飞色舞','兴高采烈','欢天喜地'],t:'双手舞动双脚跳，形容高兴极了。'},
+ {e:['🎉','🐦','⬆️'],a:'欢呼雀跃',o:['兴高采烈','手舞足蹈','喜出望外'],t:'高兴得像麻雀跳，形容欢乐的情景。'},
+ {e:['😄','🔥','💃'],a:'兴高采烈',o:['欢天喜地','眉飞色舞','喜气洋洋'],t:'兴致高、情绪热烈，形容非常高兴。'},
+ {e:['😎','🌊','🌊'],a:'得意洋洋',o:['兴高采烈','眉飞色舞','趾高气扬'],t:'形容十分得意的样子。'},
+ {e:['😔','⬇️','💨'],a:'垂头丧气',o:['灰心丧气','无精打采','愁眉苦脸'],t:'低着头没精神，形容失望懊丧。'},
+ {e:['😟','😢','😖'],a:'愁眉苦脸',o:['垂头丧气','闷闷不乐','愁容满面'],t:'皱着眉哭丧脸，形容忧愁苦恼。'},
+ {e:['😢','🌊','😢'],a:'泪流满面',o:['声泪俱下','泪如雨下','泣不成声'],t:'眼泪流了满脸，形容非常伤心。'},
+ {e:['😢','➡️','😄'],a:'破涕为笑',o:['转悲为喜','喜出望外','破愁为笑'],t:'止住眼泪露出笑容，形容转悲为喜。'},
+ {e:['😡','💨','⬆️'],a:'怒气冲冲',o:['怒发冲冠','火冒三丈','气急败坏'],t:'形容愤怒的情绪高涨。'},
+ {e:['😡','💇','🎩'],a:'怒发冲冠',o:['怒气冲冲','火冒三丈','咬牙切齿'],t:'愤怒得头发竖起顶着帽子。'},
+ {e:['❤️','🔥','🔥'],a:'心急如焚',o:['心急火燎','迫不及待','坐立不安'],t:'心里急得像着了火，形容非常焦急。'},
+ {e:['❤️','🕊️','☁️'],a:'心平气和',o:['平心静气','从容不迫','和蔼可亲'],t:'心里平静、态度温和，不急躁。'},
+ {e:['❤️','✅','📜'],a:'心安理得',o:['问心无愧','理直气壮','光明磊落'],t:'自以为做事合乎道理，心里坦然。'},
+ {e:['❤️','🈵','✅'],a:'心满意足',o:['称心如意','如愿以偿','志得意满'],t:'心愿满足，非常满意。'},
+ {e:['😎','☁️'],a:'胆大包天',o:['胆大妄为','肆无忌惮','无法无天'],t:'胆子大得能包住天，形容胆量极大。'},
+ {e:['😰','💓','😱'],a:'胆战心惊',o:['心惊肉跳','提心吊胆','惊慌失措'],t:'形容非常害怕、心惊胆战。'},
+ {e:['⬆️','❤️','🦵','😰'],a:'提心吊胆',o:['胆战心惊','心惊肉跳','忐忑不安'],t:'心悬着、胆吊着，形容十分担心害怕。'},
+ {e:['😱','🚫','📋'],a:'惊慌失措',o:['手足无措','慌不择路','张皇失措'],t:'吓得慌了手脚，不知怎么办才好。'},
+ {e:['✋','🌀','🦶','🌀'],a:'手忙脚乱',o:['手足无措','慌里慌张','七手八脚'],t:'形容做事慌张、没有条理。'},
+ {e:['7️⃣','✋','8️⃣','🦶'],a:'七手八脚',o:['手忙脚乱','人多手杂','七上八下'],t:'形容人多手杂、动作忙乱。'},
+ {e:['❤️','✋','🪄'],a:'心灵手巧',o:['心巧手灵','聪明伶俐','能工巧匠'],t:'心思灵敏、手艺精巧。'},
+ {e:['✋','🔄','🌸'],a:'妙手回春',o:['起死回生','手到病除','华佗再世'],t:'形容医术高明，能把病人治好。'},
+ {e:['💀','➡️','👶'],a:'起死回生',o:['妙手回春','死而复生','画蛇添足'],t:'把快死的人救活，形容医术高明。'},
+ {e:['🚑','🩹'],a:'救死扶伤',o:['妙手回春','治病救人','悬壶济世'],t:'抢救生命、扶助伤员。'},
+ {e:['⏰','🌅','➡️','🌃'],a:'起早贪黑',o:['早出晚归','披星戴月','夙兴夜寐'],t:'早起晚睡，形容辛勤劳动。'},
+ {e:['🌅','➡️','🌃','🏠'],a:'早出晚归',o:['起早贪黑','披星戴月','日出而作'],t:'早晨出去晚上回来。'},
+ {e:['📅','📚','➕'],a:'日积月累',o:['积少成多','日积月聚','滴水成河'],t:'一天天积累，时间长了就多了。'},
+ {e:['⏱️','⚔️','⏱️'],a:'争分夺秒',o:['分秒必争','迫不及待','只争朝夕'],t:'一分一秒也不放过，形容抓紧时间。'},
+ {e:['⏰','🚫','⏳'],a:'迫不及待',o:['刻不容缓','急不可待','画蛇添足'],t:'急迫得不能再等待。'},
+ {e:['⏱️','🚫','⏳'],a:'刻不容缓',o:['迫不及待','势在必行','当务之急'],t:'一刻也不能耽搁，形容形势紧迫。'},
+ {e:['👀','➡️','👬'],a:'一见如故',o:['一见钟情','相见恨晚','一见倾心'],t:'初次见面就像老朋友一样合得来。'},
+ {e:['👀','❤️','💘'],a:'一见钟情',o:['一见如故','一见倾心','目成心许'],t:'一眼就看上了，产生爱情。'},
+ {e:['👀','⚡','✋','⚡'],a:'眼疾手快',o:['眼明手快','手疾眼快','眼尖手快'],t:'眼睛快、手也快，形容反应迅速。'},
+ {e:['✋','➡️','🎯'],a:'手到擒来',o:['轻而易举','唾手可得','囊中取物'],t:'手一到就捉住，比喻毫不费力。'},
+ {e:['✅','❤️','✋'],a:'得心应手',o:['心手相应','游刃有余','驾轻就熟'],t:'心里想、手配合，形容技艺纯熟。'},
+ {e:['🔪','➡️','✅'],a:'游刃有余',o:['得心应手','驾轻就熟','轻车熟路'],t:'刀刃有余地运转，比喻做事熟练轻松。'},
+ {e:['📖','➡️','🪄'],a:'熟能生巧',o:['得心应手','驾轻就熟','画蛇添足'],t:'熟练了就能找到窍门。'},
+ {e:['📖','🔄','💡'],a:'温故知新',o:['画蛇添足','举一反三','融会贯通'],t:'温习旧知识得到新理解。'},
+ {e:['1️⃣','➡️','3️⃣'],a:'举一反三',o:['触类旁通','温故知新','融会贯通'],t:'从一件事推知其他，比喻善于类推。'},
+ {e:['🐔','🐕','😵'],a:'鸡犬不宁',o:['鸡飞狗跳','鸡犬升天','乌烟瘴气'],t:'连鸡狗都不得安宁，形容骚扰得很厉害。'},
+ {e:['🐺','😋','🐯','😋'],a:'狼吞虎咽',o:['细嚼慢咽','风卷残云','大快朵颐'],t:'像狼虎一样吃东西，形容吃得很急。'},
+ {e:['🔢','🐎','🏃','💨'],a:'万马奔腾',o:['千军万马','一马当先','马不停蹄'],t:'成千上万匹马奔跑，形容声势浩大。'},
+ {e:['⛰️','💧','🌿'],a:'山清水秀',o:['山明水秀','青山绿水','风景如画'],t:'山水清秀，形容风景优美。'},
+ {e:['🐦','🗣️','🌸','💨'],a:'鸟语花香',o:['山清水秀','春暖花开','柳暗花明'],t:'鸟叫花香，形容春天美好的景色。'},
+ {e:['🌸','☀️','🌸'],a:'春暖花开',o:['春色满园','鸟语花香','风和日丽'],t:'春天气候温暖、百花盛开。'},
+ {e:['🍂','⬆️','😎'],a:'秋高气爽',o:['天高云淡','金风送爽','秋色宜人'],t:'秋天天空晴朗、空气清爽。'},
+],
+2:[
+ {e:['🪵','⏳','🐰'],a:'守株待兔',o:['亡羊补牢','兔死狐悲','刻舟求剑'],t:'死守树桩等兔子，比喻死守经验不知变通。'},
+ {e:['🐑','🏃','🔧','🪵'],a:'亡羊补牢',o:['守株待兔','顺手牵羊','羊肠小道'],t:'羊丢了再修羊圈，比喻出问题及时补救。'},
+ {e:['🦊','🐯','💪'],a:'狐假虎威',o:['虎头蛇尾','狐朋狗友','如虎添翼'],t:'狐狸借老虎威风吓人，比喻仗势欺人。'},
+ {e:['🐉','👁️','✍️'],a:'画龙点睛',o:['画蛇添足','鱼龙混杂','叶公好龙'],t:'画龙再点眼睛，比喻关键处一笔使整体生动。'},
+ {e:['🙈','🐘','✋'],a:'盲人摸象',o:['井底之蛙','有目共睹','坐井观天'],t:'盲人各摸象的一部分，比喻以偏概全。'},
+ {e:['😱','🏹','🐦'],a:'惊弓之鸟',o:['鸟尽弓藏','草木皆兵','杯弓蛇影'],t:'被弓箭吓过的鸟，比喻受惊吓后遇事就怕。'},
+ {e:['🙉','🔔','🥷'],a:'掩耳盗铃',o:['窃窃私语','盗亦有道','耳聪目明'],t:'捂着耳朵偷铃铛，比喻自欺欺人。'},
+ {e:['🛶','🔪','🌊','⚔️'],a:'刻舟求剑',o:['守株待兔','剑拔弩张','刻不容缓'],t:'在船上刻记号找剑，比喻拘泥不知变通。'},
+ {e:['🐎','👀','🌸'],a:'走马观花',o:['马到成功','蜻蜓点水','花前月下'],t:'骑在马上看花，比喻粗略观察事物。'},
+ {e:['💧','🪨','🕳️'],a:'水滴石穿',o:['水落石出','磨穿铁砚','绳锯木断'],t:'水不断滴穿石头，比喻持之以恒能成功。'},
+ {e:['1️⃣','📅','3️⃣','🍂'],a:'一日三秋',o:['一日千里','争分夺秒','三令五申'],t:'一天不见如隔三年，形容思念殷切。'},
+ {e:['🦢','🐔','🐔','🐔'],a:'鹤立鸡群',o:['鸡飞蛋打','鹤发童颜','群雄逐鹿'],t:'鹤站在鸡群里，比喻才能仪表出众。'},
+ {e:['💧','⬇️','🪨','⬆️'],a:'水落石出',o:['水滴石穿','水到渠成','石破天惊'],t:'水退石头露出，比喻真相大白。'},
+ {e:['🔪','🐔','🥚'],a:'杀鸡取卵',o:['鸡飞蛋打','鹤立鸡群','鸡犬不宁'],t:'杀鸡取蛋，比喻贪小利损害长远利益。'},
+ {e:['👴','⛰️','➡️'],a:'愚公移山',o:['精卫填海','铁杵成针','水滴石穿'],t:'愚公挖山不止，比喻有毅力不怕困难。'},
+ {e:['🔨','➡️','📍'],a:'铁杵成针',o:['愚公移山','水滴石穿','磨穿铁砚'],t:'铁棒磨成绣花针，比喻有恒心就能成功。'},
+ {e:['🍎','👀','🤤'],a:'望梅止渴',o:['画饼充饥','望洋兴叹','纸上谈兵'],t:'望梅子解渴，比喻用想象安慰自己。'},
+ {e:['🖼️','🥮','🍽️'],a:'画饼充饥',o:['望梅止渴','纸上谈兵','空中楼阁'],t:'画饼来充饥，比喻空想安慰自己。'},
+ {e:['🦶','🪨','🪨'],a:'脚踏实地',o:['实实事求是','埋头苦干','一步一脚印'],t:'脚踏在实地上，比喻做事踏实认真。'},
+ {e:['👄','🔒','🍾'],a:'守口如瓶',o:['缄口不言','三缄其口','秘而不宣'],t:'嘴像瓶一样封住，比喻严守秘密。'},
+ {e:['🐯','➕','🪽'],a:'如虎添翼',o:['狐假虎威','虎头蛇尾','龙争虎斗'],t:'老虎长了翅膀，比喻强者更强。'},
+ {e:['🐯','🦵','🚫','⬇️'],a:'骑虎难下',o:['进退两难','画蛇添足','欲罢不能'],t:'骑在虎背难下来，比喻进退两难。'},
+ {e:['📚','5️⃣','🚗'],a:'学富五车',o:['才高八斗','满腹经纶','博古通今'],t:'读完五车书，形容读书多学问大。'},
+ {e:['📖','8️⃣','🥣'],a:'才高八斗',o:['学富五车','满腹经纶','出口成章'],t:'才学有八斗，形容才华极高。'},
+ {e:['🫃','📜'],a:'满腹经纶',o:['学富五车','才高八斗','胸有成竹'],t:'肚里都是学问，比喻人很有才学。'},
+ {e:['👄','➡️','📖'],a:'出口成章',o:['才高八斗','妙笔生花','文思泉涌'],t:'话说出来就是文章，形容文思敏捷。'},
+ {e:['✏️','🌸'],a:'妙笔生花',o:['出口成章','画龙点睛','点睛之笔'],t:'笔尖开出花，比喻文笔出众。'},
+ {e:['🐉','⚔️','🐯'],a:'龙争虎斗',o:['龙潭虎穴','群雄逐鹿','画蛇添足'],t:'龙与虎争斗，比喻双方势均力敌地斗争。'},
+ {e:['🐉','🙈','🐯','😴'],a:'藏龙卧虎',o:['龙争虎斗','人才济济','卧虎藏龙'],t:'藏着龙卧着虎，比喻隐藏着人才。'},
+ {e:['🔢','⚔️','🐎','🐎'],a:'千军万马',o:['万马奔腾','一马当先','画蛇添足'],t:'成千的军队和战马，形容雄壮声势。'},
+ {e:['🪨','2️⃣','🐦'],a:'一石二鸟',o:['一箭双雕','一举两得','事半功倍'],t:'一块石头打中两只鸟，比喻一举两得。'},
+ {e:['2️⃣','🔧','⬇️'],a:'双管齐下',o:['一箭双雕','齐头并进','两全其美'],t:'两支笔同时画，比喻两件事同时做。'},
+ {e:['2️⃣','✅','💯'],a:'两全其美',o:['一举两得','一箭双雕','面面俱到'],t:'做一件事两方面都完美。'},
+ {e:['3️⃣','🍂','4️⃣','➡️'],a:'颠三倒四',o:['七上八下','七零八落','杂乱无章'],t:'三和四颠倒，形容说话做事错乱。'},
+ {e:['4️⃣','🛤️','8️⃣','➡️'],a:'四通八达',o:['四面八方','四通五达','畅通无阻'],t:'四面八方都通，形容交通非常便利。'},
+ {e:['5️⃣','🎨','6️⃣','🌈'],a:'五颜六色',o:['五光十色','色彩斑斓','万紫千红'],t:'形容色彩繁多鲜艳。'},
+ {e:['9️⃣','🐂','2️⃣','🐯'],a:'九牛二虎',o:['九牛一毛','力大无穷','牛高马大'],t:'九头牛两只虎的力气，形容力气极大。'},
+ {e:['1️⃣','🪶','🚫'],a:'一毛不拔',o:['九牛一毛','斤斤计较','锱铢必较'],t:'一根毛也不肯拔，形容极其吝啬。'},
+ {e:['✋','🐑'],a:'顺手牵羊',o:['羊肠小道','亡羊补牢','画蛇添足'],t:'顺手牵走羊，比喻趁便拿别人东西。'},
+ {e:['🐑','🛤️'],a:'羊肠小道',o:['顺手牵羊','亡羊补牢','崎岖小路'],t:'像羊肠一样窄的路，形容狭窄曲折的小路。'},
+ {e:['🐰','💀','🦊','😢'],a:'兔死狐悲',o:['狐假虎威','物伤其类','兔死狗烹'],t:'兔子死了狐狸悲伤，比喻因同类不幸而伤心。'},
+ {e:['🐍','🐭','🏠'],a:'蛇鼠一窝',o:['蛇蝎心肠','鼠目寸光','一丘之貉'],t:'蛇和鼠同窝，比喻坏人互相勾结。'},
+ {e:['🐔','🐕','⬆️','☁️'],a:'鸡犬升天',o:['鸡犬不宁','一人得道','飞黄腾达'],t:'鸡狗也升天，比喻一人得势相关人都沾光。'},
+ {e:['🪵','➡️','🛶'],a:'木已成舟',o:['覆水难收','已成定局','画蛇添足'],t:'木头已成船，比喻事情已成定局无法改变。'},
+ {e:['🪞','🌸','💧','🌙'],a:'镜花水月',o:['水中捞月','海市蜃楼','空中楼阁'],t:'镜中花水中月，比喻虚幻不能实现的景象。'},
+ {e:['💧','✋','🌙'],a:'水中捞月',o:['镜花水月','海市蜃楼','竹篮打水'],t:'到水里捞月亮，比喻做根本做不到的事。'},
+ {e:['✨','🔥','🌿'],a:'星火燎原',o:['火上浇油','星星之火','势不可挡'],t:'小火星烧遍原野，比喻小事物发展成大风潮。'},
+ {e:['🌧️','➡️','☀️'],a:'雨过天晴',o:['云开雾散','拨云见日','重见天日'],t:'雨后天气放晴，比喻情况由坏变好。'},
+ {e:['🧊','☁️','❄️','🌍'],a:'冰天雪地',o:['天寒地冻','冰封雪盖','寒风刺骨'],t:'冰雪满天满地，形容非常寒冷。'},
+ {e:['☁️','❄️','🥶','🌍'],a:'天寒地冻',o:['冰天雪地','滴水成冰','寒气逼人'],t:'天冷地冻，形容天气极为寒冷。'},
+ {e:['🔥','🔥','☁️','⬆️'],a:'热火朝天',o:['热气腾腾','轰轰烈烈','热气冲天'],t:'形容场面热烈、气氛高涨。'},
+ {e:['💦','🌊','🔙'],a:'汗流浃背',o:['大汗淋漓','汗如雨下','气喘吁吁'],t:'汗水湿透脊背，形容出汗很多。'},
+ {e:['🛏️','🚫','🍚'],a:'废寝忘食',o:['夜以继日','宵衣旰食','发愤忘食'],t:'顾不上睡觉吃饭，形容专心努力。'},
+ {e:['🌙','➡️','☀️'],a:'夜以继日',o:['废寝忘食','通宵达旦','日以继夜'],t:'夜晚接着白天，形容日夜不停。'},
+ {e:['🪢','💉','🦵'],a:'悬梁刺股',o:['囊萤映雪','凿壁偷光','发愤图强'],t:'头发悬梁、锥刺大腿，形容刻苦学习。'},
+ {e:['👜','💡','❄️'],a:'囊萤映雪',o:['悬梁刺股','凿壁偷光','韦编三绝'],t:'用萤火和雪光读书，形容家贫仍刻苦学习。'},
+ {e:['🍃','👁️','🚫'],a:'一叶障目',o:['坐井观天','盲人摸象','以偏概全'],t:'一片叶子挡住眼睛，比喻被局部现象迷惑。'},
+ {e:['🕳️','🕳️','📏'],a:'井井有条',o:['有条不紊','整齐划一','井然有序'],t:'像井字一样整齐，形容条理分明。'},
+ {e:['✅','📏','🚫','🌀'],a:'有条不紊',o:['井井有条','井然有序','有条有理'],t:'有条理不紊乱，形容做事有序。'},
+ {e:['🌀','🚫','📏'],a:'杂乱无章',o:['井井有条','乱七八糟','无章可循'],t:'杂乱没有条理，形容毫无秩序。'},
+ {e:['🚪','🏠','👥','🛒'],a:'门庭若市',o:['车水马龙','人来人往','川流不息'],t:'门口像市场，形容来往的人很多。'},
+ {e:['🥶','🚫','👥'],a:'冷冷清清',o:['门可罗雀','冷清寂寞','门庭冷落'],t:'形容冷寂、不热闹的样子。'},
+ {e:['🚗','💧','🐎','🐉'],a:'车水马龙',o:['川流不息','门庭若市','络绎不绝'],t:'车像流水马像龙，形容热闹繁华。'},
+ {e:['🌊','🚗','🚫','⏹️'],a:'川流不息',o:['车水马龙','络绎不绝','源源不断'],t:'像水流不停，形容行人车马来往不断。'},
+ {e:['👥','➡️','👥','➡️'],a:'络绎不绝',o:['川流不息','车水马龙','连绵不断'],t:'人马车船往来不断，形容连续不断。'},
+ {e:['👥','📢','🔥'],a:'人声鼎沸',o:['车水马龙','沸沸扬扬','吵吵嚷嚷'],t:'人声像水沸腾，形容人声喧闹。'},
+ {e:['🐦','🚫','📢'],a:'鸦雀无声',o:['万籁俱寂','悄然无声','寂然无声'],t:'连乌鸦麻雀都不叫，形容非常安静。'},
+ {e:['🤫','🤫','💬'],a:'窃窃私语',o:['交头接耳','窃窃私议','喃喃细语'],t:'背地里小声说话。'},
+ {e:['🗣️','👂','🗣️','👂'],a:'交头接耳',o:['窃窃私语','咬耳扯袖','附耳细语'],t:'头挨着头、嘴贴着耳，形容低声交谈。'},
+ {e:['⬆️','💬','↔️','💬'],a:'高谈阔论',o:['夸夸其谈','信口开河','海阔天空'],t:'大谈特谈，形容漫无边际地议论。'},
+ {e:['🌬️','💬','💬'],a:'夸夸其谈',o:['高谈阔论','信口开河','画蛇添足'],t:'浮夸地大谈，形容说话浮夸不实际。'},
+ {e:['✉️','👄','➡️','🌊'],a:'信口开河',o:['夸夸其谈','高谈阔论','胡说八道'],t:'随口乱说，比喻说话没有根据。'},
+ {e:['👄','✅','❤️','❌'],a:'口是心非',o:['言不由衷','画蛇添足','心口不一'],t:'嘴上说的和心里想的不一样。'},
+ {e:['💬','🚫','❤️'],a:'言不由衷',o:['口是心非','心口不一','虚与委蛇'],t:'话不是发自内心，形容说的不是真心话。'},
+ {e:['💬','✅','🏃','✅'],a:'言行一致',o:['表里如一','言出必行','说到做到'],t:'说的和做的相符，形容诚实。'},
+ {e:['1️⃣','📍','💰','💰'],a:'一诺千金',o:['言而有信','画蛇添足','金口玉言'],t:'一个诺言值千金，形容极守信用。'},
+ {e:['💬','✅','✉️'],a:'言而有信',o:['一诺千金','言行一致','信守承诺'],t:'说话算数，讲信用。'},
+ {e:['🔙','✉️','🚫','⚖️'],a:'背信弃义',o:['见利忘义','忘恩负义','背道而驰'],t:'违背诺言、抛弃道义。'},
+ {e:['👀','💰','🚫','⚖️'],a:'见利忘义',o:['背信弃义','忘恩负义','利欲熏心'],t:'见到利益就忘了道义。'},
+ {e:['🚫','🤝','⚖️'],a:'忘恩负义',o:['背信弃义','见利忘义','恩将仇报'],t:'忘记别人的恩情、违背道义。'},
+],
+3:[
+ {e:['🥤','🏹','🐍','👤'],a:'杯弓蛇影',o:['草木皆兵','疑神疑鬼','杯水车薪'],t:'把杯中弓影看成蛇，比喻疑神疑鬼。'},
+ {e:['🍃','👨','❤️','🐉'],a:'叶公好龙',o:['画龙点睛','龙飞凤舞','叶落归根'],t:'表面爱龙真龙来了却怕，比喻口是心非。'},
+ {e:['🧱','➡️','💎'],a:'抛砖引玉',o:['投石问路','点石成金','抛头露面'],t:'抛出砖引回玉，比喻用粗浅引出高明。'},
+ {e:['🍲','🔥','🪵','➡️'],a:'釜底抽薪',o:['扬汤止沸','火上浇油','杯水车薪'],t:'从锅底抽柴，比喻从根本上解决问题。'},
+ {e:['🏃','🚪','🚫','🛤️'],a:'走投无路',o:['山穷水尽','走为上计','无地自容'],t:'无路可走，比喻陷入绝境。'},
+ {e:['👄','🌊','⬇️'],a:'口若悬河',o:['夸夸其谈','口是心非','一言九鼎'],t:'说话像瀑布倾泻，形容能言善辩。'},
+ {e:['⭐','⭐','⭐','🌙'],a:'众星拱月',o:['星罗棋布','月明星稀','皓月当空'],t:'群星环绕月亮，比喻众人拥护中心。'},
+ {e:['🔥','⬆️','🪣','🛢️'],a:'火上浇油',o:['釜底抽薪','雪上加霜','星火燎原'],t:'往火上倒油，比喻使矛盾激化。'},
+ {e:['📜','⚔️','💬'],a:'纸上谈兵',o:['夸夸其谈','临阵磨枪','运筹帷幄'],t:'纸上谈用兵，比喻空谈理论不解决实际问题。'},
+ {e:['4️⃣','🎶','😢'],a:'四面楚歌',o:['四面八方','五湖四海','楚楚可怜'],t:'四面唱楚歌，比喻陷入孤立无援的境地。'},
+ {e:['💥','🍲','🚢'],a:'破釜沉舟',o:['釜底抽薪','孤注一掷','破竹之势'],t:'打破锅凿沉船，比喻下定决心不留退路。'},
+ {e:['🔙','💧','⚔️'],a:'背水一战',o:['破釜沉舟','孤注一掷','背道而驰'],t:'背水作战，比喻在绝境中决一死战。'},
+ {e:['🌿','🌳','⚔️','😱'],a:'草木皆兵',o:['杯弓蛇影','风声鹤唳','惊弓之鸟'],t:'把草木当敌兵，形容惊慌时疑神疑鬼。'},
+ {e:['🐯','➡️','⛰️'],a:'调虎离山',o:['狐假虎威','放虎归山','如虎添翼'],t:'设法让虎离山，比喻用计使对方离开原地。'},
+ {e:['🗡️','➡️'],a:'单刀直入',o:['一刀两断','直截了当','单枪匹马'],t:'直接持刀闯入，比喻说话做事直截了当。'},
+ {e:['🛒','📦','➡️','💎'],a:'买椟还珠',o:['抛砖引玉','珠联璧合','本末倒置'],t:'买匣退珍珠，比喻舍本逐末取舍不当。'},
+ {e:['🪨','💥','😱'],a:'石破天惊',o:['水落石出','惊天动地','一鸣惊人'],t:'石头破裂天地震动，比喻文章事件惊人。'},
+ {e:['✋','☁️'],a:'一手遮天',o:['一手包办','遮天蔽日','了如指掌'],t:'一只手遮天，比喻依仗权势蒙蔽耳目。'},
+ {e:['💎','🔙','👑'],a:'完璧归赵',o:['物归原主','负荆请罪','卧薪尝胆'],t:'把玉完好送回，比喻原物完整归还。'},
+ {e:['🪵','🙇'],a:'负荆请罪',o:['完璧归赵','卧薪尝胆','登门谢罪'],t:'背着荆条请罪，比喻主动向人认错赔罪。'},
+ {e:['🛏️','🪵','👅'],a:'卧薪尝胆',o:['负荆请罪','忍辱负重','发愤图强'],t:'睡柴堆尝苦胆，比喻刻苦自励发奋图强。'},
+ {e:['🎍','💥','➡️'],a:'势如破竹',o:['迎刃而解','所向披靡','破竹之势'],t:'形势像劈竹一样顺利，比喻节节胜利。'},
+ {e:['1️⃣','0️⃣','🌍','🕳️'],a:'十面埋伏',o:['四面楚歌','四面埋伏','天罗地网'],t:'四面八方设伏兵，比喻到处有埋伏。'},
+ {e:['📢','➡️','⬅️'],a:'声东击西',o:['调虎离山','瞒天过海','指桑骂槐'],t:'表面声张东边实际打西边，比喻迷惑对方。'},
+ {e:['🛤️','➡️','🏰'],a:'假道伐虢',o:['借刀杀人','瞒天过海','声东击西'],t:'借路灭虢，比喻借机达到目的。'},
+ {e:['🎒','💡','📜'],a:'锦囊妙计',o:['神机妙算','运筹帷幄','画蛇添足'],t:'锦囊中的好计策，比喻巧妙的计谋。'},
+ {e:['🧠','🔮','🔢'],a:'神机妙算',o:['锦囊妙计','运筹帷幄','未卜先知'],t:'惊人的机智巧妙的谋划，形容预料准确。'},
+ {e:['🧠','📋','⛺'],a:'运筹帷幄',o:['神机妙算','决胜千里','锦囊妙计'],t:'在帐幕中谋划，比喻幕后策划指挥。'},
+ {e:['✅','⚔️','1️⃣','0️⃣','0️⃣','0️⃣'],a:'决胜千里',o:['运筹帷幄','神机妙算','战无不胜'],t:'在千里之外决定胜负，形容谋划远大。'},
+ {e:['🙈','☁️','🌊'],a:'瞒天过海',o:['声东击西','暗度陈仓','指鹿为马'],t:'瞒住天偷渡海，比喻用欺骗暗中活动。'},
+ {e:['🌙','🛤️','🏚️'],a:'暗度陈仓',o:['瞒天过海','声东击西','明修栈道'],t:'暗中走陈仓小道，比喻暗中行事。'},
+ {e:['➡️','🗡️','💀'],a:'借刀杀人',o:['以逸待劳','趁火打劫','假道伐虢'],t:'借别人的刀杀人，比喻借他人之手害人。'},
+ {e:['😴','⏳','💪'],a:'以逸待劳',o:['借刀杀人','趁火打劫','养精蓄锐'],t:'自己安逸等待疲劳的敌人，比喻养精蓄锐。'},
+ {e:['🔥','➡️','🦹'],a:'趁火打劫',o:['以逸待劳','借刀杀人','浑水摸鱼'],t:'趁着火的时候抢劫，比喻趁乱捞利。'},
+ {e:['👉','🦌','➡️','🐎'],a:'指鹿为马',o:['颠倒黑白','混淆是非','指桑骂槐'],t:'指着鹿说是马，比喻颠倒黑白。'},
+ {e:['😄','🎁','🗡️'],a:'笑里藏刀',o:['口蜜腹剑','画蛇添足','绵里藏针'],t:'笑脸里藏着刀，比喻表面和善内心狠毒。'},
+ {e:['🍎','➡️','🍑'],a:'李代桃僵',o:['代人受过','指鹿为马','画蛇添足'],t:'李树替桃树枯死，比喻代人担过。'},
+ {e:['🌿','🪵','🐍','😱'],a:'打草惊蛇',o:['惊弓之鸟','草木皆兵','画蛇添足'],t:'打草惊动了蛇，比喻行动不密使对方察觉。'},
+ {e:['💀','➡️','👻'],a:'借尸还魂',o:['死灰复燃','起死回生','画蛇添足'],t:'借尸体还魂，比喻已消失的事物重新出现。'},
+ {e:['⚔️','➡️','🫡'],a:'调兵遣将',o:['招兵买马','画蛇添足','千军万马'],t:'调动兵力派遣将领，比喻安排人力。'},
+ {e:['⭕','🎯','➡️','🆘'],a:'围点打援',o:['围魏救赵','调虎离山','声东击西'],t:'包围据点打击援兵，一种军事计谋。'},
+ {e:['🎯','🚫','➡️'],a:'欲擒故纵',o:['放长击远','欲取先予','画蛇添足'],t:'要捉住先放开，比喻先放松再控制。'},
+ {e:['🎯','🦹','👑'],a:'擒贼擒王',o:['打蛇打七寸','画蛇添足','釜底抽薪'],t:'捉贼先捉首领，比喻做事抓关键。'},
+ {e:['🌀','💧','🐟'],a:'浑水摸鱼',o:['趁火打劫','混水摸鱼','顺手牵羊'],t:'在浑水里摸鱼，比喻趁乱牟利。'},
+ {e:['🐛','➡️','🪶'],a:'金蝉脱壳',o:['借尸还魂','瞒天过海','画蛇添足'],t:'蝉脱去外壳，比喻用计脱身留下假象。'},
+ {e:['🚪','🔒','🦹'],a:'关门捉贼',o:['瓮中捉鳖','画蛇添足','请君入瓮'],t:'关起门捉贼，比喻包围后一举歼灭。'},
+ {e:['🌍','🤝','⚔️'],a:'远交近攻',o:['假道伐虢','画蛇添足','各个击破'],t:'结交远国攻打近国，一种外交策略。'},
+ {e:['🪵','➡️','🪜'],a:'偷梁换柱',o:['指鹿为马','移花接木','画蛇添足'],t:'偷偷换掉梁柱，比喻暗中篡改事物。'},
+ {e:['🍃','👉','🍂','📢'],a:'指桑骂槐',o:['指鹿为马','声东击西','画蛇添足'],t:'指着桑树骂槐树，比喻表面骂这实际骂那。'},
+ {e:['🤪','➡️','🧠'],a:'假痴不癫',o:['装疯卖傻','大智若愚','画蛇添足'],t:'假装痴傻不癫狂，比喻装糊涂迷惑对手。'},
+ {e:['⬆️','🏠','🪜','➡️'],a:'上屋抽梯',o:['过河拆桥','画蛇添足','卸磨杀驴'],t:'上屋后抽走梯子，比喻断人后路。'},
+ {e:['🌳','🌸'],a:'树上开花',o:['借花献佛','画蛇添足','虚张声势'],t:'树上开花，比喻借势制造声势。'},
+ {e:['🔄','👤','➡️','🏠'],a:'反客为主',o:['喧宾夺主','画蛇添足','鹊巢鸠占'],t:'客人变主人，比喻逐步夺取主动权。'},
+ {e:['💃','➡️','🦹'],a:'美人计',o:['画蛇添足','以色诱人','笑里藏刀'],t:'用美人诱惑敌人，一种计谋。'},
+ {e:['🏙️','🚪','👤','🎵'],a:'空城计',o:['画蛇添足','虚张声势','故弄玄虚'],t:'城门大开故作镇静，比喻虚张声势吓退敌人。'},
+ {e:['🔄','🤝','🚫'],a:'反间计',o:['画蛇添足','离间计','挑拨离间'],t:'离间敌人内部，使对方自相猜疑。'},
+ {e:['😢','🩹','➡️','🦹'],a:'苦肉计',o:['画蛇添足','自残骗敌','周瑜打黄盖'],t:'故意伤害自己骗取信任，一种计谋。'},
+ {e:['🔗','🔗','🎯'],a:'连环计',o:['画蛇添足','环环相扣','一计连一计'],t:'多个计策环环相扣，比喻计谋相连。'},
+ {e:['🏃','⬆️','📋'],a:'走为上计',o:['走为上策','知难而退','画蛇添足'],t:'逃走是最好的计策，比喻避开锋芒。'},
+ {e:['🦅','🐚','⚔️'],a:'鹬蚌相争',o:['渔翁得利','两败俱伤','螳螂捕蝉'],t:'鹬蚌互相争斗，比喻双方相持第三方得利。'},
+ {e:['🦗','👉','🪲'],a:'螳螂捕蝉',o:['黄雀在后','画蛇添足','目光短浅'],t:'螳螂捕蝉不知黄雀在后，比喻只顾眼前利益。'},
+ {e:['🐦','🔙'],a:'黄雀在后',o:['螳螂捕蝉','渔翁得利','后发制人'],t:'黄雀在后面等着，比喻暗中的威胁。'},
+ {e:['😱','☀️','🌍'],a:'惊天动地',o:['惊心动魄','天翻地覆','震天动地'],t:'惊动天地，形容声势或意义极大。'},
+ {e:['☁️','🔄','🌍','🔄'],a:'天翻地覆',o:['惊天动地','翻天覆地','改天换地'],t:'天地翻转，形容变化巨大。'},
+ {e:['🔄','☁️','🔄','🌍'],a:'翻天覆地',o:['天翻地覆','改天换地','沧海桑田'],t:'翻动天地，形容变化巨大彻底。'},
+ {e:['➡️','☁️','➡️','🌍'],a:'改天换地',o:['翻天覆地','天翻地覆','改造天地'],t:'改变天地，比喻彻底改变面貌。'},
+ {e:['🚪','☁️','🪓','🌍'],a:'开天辟地',o:['盘古开天','史无前例','画蛇添足'],t:'盘古开辟天地，比喻有史以来第一次。'},
+ {e:['😱','❤️','💀'],a:'惊心动魄',o:['惊天动地','触目惊心','心惊肉跳'],t:'心神震惊，形容使人感受很深。'},
+ {e:['🌬️','➡️','🫁'],a:'荡气回肠',o:['回肠荡气','感人肺腑','扣人心弦'],t:'文章音乐动人，形容感受深切。'},
+ {e:['🥺','☀️','🌍'],a:'感天动地',o:['惊天动地','感人肺腑','可歌可泣'],t:'感动天地，形容非常感人。'},
+ {e:['👻','🪓','👷','🪄'],a:'鬼斧神工',o:['巧夺天工','画蛇添足','天工开物'],t:'像鬼神制作的，形容技艺精巧非凡。'},
+ {e:['🪄','➡️','☁️','🛠️'],a:'巧夺天工',o:['鬼斧神工','匠心独运','精雕细琢'],t:'人工精巧胜过天然，形容技艺高超。'},
+ {e:['⬆️','⛰️','➡️','🔝'],a:'登峰造极',o:['炉火纯青','出神入化','无与伦比'],t:'登上顶峰，比喻达到最高境界。'},
+ {e:['🔥','🔥','➡️','💙'],a:'炉火纯青',o:['登峰造极','出神入化','恰到好处'],t:'火候纯青，比喻技艺达到纯熟境界。'},
+ {e:['➡️','👻','➡️','🎨'],a:'出神入化',o:['炉火纯青','登峰造极','神乎其神'],t:'超出神进入化境，形容技艺极其高超。'},
+ {e:['🚪','➡️','🏠'],a:'登堂入室',o:['升堂入室','当之无愧','渐入佳境'],t:'登上厅堂进入内室，比喻学问由浅入深。'},
+ {e:['➡️','➡️','⬆️','⬆️'],a:'循序渐进',o:['按部就班','步步为营','由浅入深'],t:'一步一步地前进，比喻按次序逐渐深入。'},
+ {e:['🧠','🔄','✅','🎯'],a:'融会贯通',o:['举一反三','触类旁通','豁然贯通'],t:'融合各方面知识全面理解，比喻透彻明白。'},
+ {e:['🎋','🕳️','🐆'],a:'管中窥豹',o:['坐井观天','盲人摸象','以偏概全'],t:'从竹管里看豹，比喻只看到事物的一小部分。'},
+ {e:['🏠','⬆️','🏺','💧'],a:'高屋建瓴',o:['居高临下','势如破竹','高瞻远瞩'],t:'在高屋顶上倒水，比喻居高临下、不可阻挡。'},
+],
+};
+const LEVEL_NAME={1:'🌱 入门级',2:'⚔️ 进阶级',3:'👑 高手级'};
+const TIME=25;
+
+/* ============ 状态 ============ */
+const S={level:1,idx:0,qs:[],st:[],score:0,combo:0,maxCombo:0,correct:0,wrong:0,
+         timeLeft:TIME,timer:null,locked:false,sound:true,startAt:0,nextTimer:null,
+         wrongList:[],options:[],eliminated:[],hintCount:0};
+const $=id=>document.getElementById(id);
+const CIRC=2*Math.PI*24;
+$('ring').style.strokeDasharray=CIRC;
+
+/* ============ 音效 ============ */
+let AC=null;
+function ac(){if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function note(f,d,type='sine',vol=.07,delay=0){
+  if(!S.sound)return;const c=ac(),o=c.createOscillator(),g=c.createGain();
+  o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,c.currentTime+delay);
+  g.gain.linearRampToValueAtTime(vol,c.currentTime+delay+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+delay+d);
+  o.connect(g);g.connect(c.destination);o.start(c.currentTime+delay);o.stop(c.currentTime+delay+d+.05);
+}
+const sndClick=()=>note(620,.06,'sine',.035);
+const sndSwitch=()=>note(480,.07,'sine',.03);
+const sndCorrect=()=>[523,659,784,1047].forEach((f,i)=>note(f,.22,'triangle',.06,i*.075));
+const sndWrong=()=>{note(180,.28,'sawtooth',.05);note(120,.32,'square',.035,.1)};
+const sndHint=()=>note(880,.12,'sine',.05);
+const sndWin=()=>[523,659,784,1047,1319].forEach((f,i)=>note(f,.35,'triangle',.06,i*.12));
+
+/* ============ 彩带 ============ */
+const fx=$('fx'),ctx=fx.getContext('2d');let parts=[],raf=null;
+function resize(){fx.width=innerWidth;fx.height=innerHeight}addEventListener('resize',resize);resize();
+const COLORS=['#ffd54a','#ff5fa2','#3ee8ff','#3ee88f','#a06bff','#fff'];
+function burst(x,y,n=90){
+  for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*16,vy:Math.random()*-13-3,
+    g:.35,size:6+Math.random()*9,color:COLORS[(Math.random()*COLORS.length)|0],rot:Math.random()*6,vr:(Math.random()-.5)*.35,life:1});
+  if(!raf)raf=requestAnimationFrame(draw);
+}
+function draw(){
+  ctx.clearRect(0,0,fx.width,fx.height);
+  parts.forEach(p=>{p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life-=.011;
+    ctx.save();ctx.globalAlpha=Math.max(0,p.life);ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+    ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/3,p.size,p.size*.62);ctx.restore()});
+  parts=parts.filter(p=>p.life>0&&p.y<fx.height+60);
+  if(parts.length)raf=requestAnimationFrame(draw);else{raf=null;ctx.clearRect(0,0,fx.width,fx.height)}
+}
+
+/* ============ 工具 ============ */
+function secureInt(max){
+  if(window.crypto&&crypto.getRandomValues){const arr=new Uint32Array(1);crypto.getRandomValues(arr);return arr[0]%max}
+  return (Math.random()*max)|0;
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=secureInt(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active')}
+
+/* ============ 流程 ============ */
+function start(){
+  ac();sndClick();
+  const key='emoji_idiom_last_'+S.level;
+  let last=[];try{last=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+  const sig=a=>a.slice().sort().join('|');
+  let picked=shuffle([...BANK[S.level]]).slice(0,10);
+  for(let k=0;k<50&&sig(picked)===sig(last);k++)picked=shuffle([...BANK[S.level]]).slice(0,10);
+  try{localStorage.setItem(key,JSON.stringify(picked.map(q=>q.a)))}catch(e){}
+  S.qs=picked;
+  S.st=S.qs.map(()=>({timeLeft:TIME,answered:false,result:null,gain:0,hintCount:0,eliminated:[],options:[],hintText:''}));
+  S.idx=0;S.score=0;S.combo=0;S.maxCombo=0;S.correct=0;S.wrong=0;
+  S.wrongList=[];S.startAt=Date.now();
+  show('s-game');load();
+}
+function load(){
+  clearInterval(S.timer);clearTimeout(S.nextTimer);
+  const q=S.qs[S.idx],st=S.st[S.idx];
+  S.locked=st.answered;
+  S.eliminated=st.eliminated;
+  S.hintCount=st.hintCount;
+  S.options=st.options.length?st.options:(st.options=shuffle([q.a,...q.o]));
+  S.timeLeft=st.timeLeft;
+  $('score').textContent=S.score;
+  $('progress').textContent=`${S.idx+1}/10`;
+  $('pbar').style.width=(answeredCount()/10*100)+'%';
+  $('lvTag').textContent=LEVEL_NAME[S.level];
+  const row=$('emojis');row.innerHTML='';
+  q.e.forEach((em,i)=>{const s=document.createElement('span');s.className='em';s.textContent=em;s.style.animationDelay=(i*.07)+'s';row.appendChild(s)});
+  renderOptions();
+  $('feedback').classList.remove('show','correct','wrong','timeout','skip');
+  const hl=$('hintLine');hl.textContent=st.hintText||'';hl.classList.remove('done');
+  if(st.answered){hl.textContent=`✅ 本题已作答 · 正确答案「${q.a}」`;hl.classList.add('done');markAnswered(st)}
+  $('btn-hint').disabled=st.answered||st.hintCount>=3;
+  $('btn-skip').disabled=st.answered;
+  updateTimer();updateCombo();updateRank();updateNav();
+  if(!st.answered){
+    S.timer=setInterval(()=>{
+      if(S.locked)return;
+      S.timeLeft=Math.max(0,S.timeLeft-.1);st.timeLeft=S.timeLeft;updateTimer();
+      if(S.timeLeft<=0){S.locked=true;clearInterval(S.timer);st.answered=true;st.result='timeout';st.chosen=-1;finish('timeout')}
+    },100);
+  }
+}
+function answeredCount(){return S.st.filter(s=>s.answered).length}
+function renderOptions(){
+  const box=$('options');box.innerHTML='';
+  S.options.forEach((txt,i)=>{
+    const b=document.createElement('button');b.className='opt';b.dataset.i=i;
+    if(S.eliminated.includes(i))b.classList.add('dimmed');
+    b.innerHTML=`<span class="key">${'ABCD'[i]}</span><span class="txt">${txt}</span><span class="tick">✓</span>`;
+    b.addEventListener('click',()=>choose(i));box.appendChild(b);
+  });
+}
+function markAnswered(st){
+  const btns=[...$('options').children];
+  btns.forEach(b=>b.disabled=true);
+  if(st.result==='correct'){if(st.chosen>=0)btns[st.chosen]?.classList.add('correct')}
+  else{
+    if(st.chosen>=0&&btns[st.chosen]){btns[st.chosen].classList.add('wrong');btns[st.chosen].querySelector('.tick').textContent='✗'}
+    const right=S.options.indexOf(S.qs[S.idx].a);if(right>=0)btns[right].classList.add('correct');
+  }
+}
+function updateNav(){
+  const nav=$('nav');nav.innerHTML='';
+  S.st.forEach((st,i)=>{
+    const b=document.createElement('button');
+    b.textContent=!st.answered?(i+1):(st.result==='correct'?'✓':st.result==='skip'?'»':'✗');
+    b.className=(i===S.idx?'cur ':'')+(st.answered?(st.result==='correct'?'ok':st.result==='skip'?'skip':'no'):'');
+    b.title=`第${i+1}题${st.answered?'（已答）':''}`;
+    b.addEventListener('click',()=>{sndSwitch();switchTo(i)});
+    nav.appendChild(b);
+  });
+  $('btn-prev').disabled=S.idx===0;
+  $('btn-next').disabled=S.idx===S.qs.length-1;
+}
+function updateTimer(){
+  $('ring').style.strokeDashoffset=CIRC*(1-S.timeLeft/TIME);
+  $('tnum').textContent=Math.ceil(S.timeLeft);
+  $('timer').classList.toggle('danger',S.timeLeft<=5);
+}
+function updateCombo(){
+  $('comboN').textContent=S.combo;
+  $('combo').classList.toggle('show',S.combo>=2);
+}
+function updateRank(){
+  const n=S.correct;
+  $('rankName').textContent=n>=9?'👑 王者':n>=7?'🏆 钻石':n>=5?'🥇 黄金':n>=3?'🥈 白银':'🥉 青铜小白';
+}
+function switchTo(i){
+  if(i<0||i>=S.qs.length||i===S.idx)return;
+  clearInterval(S.timer);clearTimeout(S.nextTimer);
+  $('feedback').classList.remove('show');
+  S.idx=i;load();
+}
+function choose(i){
+  if(S.locked||S.eliminated.includes(i))return;
+  const q=S.qs[S.idx],st=S.st[S.idx];
+  S.locked=true;clearInterval(S.timer);st.answered=true;st.chosen=i;
+  const btns=[...$('options').children];
+  if(S.options[i]===q.a){
+    btns[i].classList.add('correct');
+    const tBonus=Math.round(S.timeLeft/TIME*50),cBonus=S.combo*10,gain=100+tBonus+cBonus;
+    S.score+=gain;S.combo++;S.maxCombo=Math.max(S.maxCombo,S.combo);S.correct++;
+    st.result='correct';st.gain=gain;
+    sndCorrect();burst(innerWidth/2,innerHeight/2,100);
+    finish('correct',gain);
+  }else{
+    btns[i].classList.add('wrong');btns[i].querySelector('.tick').textContent='✗';
+    const right=S.options.indexOf(q.a);if(right>=0)btns[right].classList.add('correct');
+    S.combo=0;S.wrong++;S.wrongList.push({e:q.e.join(' '),a:q.a});
+    st.result='wrong';sndWrong();finish('wrong');
+  }
+  $('score').textContent=S.score;updateCombo();updateRank();updateNav();
+  $('pbar').style.width=(answeredCount()/10*100)+'%';
+}
+function hint(){
+  if(S.locked||S.hintCount>=3)return;
+  const q=S.qs[S.idx],st=S.st[S.idx];sndHint();
+  if(S.hintCount===0)$('hintLine').textContent=`💡 第一个字是「${q.a[0]}」`;
+  else if(S.hintCount===1){
+    const wrongIdx=S.options.map((v,i)=>v!==q.a?i:-1).filter(i=>i>=0&&!S.eliminated.includes(i));
+    shuffle(wrongIdx).slice(0,2).forEach(i=>S.eliminated.push(i));
+    renderOptions();$('hintLine').textContent='💡 已排除两个错误选项';
+  }else $('hintLine').textContent=`💡 前两个字是「${q.a.slice(0,2)}」`;
+  st.hintText=$('hintLine').textContent;
+  S.score=Math.max(0,S.score-30);$('score').textContent=S.score;
+  S.hintCount++;st.hintCount=S.hintCount;
+  $('btn-hint').disabled=S.hintCount>=3;
+}
+function skip(){
+  if(S.locked)return;
+  const q=S.qs[S.idx],st=S.st[S.idx];
+  S.locked=true;clearInterval(S.timer);st.answered=true;st.result='skip';st.chosen=-1;
+  S.combo=0;S.wrong++;S.wrongList.push({e:q.e.join(' '),a:q.a});
+  const right=S.options.indexOf(q.a);if(right>=0)$('options').children[right].classList.add('correct');
+  updateCombo();updateNav();$('pbar').style.width=(answeredCount()/10*100)+'%';
+  sndWrong();finish('skip');
+}
+function finish(type,gain){
+  const q=S.qs[S.idx],fb=$('feedback');
+  const conf={correct:['🎉','太棒了！',`+${gain}`],wrong:['💥','答错啦',''],timeout:['⏰','时间到！',''],skip:['⏭','已跳过','']}[type];
+  $('fbIcon').textContent=conf[0];$('fbTitle').textContent=conf[1];$('fbGain').textContent=conf[2];
+  $('fbGain').style.display=gain?'inline-block':'none';
+  $('fbAnswer').textContent=q.a;$('fbTip').textContent=q.t;
+  $('fbNext').textContent='点击卡片继续下一题…';
+  fb.className='feedback show '+type;
+  clearTimeout(S.nextTimer);S.nextTimer=setTimeout(nextUnanswered,2600);
+}
+function nextUnanswered(){
+  clearTimeout(S.nextTimer);
+  $('feedback').classList.remove('show');
+  if(answeredCount()>=S.qs.length){end();return}
+  for(let k=1;k<=S.qs.length;k++){
+    const j=(S.idx+k)%S.qs.length;
+    if(!S.st[j].answered){S.idx=j;load();return}
+  }
+}
+function end(){
+  clearInterval(S.timer);sndWin();burst(innerWidth/2,innerHeight*.35,160);
+  const acc=Math.round(S.correct/S.qs.length*100),secs=Math.round((Date.now()-S.startAt)/1000);
+  const rk=S.correct>=10?['👑','满分王者']:S.correct>=8?['🏆','等级大师']:
+        S.correct>=6?['🥇','稳步进阶']:S.correct>=3?['🥈','继续加油']:['🥉','再接再厉'];
+  $('trophy').textContent=rk[0];$('endRank').textContent=rk[1];
+  $('endTitle').textContent=LEVEL_NAME[S.level]+' 挑战完成！';
+  $('endScore').textContent=S.score;$('endAcc').textContent=acc+'%';
+  $('endCombo').textContent=S.maxCombo;$('endTime').textContent=secs+'s';
+  const wl=$('wrongList');wl.innerHTML='';
+  if(!S.wrongList.length)wl.innerHTML='<div class="wrong-item"><span>全对！没有错题 🎉</span></div>';
+  else S.wrongList.forEach(w=>{const d=document.createElement('div');d.className='wrong-item';
+    d.innerHTML=`<span>${w.e}</span><span>${w.a}</span>`;wl.appendChild(d)});
+  show('s-end');
+}
+
+/* ============ 事件 ============ */
+function updatePreview(){
+  const pool=BANK[S.level],q=pool[secureInt(pool.length)];
+  $('pvLabel').textContent=LEVEL_NAME[S.level]+' · 示例题';
+  const box=$('pvEmojis');box.innerHTML='';
+  q.e.forEach((em,i)=>{const b=document.createElement('b');b.textContent=em;b.style.animationDelay=(i*.08)+'s';box.appendChild(b)});
+}
+updatePreview();
+document.querySelectorAll('.lv').forEach(el=>el.addEventListener('click',()=>{
+  document.querySelectorAll('.lv').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');S.level=+el.dataset.lv;sndSwitch();updatePreview();
+}));
+$('btn-start').addEventListener('click',start);
+$('btn-again').addEventListener('click',start);
+$('btn-levels').addEventListener('click',()=>{sndClick();show('s-start')});
+$('btn-hint').addEventListener('click',hint);
+$('btn-skip').addEventListener('click',()=>{sndClick();skip()});
+$('btn-prev').addEventListener('click',()=>{sndSwitch();switchTo(S.idx-1)});
+$('btn-next').addEventListener('click',()=>{sndSwitch();switchTo(S.idx+1)});
+$('btn-sound').addEventListener('click',()=>{
+  S.sound=!S.sound;$('btn-sound').textContent=S.sound?'🔊 音效':'🔇 静音';if(S.sound)sndClick();
+});
+$('feedback').addEventListener('click',nextUnanswered);
+document.addEventListener('keydown',e=>{
+  if(!$('s-game').classList.contains('active'))return;
+  if($('feedback').classList.contains('show')){if(e.key==='Enter'||e.key===' ')nextUnanswered();return}
+  if(['1','2','3','4'].includes(e.key))choose(+e.key-1);
+  if(e.key.toLowerCase()==='h')hint();
+  if(e.key==='ArrowLeft'){sndSwitch();switchTo(S.idx-1)}
+  if(e.key==='ArrowRight'){sndSwitch();switchTo(S.idx+1)}
+});
+/* 卡片 3D 倾斜 */
+const card=$('puzzle');
+card.addEventListener('mousemove',e=>{
+  const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  card.style.transform=`perspective(900px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateZ(6px)`;
+});
+card.addEventListener('mouseleave',()=>card.style.transform='');
+</script>
+</body>
+</html>
