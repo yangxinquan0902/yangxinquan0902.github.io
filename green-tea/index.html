@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#050b08">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>绿茶大师 · 413句绿茶话术</title>
+<style>
+  :root{
+    --bg:#050b08;
+    --neon:#5ef2a3;
+    --neon-d:#2bd67f;
+    --cyan:#38d6ff;
+    --pink:#ff6fa5;
+    --gold:#ffd166;
+    --text:#e8f7ee;
+    --dim:#7d9a8c;
+    --dim2:#4f665b;
+    --glass:rgba(11,25,19,.72);
+    --glass2:rgba(255,255,255,.035);
+    --line:rgba(94,242,163,.16);
+    --r:22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    overflow-x:hidden;letter-spacing:.2px;
+  }
+  #bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .glow{position:fixed;border-radius:50%;filter:blur(90px);opacity:.42;z-index:0;pointer-events:none}
+  .g1{width:520px;height:520px;background:#0d7a49;top:-200px;left:-160px;animation:f1 20s ease-in-out infinite}
+  .g2{width:440px;height:440px;background:#7c1a4c;bottom:-220px;right:-140px;animation:f2 25s ease-in-out infinite}
+  .g3{width:380px;height:380px;background:#0a4a6e;top:35%;right:-160px;opacity:.3;animation:f1 30s ease-in-out infinite reverse}
+  @keyframes f1{50%{transform:translate(70px,50px) scale(1.12)}}
+  @keyframes f2{50%{transform:translate(-60px,-40px) scale(1.16)}}
+
+  .app{position:relative;z-index:1;max-width:760px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:0 15px}
+  .view{display:none;flex:1;padding:6px 0 100px}
+  .view.on{display:block;animation:in .42s cubic-bezier(.2,.8,.2,1)}
+  @keyframes in{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+
+  /* ---------- 顶栏 ---------- */
+  .top{
+    position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:10px;
+    padding:14px 2px 12px;margin:0 -15px;padding-left:15px;padding-right:15px;
+    background:linear-gradient(180deg,rgba(5,11,8,.95),rgba(5,11,8,.55) 70%,transparent);
+    backdrop-filter:blur(8px);
+  }
+  .brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;letter-spacing:1px}
+  .brand .dot{
+    width:9px;height:9px;border-radius:50%;background:var(--neon);
+    box-shadow:0 0 12px var(--neon),0 0 26px rgba(94,242,163,.6);animation:pulse 2.2s infinite
+  }
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+  .brand small{color:var(--dim2);font-size:10px;font-weight:500;letter-spacing:1px}
+  .top .spacer{flex:1}
+  .icon-btn{
+    width:40px;height:40px;border-radius:13px;border:1px solid var(--line);
+    background:var(--glass2);color:var(--text);font-size:16px;cursor:pointer;
+    display:grid;place-items:center;transition:.18s;backdrop-filter:blur(10px);
+  }
+  .icon-btn:hover{border-color:rgba(94,242,163,.5);box-shadow:0 0 22px -4px rgba(94,242,163,.6);color:var(--neon)}
+  .icon-btn.off{color:var(--dim2);border-color:rgba(255,255,255,.08)}
+
+  /* ---------- 通用 ---------- */
+  .card{
+    position:relative;
+    background:var(--glass);border:1px solid var(--line);border-radius:var(--r);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    box-shadow:0 26px 60px -30px #000,0 0 44px -18px rgba(94,242,163,.3);
+    padding:20px;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(115deg,transparent 30%,rgba(94,242,163,.13) 45%,rgba(56,214,255,.1) 52%,transparent 68%);
+    background-size:280% 100%;background-position:120% 0;animation:sheen 7s linear infinite;
+  }
+  @keyframes sheen{0%{background-position:150% 0}55%,100%{background-position:-60% 0}}
+  h1,h2,h3,p{margin:0}
+  .grad{
+    background:linear-gradient(100deg,#f2fffa,#5ef2a3 38%,#38d6ff 66%,#ff6fa5 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 22px rgba(94,242,163,.35));
+  }
+  .btn{
+    width:100%;border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;
+    letter-spacing:1.5px;color:#04140c;padding:16px;border-radius:16px;
+    background:linear-gradient(115deg,#7bffba,#5ef2a3 40%,#2bd67f);
+    box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 14px 34px -14px rgba(94,242,163,.85);
+    transition:transform .14s,box-shadow .18s,filter .18s;position:relative;overflow:hidden;
+  }
+  .btn:hover{filter:brightness(1.08);box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 18px 40px -12px rgba(94,242,163,1)}
+  .btn:active{transform:translateY(2px) scale(.995)}
+  .btn::after{
+    content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);
+    transform:skewX(-18deg);animation:shine 4.5s infinite;
+  }
+  @keyframes shine{0%,72%{left:-60%}100%{left:130%}}
+  .btn.ghost{
+    background:var(--glass2);color:var(--neon);border:1px solid var(--line);
+    box-shadow:none;font-weight:600;
+  }
+  .btn.ghost::after{display:none}
+  .btn.ghost:hover{background:rgba(94,242,163,.09);border-color:rgba(94,242,163,.45)}
+  .btn.pink{background:linear-gradient(115deg,#ffa8c8,#ff6fa5 45%,#e0407d);color:#1a0410;box-shadow:0 14px 34px -14px rgba(255,111,165,.8)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+  .row{display:flex;gap:10px}
+
+  .tag{
+    display:inline-flex;align-items:center;gap:5px;font-size:11px;letter-spacing:1.2px;
+    padding:6px 11px;border-radius:999px;border:1px solid rgba(94,242,163,.28);
+    color:var(--neon);background:rgba(94,242,163,.08);
+  }
+  .tag.pink{color:var(--pink);border-color:rgba(255,111,165,.3);background:rgba(255,111,165,.08)}
+  .tag.gold{color:var(--gold);border-color:rgba(255,209,102,.3);background:rgba(255,209,102,.08)}
+
+  /* ---------- 首页 Hero ---------- */
+  .hero{text-align:center;padding:18px 0 22px;transition:.3s}
+  #v-play.playing.on{display:flex;flex-direction:column;justify-content:center}
+  #v-play.playing .hero{display:none}
+  #v-play.playing .card{min-height:440px}
+  #v-play.playing .disclaimer{display:none}
+  .hero h1{font-size:40px;letter-spacing:6px;line-height:1.15;background-size:240% 100%;animation:hue 8s linear infinite}
+  @keyframes hue{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .hero .sub{color:var(--dim);font-size:13px;margin-top:10px;letter-spacing:1px}
+  .hero .line{height:1px;background:linear-gradient(90deg,transparent,rgba(94,242,163,.5),transparent);margin:18px auto 0;width:70%}
+  .rank-list{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px}
+  .rank-list .tag{font-size:10.5px;padding:5px 10px}
+
+  .meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}
+  .meta{background:var(--glass2);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:11px 8px;text-align:center}
+  .meta b{display:block;font-size:17px;color:var(--neon);font-variant-numeric:tabular-nums}
+  .meta span{font-size:10.5px;color:#6f8b7e;letter-spacing:.6px}
+
+  /* ---------- 游戏 ---------- */
+  .hud{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .hud .idx{font-size:12px;color:var(--dim);letter-spacing:1.5px;font-variant-numeric:tabular-nums}
+  .hud .sc{margin-left:auto;font-size:14px;font-weight:800;color:var(--neon);font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(94,242,163,.6)}
+  .combo{
+    font-size:11px;font-weight:800;color:#1a0410;padding:3px 9px;border-radius:999px;
+    background:linear-gradient(115deg,#ffd166,#ff9f43);opacity:0;transform:scale(.7);
+    transition:.25s cubic-bezier(.2,1.6,.4,1);white-space:nowrap;letter-spacing:.5px
+  }
+  .combo.on{opacity:1;transform:none}
+  .timer{height:4px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:0 0 18px;position:relative}
+  .timer i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#38d6ff,#5ef2a3);box-shadow:0 0 14px rgba(94,242,163,.8);transition:background .3s}
+
+  .qtext{
+    margin:16px 0 4px;font-size:22px;line-height:1.6;font-weight:700;padding-right:48px;
+    position:relative;padding-left:15px;letter-spacing:.3px;
+  }
+  .qtext::before{
+    content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:3px;
+    background:linear-gradient(180deg,var(--neon),var(--cyan));box-shadow:0 0 12px rgba(94,242,163,.8)
+  }
+  .qwrap{position:relative}
+  .spk{
+    position:absolute;right:0;top:14px;width:38px;height:38px;border-radius:13px;
+    border:1px solid var(--line);background:var(--glass2);color:var(--neon);font-size:15px;
+    cursor:pointer;display:grid;place-items:center;transition:.18s
+  }
+  .spk:hover{background:rgba(94,242,163,.12);box-shadow:0 0 22px -4px rgba(94,242,163,.7)}
+  .spk.speaking{animation:pulse 1s infinite;background:rgba(94,242,163,.15);border-color:var(--neon)}
+  .ask{font-size:12.5px;color:var(--dim);margin:6px 0 16px;padding-left:15px}
+  .ask b{color:var(--pink)}
+
+  .opts{display:grid;gap:9px}
+  .opt{
+    position:relative;display:block;width:100%;text-align:left;font-family:inherit;cursor:pointer;
+    font-size:15px;line-height:1.6;color:var(--text);
+    background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.075);border-radius:15px;
+    padding:14px 44px 14px 16px;overflow:hidden;
+    transition:transform .13s,border-color .18s,background .18s,box-shadow .2s;
+  }
+  .opt::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;
+    transition:.2s
+  }
+  .opt:hover{border-color:rgba(94,242,163,.45);background:rgba(94,242,163,.07);box-shadow:0 0 26px -8px rgba(94,242,163,.7);transform:translateY(-1px)}
+  .opt:hover::before{background:var(--neon);box-shadow:0 0 12px var(--neon)}
+  .opt:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
+  .opt .mark{
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.15);
+    display:grid;place-items:center;font-size:12px;color:transparent;transition:.2s
+  }
+  .opt.correct{background:rgba(94,242,163,.14);border-color:var(--neon);box-shadow:0 0 32px -6px rgba(94,242,163,.9)}
+  .opt.correct::before{background:var(--neon);box-shadow:0 0 12px var(--neon)}
+  .opt.correct .mark{border-color:var(--neon);background:var(--neon);color:#04140c;font-weight:900}
+  .opt.wrong{background:rgba(255,111,165,.13);border-color:var(--pink);animation:shake .38s}
+  .opt.wrong::before{background:var(--pink);box-shadow:0 0 12px var(--pink)}
+  .opt.wrong .mark{border-color:var(--pink);background:var(--pink);color:#1a0410;font-weight:900}
+  .opt.dim{opacity:.55}
+  .opt.locked{cursor:default}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+
+  .fb{margin-top:14px;display:none}
+  .fb.on{display:block;animation:in .3s}
+  /* 解析区与「继续」按钮拉开距离，避免挤在一起 */
+  .btn[data-r="next"]{margin-top:16px}
+  .fb.on + .btn[data-r="next"]{margin-top:26px}
+  .fb-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;margin-bottom:8px;letter-spacing:.5px}
+  .fb-h.good{color:var(--neon);text-shadow:0 0 16px rgba(94,242,163,.6)}
+  .fb-h.bad{color:var(--pink);text-shadow:0 0 16px rgba(255,111,165,.5)}
+  .fb-b{
+    font-size:13.5px;line-height:1.75;color:#a9c2b4;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);
+    border-radius:14px;padding:12px 14px;
+  }
+  .fb-b em{font-style:normal;color:#8dffc0;font-weight:700}
+  .fb-b em{font-style:normal;color:var(--neon);font-weight:700}
+  .fb-a{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .mini{
+    font-family:inherit;font-size:12px;padding:8px 14px;border-radius:999px;cursor:pointer;
+    border:1px solid var(--line);background:var(--glass2);color:var(--neon);transition:.16s;letter-spacing:.5px
+  }
+  .mini:hover{background:rgba(94,242,163,.12);border-color:rgba(94,242,163,.5);box-shadow:0 0 18px -6px rgba(94,242,163,.8)}
+  .mini.speaking{background:rgba(94,242,163,.16);border-color:var(--neon)}
+  .mini.fav{color:var(--pink);border-color:rgba(255,111,165,.28)}
+  .mini.fav.on{background:rgba(255,111,165,.16);border-color:var(--pink);color:var(--pink)}
+
+  /* ---------- 结果 ---------- */
+  .res{text-align:center;padding:6px 0}
+  .badge{
+    width:100px;height:100px;border-radius:50%;margin:4px auto 16px;display:grid;place-items:center;font-size:44px;
+    background:radial-gradient(circle at 32% 26%,rgba(94,242,163,.28),rgba(56,214,255,.1) 60%,transparent);
+    border:1px solid rgba(94,242,163,.35);
+    box-shadow:0 0 40px -6px rgba(94,242,163,.55),inset 0 0 30px -10px rgba(94,242,163,.5);
+    animation:breathe 3s ease-in-out infinite
+  }
+  @keyframes breathe{50%{box-shadow:0 0 60px -4px rgba(94,242,163,.8),inset 0 0 40px -8px rgba(94,242,163,.7)}}
+  .res h2{font-size:28px;letter-spacing:4px}
+  .res .desc{font-size:12.5px;color:var(--dim);line-height:1.75;margin:8px 6px 0}
+  .bignum{font-size:54px;font-weight:900;letter-spacing:-2px;margin:16px 0 0;color:var(--neon);font-variant-numeric:tabular-nums;text-shadow:0 0 30px rgba(94,242,163,.55)}
+  .bignum small{font-size:12px;font-weight:500;color:var(--dim2);letter-spacing:2px;margin-left:6px}
+  .miss{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:11px 13px;margin-bottom:8px;text-align:left}
+  .miss .q{font-size:13.5px;font-weight:600;line-height:1.55}
+  .miss .a{font-size:12px;color:var(--neon);margin-top:5px;line-height:1.55}
+  .miss .n{font-size:11.5px;color:var(--dim2);margin-top:4px;line-height:1.55}
+
+  /* ---------- 话术库 ---------- */
+  .libbar{position:sticky;top:52px;z-index:5;padding:6px 0 10px;background:linear-gradient(180deg,rgba(5,11,8,.97),rgba(5,11,8,.9) 70%,transparent);margin:0 -15px;padding-left:15px;padding-right:15px}
+  .search{
+    display:flex;align-items:center;gap:9px;background:var(--glass2);border:1px solid rgba(255,255,255,.09);
+    border-radius:14px;padding:11px 14px;transition:.2s
+  }
+  .search:focus-within{border-color:rgba(94,242,163,.5);box-shadow:0 0 24px -8px rgba(94,242,163,.7)}
+  .search input{flex:1;background:none;border:0;outline:none;color:var(--text);font-family:inherit;font-size:14px;letter-spacing:.4px}
+  .search input::placeholder{color:var(--dim2)}
+  .search .cnt{font-size:11px;color:var(--dim2);letter-spacing:1px;font-variant-numeric:tabular-nums}
+  .filters{display:flex;gap:7px;overflow-x:auto;padding:11px 0 2px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+  .filters::-webkit-scrollbar{display:none}
+  .fbtn{
+    flex:none;font-family:inherit;font-size:11.5px;padding:8px 12px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.1);background:var(--glass2);color:var(--dim);transition:.18s;letter-spacing:.6px
+  }
+  .fbtn:hover{color:var(--text);border-color:rgba(94,242,163,.4)}
+  .fbtn.on{background:rgba(94,242,163,.14);border-color:var(--neon);color:var(--neon);box-shadow:0 0 20px -6px rgba(94,242,163,.8)}
+
+  .plist{display:grid;gap:9px;margin-top:12px}
+  .pcard{
+    position:relative;background:var(--glass2);border:1px solid rgba(255,255,255,.07);border-radius:16px;
+    padding:13px 14px;transition:.18s;overflow:hidden;
+  }
+  .pcard:hover{border-color:rgba(94,242,163,.38);background:rgba(94,242,163,.055);box-shadow:0 0 26px -10px rgba(94,242,163,.8)}
+  .pcard.speaking{border-color:var(--neon);box-shadow:0 0 30px -8px rgba(94,242,163,.9)}
+  .pcard .top-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .pidx{font-size:10px;color:var(--dim2);font-variant-numeric:tabular-nums;letter-spacing:1px}
+  .ptxt{font-size:14.5px;line-height:1.68;letter-spacing:.2px}
+  .prow{display:flex;gap:7px;margin-top:10px}
+  .prow .mini{padding:6px 12px;font-size:11.5px}
+  .empty{text-align:center;color:var(--dim2);font-size:13px;padding:50px 0;line-height:2}
+
+  /* ---------- 翻译机 ---------- */
+  .lab-in{
+    width:100%;min-height:88px;resize:vertical;background:var(--glass2);border:1px solid rgba(255,255,255,.09);
+    border-radius:16px;padding:14px;color:var(--text);font-family:inherit;font-size:15px;line-height:1.6;outline:none;
+    transition:.2s;letter-spacing:.3px
+  }
+  .lab-in:focus{border-color:rgba(94,242,163,.5);box-shadow:0 0 26px -8px rgba(94,242,163,.7)}
+  .lab-in::placeholder{color:var(--dim2)}
+  .style-row{display:flex;gap:7px;margin:12px 0;flex-wrap:wrap}
+  .out-card{
+    background:linear-gradient(135deg,rgba(94,242,163,.1),rgba(56,214,255,.05));
+    border:1px solid rgba(94,242,163,.25);border-radius:16px;padding:15px;margin-top:10px;
+    animation:in .4s
+  }
+  .out-card .lbl{font-size:10.5px;letter-spacing:2px;color:var(--neon);margin-bottom:7px}
+  .out-card .txt{font-size:15.5px;line-height:1.75}
+  .out-card .acts{display:flex;gap:7px;margin-top:11px}
+
+  /* ---------- 极限模式 ---------- */
+  .blitz-top{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+  .ring{position:relative;width:64px;height:64px;flex:none}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .num{
+    position:absolute;inset:0;display:grid;place-items:center;font-size:17px;font-weight:900;
+    color:var(--neon);font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(94,242,163,.7)
+  }
+  .blitz-stat{display:flex;flex-direction:column;gap:3px;min-width:52px}
+  .blitz-stat b{font-size:26px;font-weight:900;color:var(--text);font-variant-numeric:tabular-nums;line-height:1}
+  .blitz-stat span{font-size:10.5px;color:#6f8b7e;letter-spacing:1.5px}
+
+  /* ---------- Tab ---------- */
+  .tabs{
+    position:sticky;bottom:0;z-index:7;display:flex;margin:0 -15px;
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    background:rgba(6,14,10,.86);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border-top:1px solid rgba(94,242,163,.12);
+  }
+  .tabs button{
+    flex:1;position:relative;background:none;border:0;cursor:pointer;font-family:inherit;
+    font-size:11px;letter-spacing:.6px;color:var(--dim2);padding:7px 2px;transition:.2s;z-index:1;
+    display:flex;flex-direction:column;align-items:center;gap:3px
+  }
+  .tabs button .ic{font-size:18px;line-height:1;filter:grayscale(1) opacity(.55);transition:.25s}
+  .tabs button.on{color:var(--neon)}
+  .tabs button.on .ic{filter:none;transform:translateY(-1px) scale(1.08);text-shadow:0 0 16px rgba(94,242,163,.9)}
+  .tabs .ind{
+    position:absolute;left:0;top:5px;height:calc(100% - 10px);border-radius:14px;
+    background:linear-gradient(180deg,rgba(94,242,163,.16),rgba(94,242,163,.04));
+    border:1px solid rgba(94,242,163,.3);box-shadow:0 0 24px -6px rgba(94,242,163,.8);
+    transition:transform .35s cubic-bezier(.2,.9,.2,1),width .35s cubic-bezier(.2,.9,.2,1);pointer-events:none
+  }
+
+  /* ---------- 语音面板 ---------- */
+  .sheet-mask{
+    position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:20;
+    opacity:0;pointer-events:none;transition:.28s
+  }
+  .sheet-mask.on{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:21;transform:translateY(105%);
+    max-height:90vh;overflow-y:auto;overscroll-behavior:contain;
+    transition:transform .36s cubic-bezier(.2,.9,.2,1);
+    background:linear-gradient(180deg,#0d1f17,#08130e);
+    border-top:1px solid rgba(94,242,163,.25);border-radius:26px 26px 0 0;
+    padding:10px 20px calc(24px + env(safe-area-inset-bottom));
+    max-width:760px;margin:0 auto;box-shadow:0 -20px 60px -20px rgba(0,0,0,.9)
+  }
+  .sheet.on{transform:none}
+  .sheet .handle{width:42px;height:4px;border-radius:99px;background:rgba(255,255,255,.18);margin:6px auto 16px}
+  .sheet h3{font-size:16px;letter-spacing:2px;margin-bottom:4px}
+  .sheet .hint{font-size:11.5px;color:var(--dim2);line-height:1.7;margin-bottom:14px}
+  .lvl-grid{display:grid;gap:9px}
+  .lvl{
+    display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:15px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.08);background:var(--glass2);transition:.18s;text-align:left
+  }
+  .lvl:hover{border-color:rgba(94,242,163,.4)}
+  .lvl.on{border-color:var(--neon);background:rgba(94,242,163,.11);box-shadow:0 0 26px -10px rgba(94,242,163,.9)}
+  .lvl .rad{
+    width:18px;height:18px;flex:none;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);
+    display:grid;place-items:center;transition:.2s
+  }
+  .lvl.on .rad{border-color:var(--neon);background:var(--neon);box-shadow:0 0 14px rgba(94,242,163,.9)}
+  .lvl .rad::after{content:"";width:7px;height:7px;border-radius:50%;background:#04140c;opacity:0}
+  .lvl.on .rad::after{opacity:1}
+  .lvl .info b{display:block;font-size:14px;letter-spacing:.5px;margin-bottom:3px}
+  .lvl .info span{font-size:11px;color:var(--dim2);line-height:1.5}
+  .lvl.switch{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+  .lvl.switch.on{background:linear-gradient(115deg,rgba(94,242,163,.18),rgba(56,214,255,.08));border-color:rgba(94,242,163,.6)}
+  .switch-ui{
+    margin-left:auto;flex:none;width:44px;height:24px;border-radius:99px;background:rgba(255,255,255,.14);
+    position:relative;transition:.22s
+  }
+  .switch-ui::after{
+    content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;
+    background:#fff;transition:.22s;box-shadow:0 2px 6px rgba(0,0,0,.4)
+  }
+  .lvl.switch.on .switch-ui{background:var(--neon);box-shadow:0 0 16px rgba(94,242,163,.7)}
+  .lvl.switch.on .switch-ui::after{left:23px}
+  .lvl .badge-lv{font-size:10px;color:var(--gold);border:1px solid rgba(255,209,102,.3);padding:3px 7px;border-radius:99px;margin-left:auto;flex:none}
+
+  .fab{
+    position:fixed;right:calc(50% - 380px + 20px);bottom:96px;z-index:8;width:54px;height:54px;border-radius:50%;
+    border:1px solid rgba(255,209,102,.45);background:linear-gradient(145deg,rgba(255,209,102,.22),rgba(255,111,165,.14));
+    color:var(--gold);font-size:22px;cursor:pointer;display:none;place-items:center;
+    backdrop-filter:blur(12px);box-shadow:0 0 30px -6px rgba(255,209,102,.7);transition:.2s
+  }
+  .fab.on{display:grid}
+  .fab:hover{transform:scale(1.08) rotate(12deg);box-shadow:0 0 40px -4px rgba(255,209,102,.9)}
+  .fab:active{transform:scale(.95)}
+  @media (max-width:800px){.fab{right:20px}}
+    body.combo-hot::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:4;
+    box-shadow:inset 0 0 90px rgba(255,209,102,.28),inset 0 0 30px rgba(255,111,165,.18);
+    animation:hotpulse 1.1s ease-in-out infinite;
+  }
+  @keyframes hotpulse{0%,100%{opacity:.35}50%{opacity:1}}
+
+  .toast{
+    position:fixed;left:50%;bottom:96px;transform:translate(-50%,18px);z-index:30;
+    background:rgba(94,242,163,.95);color:#04140c;font-size:12.5px;font-weight:700;
+    padding:10px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;
+    box-shadow:0 0 30px -4px rgba(94,242,163,.8)
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:420px){
+    .hero h1{font-size:33px;letter-spacing:4px}
+    .qtext{font-size:19px}
+    .bignum{font-size:46px}
+    .card{padding:17px}
+  }
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="dot"></span>绿茶大师<small>413 句</small></div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="btn-sound" title="夹子音设置">🔊</button>
+  </header>
+
+  <!-- ============ 1. 闯关 ============ -->
+  <section class="view on" id="v-play">
+    <div class="hero">
+      <h1 class="grad">绿茶大师</h1>
+      <div class="sub">413 句高情商绿茶话术 · 你能接住几句</div>
+      <div class="line"></div>
+      <div class="rank-list">
+        <span class="tag">白开水</span>
+        <span class="tag">一杯淡茶</span>
+        <span class="tag">明前龙井</span>
+        <span class="tag">特级碧螺春</span>
+        <span class="tag gold">茶艺宗师</span>
+      </div>
+      <div class="meta-grid">
+        <div class="meta"><b>10</b><span>每局题数</span></div>
+        <div class="meta"><b>30s</b><span>单题限时</span></div>
+        <div class="meta"><b id="best-score">0</b><span>历史最高</span></div>
+      </div>
+    </div>
+    <div id="play-classic"></div>
+    <p class="disclaimer" style="text-align:center;font-size:11px;color:var(--dim2);line-height:1.8;margin-top:18px">
+      素材摘自《444句高情商女生的绿茶话术》<br>纯属玩梗，请勿用于现实生活的情感操控
+    </p>
+  </section>
+
+  <!-- ============ 2. 话术库 ============ -->
+  <section class="view" id="v-lib">
+    <div class="libbar">
+      <div class="search">
+        <span style="color:var(--dim2);font-size:14px">🔍</span>
+        <input id="lib-q" placeholder="搜一句：哥哥 / 想你 / 生气…" autocomplete="off">
+        <span class="cnt" id="lib-cnt">413</span>
+      </div>
+      <div class="filters" id="lib-filters">
+        <button class="fbtn on" data-c="all">全部</button>
+        <button class="fbtn" data-c="act">撒娇卖萌</button>
+        <button class="fbtn" data-c="jealous">吃醋试探</button>
+        <button class="fbtn" data-c="weak">示弱装无辜</button>
+        <button class="fbtn" data-c="flirt">直球开撩</button>
+        <button class="fbtn" data-c="praise">捧场夸张</button>
+        <button class="fbtn" data-c="fav">♡ 我的收藏</button>
+      </div>
+    </div>
+    <div class="plist" id="lib-list"></div>
+    <div class="empty" id="lib-empty" style="display:none">没找到这一句<br>换个关键词试试</div>
+    <button class="btn ghost" id="lib-more" style="margin-top:14px;display:none">加载更多</button>
+  </section>
+
+  <!-- ============ 3. 翻译机 ============ -->
+  <section class="view" id="v-lab">
+    <div style="padding:8px 2px 16px">
+      <h2 class="grad" style="font-size:26px;letter-spacing:3px">茶话翻译机</h2>
+      <p style="font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7">
+        把直男原话丢进去，出来一句能发出去的话。四种套路任选，随时换一批。
+      </p>
+    </div>
+    <div class="card">
+      <textarea class="lab-in" id="lab-in" placeholder="例如：你怎么还不回我消息"></textarea>
+      <div class="style-row" id="lab-styles">
+        <button class="fbtn on" data-s="mix">🎲 随机</button>
+        <button class="fbtn" data-s="soft">🥺 撒娇</button>
+        <button class="fbtn" data-s="weak">😢 示弱</button>
+        <button class="fbtn" data-s="sass">😏 阴阳</button>
+        <button class="fbtn" data-s="direct">💋 直球</button>
+      </div>
+      <button class="btn" id="lab-go">开始茶化 ✨</button>
+      <div id="lab-out"></div>
+    </div>
+    <div class="card" style="margin-top:12px;padding:15px">
+      <div style="font-size:11px;letter-spacing:2px;color:var(--dim2);margin-bottom:9px">不会写？试试这些</div>
+      <div id="lab-samples" style="display:flex;flex-wrap:wrap;gap:7px"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 极限 60s ============ -->
+  <section class="view" id="v-blitz">
+    <div style="padding:6px 2px 14px">
+      <h2 class="grad" style="font-size:26px;letter-spacing:3px">极限 60 秒</h2>
+      <p style="font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.7">
+        60 秒不停歇。答对加 1.5 秒，答错扣 3 秒。看你能撑几句。
+      </p>
+    </div>
+    <div id="play-blitz"></div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <i class="ind" id="tab-ind"></i>
+    <button data-t="play" class="on"><span class="ic">🎮</span>闯关</button>
+    <button data-t="lib"><span class="ic">📚</span>话术库</button>
+    <button data-t="lab"><span class="ic">🧪</span>翻译机</button>
+    <button data-t="blitz"><span class="ic">⚡</span>极限 60s</button>
+  </nav>
+</div>
+
+<!-- 语音面板 -->
+<div class="sheet-mask" id="mask"></div>
+<div class="sheet" id="sheet">
+  <div class="handle"></div>
+  <h3>🔊 夹子音设置</h3>
+  <p class="hint">只有一种夹法：原句照读，句尾挂个「～」，语速略快。点「试听一句」听听看。</p>
+  <div class="lvl-grid" id="lvl-grid"></div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn" id="btn-test" style="flex:1;padding:16px 8px;font-size:14px">试听一句</button>
+  </div>
+  <p class="hint" style="margin-top:14px;margin-bottom:10px">
+    如果听起来偏成熟，说明系统只有一种中文女声。换 Edge 打开通常能加载更自然的「小晓」，甜度会高一些。
+  </p>
+</div>
+
+<button class="fab" id="lib-random" title="随机抽一句">🎲</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA=[{"i":1,"t":"怎么不和我聊天啦，后宫又纳新妃了吗？","c":"jealous"},{"i":2,"t":"心情不好一定要和我说，我可不想让别人哄你","c":"jealous"},{"i":3,"t":"少爷这么晚才联系我，是给我排的夜班吗？","c":"misc"},{"i":4,"t":"道理我都懂，可是我要的不是道理，是你。","c":"misc"},{"i":5,"t":"聊着聊着人就丢了，告诉我是哪句把你送走了我马上撤","c":"misc"},{"i":6,"t":"你那边要是回个消息的话，判几年？","c":"misc"},{"i":7,"t":"我一个人睡觉好害怕，好想和你一起睡。","c":"weak"},{"i":8,"t":"回的这么慢，是有人枕着你胳膊吗？","c":"misc"},{"i":9,"t":"你是把别人蒙在被子里，把我蒙在鼓里吧。","c":"jealous"},{"i":10,"t":"不用管我，你开心最重要，我没关系的。","c":"weak"},{"i":11,"t":"你这么温柔，被别人抢走了怎么办。","c":"jealous"},{"i":12,"t":"你稍微对我好一点，我就记好久好久。","c":"misc"},{"i":13,"t":"我不敢要求太多，怕连现在的温柔都没有","c":"weak"},{"i":14,"t":"你一凶我，我就不敢说话了。","c":"weak"},{"i":15,"t":"你对我笑一下好不好，我快要撑不住了。","c":"weak"},{"i":16,"t":"乖是装的~但想拿下你是真的。","c":"act"},{"i":17,"t":"哥哥，你宝贝也太多了吧，我都快被挤没影了~(委屈音)","c":"weak"},{"i":18,"t":"拜托~对我冷冰冰的干嘛？我又不是空调！","c":"act"},{"i":19,"t":"谈恋爱吗？别人绿你……我可不同意。","c":"jealous"},{"i":20,"t":"不要叫我宝宝！除非你想看我彻底听话。","c":"act"},{"i":21,"t":"小少爷，追你需要排队拿号吗？","c":"misc"},{"i":22,"t":"大师说你不是我的正缘，我反手就把他拉黑啦！","c":"act"},{"i":23,"t":"睡不着~你声音借我听听好不好呀？","c":"flirt"},{"i":24,"t":"聊这么好，奖励你五毛，不能再多啦！","c":"act"},{"i":25,"t":"可以用你的冷暴力给我降降温吗？哈哈哈~","c":"act"},{"i":26,"t":"你一句在吗，我连我们下次见面的bgm都想好了。","c":"misc"},{"i":27,"t":"聪明人太多啦，我只好替ben○来拿下你。","c":"praise"},{"i":28,"t":"你这么会说话，是偷偷练过怎么撩我吗？","c":"flirt"},{"i":29,"t":"在看别人直播？不行哦，我的眼睛只能看我。","c":"jealous"},{"i":30,"t":"动不动就消失…你是奥特曼吗，非得有怪兽才出现？","c":"misc"},{"i":31,"t":"色即是空，空即是色，我对你不一样，有空就色。","c":"misc"},{"i":32,"t":"奶茶喝腻了，想尝尝你的味道。","c":"flirt"},{"i":33,"t":"没电了，需要充电，抱抱是慢充，亲亲是快充","c":"flirt"},{"i":34,"t":"你是谁不重要，重要的是你是我的。所有权归我，使用权也归我。","c":"jealous"},{"i":35,"t":"最好的情话，是和你翻山越岭，探索生命的几个亿。","c":"praise"},{"i":36,"t":"红灯停，绿灯行，做我宝贝行不行？","c":"flirt"},{"i":37,"t":"能不能把你的豆腐给我吃，最近啥都没胃口。","c":"flirt"},{"i":38,"t":"我得努力露出爱的小马脚，让你看出来我多喜欢你。","c":"flirt"},{"i":39,"t":"好烦，我这脑袋有啥用，什么都记不住，只会想你。","c":"misc"},{"i":40,"t":"怎么这么久不联系我，是外面的野花太香了吗？","c":"jealous"},{"i":41,"t":"不开心一定要让我知道，我不想给别人趁虚而入的机会。","c":"jealous"},{"i":42,"t":"少爷这个点才翻我牌子，是想让我独守空房吗？","c":"misc"},{"i":43,"t":"道理我都听不进去，我只想听你说你宠我。","c":"misc"},{"i":44,"t":"聊着聊着人没了，是我哪句话把你尬出天际了吗？","c":"misc"},{"i":45,"t":"你回我消息是不是还要请示，需要审批多久？","c":"misc"},{"i":46,"t":"我一个人看恐怖片好害怕，你耳机借我用用，听你的呼吸声就好。","c":"weak"},{"i":47,"t":"回得这么官方，是旁边有人盯着你屏幕吗？","c":"misc"},{"i":48,"t":"你把快乐分给别人，把沉默留给我，这买卖不公平吧。","c":"jealous"},{"i":49,"t":"没关系，你忙你的，我就在这儿乖乖等你，反正我也习惯了。","c":"weak"},{"i":50,"t":"晚上早点回来，外面女流氓很多，不是谁都像我一样，就图你这个人。","c":"jealous"},{"i":51,"t":"草莓，蓝莓，蔓越莓，今天你想我了没。","c":"misc"},{"i":52,"t":"如果我惹你生气了，我跟你道歉对不起，我错了但是，我就不改，气死你。","c":"weak"},{"i":53,"t":"16亿人我就约了你，识相点。","c":"misc"},{"i":54,"t":"你说发了工资就请我吃饭，时间过去这么久了，你是不是被开除了。","c":"misc"},{"i":55,"t":"你给我买包盐吧，我觉得我们的感情淡了。","c":"misc"},{"i":56,"t":"我不知道，我会烦你，我只知道，我很爱你。","c":"flirt"},{"i":57,"t":"老天爷给你这张嘴，是让你来哄我的亲我的，不是让你来跟我吵架顶嘴的。","c":"flirt"},{"i":58,"t":"喜欢不能当饭吃，但被你喜欢，我会好好吃饭。","c":"flirt"},{"i":59,"t":"想把哥哥的备注改成“临时男友”，因为你临时有空才想起我。","c":"act"},{"i":60,"t":"我想你了，我想抱抱你了，我都快有点忘了你身上那个味道了。","c":"flirt"},{"i":61,"t":"不要跟我讲道理。我就是道理~错了是你惯的！对了是你教的！","c":"act"},{"i":62,"t":"哪来的好脾气，还不是因为喜欢你，我把所有的温柔都设置成了仅你可见。","c":"flirt"},{"i":63,"t":"哎呦，我怎么这么幸福呀。肯定是我上辈子拯救了全世界，还碰到了这么好的你。","c":"act"},{"i":64,"t":"你不仅可以给我分享快乐，也可以跟我抱怨不开心的事，因为我们本来就是一伙的。","c":"flirt"},{"i":65,"t":"起床了先汇报一下。今天也很喜欢你。明天喜不喜欢，明天再汇报。","c":"flirt"},{"i":66,"t":"没有照顾到你的情绪，是我的不对。我自私是想得到偏爱。","c":"flirt"},{"i":67,"t":"我的床已经铺好了，就差一个你啦~","c":"act"},{"i":68,"t":"要是撩得你心动了，那我摊牌，我就是故意的，有本事你撩回来啊。","c":"flirt"},{"i":69,"t":"我不想跟你讲道理，只想不讲道理地钻进你怀里。","c":"misc"},{"i":70,"t":"我不会一直黏着你，你有空就认真爱我，没空我就好好爱自己。","c":"flirt"},{"i":71,"t":"我很懂事，也很冷漠，你真心我就深情，你敷衍我就转身。","c":"misc"},{"i":72,"t":"我要的从来不是讨好，是你心甘情愿的偏爱和主动。","c":"flirt"},{"i":73,"t":"你对我好，我加倍温柔；你若冷淡，我绝不纠缠。","c":"praise"},{"i":74,"t":"我不抓着谁不放，能走的都是过客，留下的才是值得。","c":"jealous"},{"i":75,"t":"我可以很乖，也可以很独立，全看你怎么待我。","c":"act"},{"i":76,"t":"不用猜我心思，你在乎我，我自然会给你满满的安全感。","c":"misc"},{"i":77,"t":"我不闹不抢，你珍惜就相守，不珍惜就到此为止。","c":"jealous"},{"i":78,"t":"我的温柔很贵，只给真心待我的人，概不赊账。","c":"praise"},{"i":79,"t":"别人再好都是别人的，我不一样，我是你的。","c":"jealous"},{"i":80,"t":"我哪敢给你发消息啊，发了你又不看，看了你又不回，你的宝宝一大堆，只有我在垃圾堆。","c":"act"},{"i":81,"t":"爱卿，今日何故一言不发？","c":"flirt"},{"i":82,"t":"是量子纠缠，还是天文奇观，耽误了你打字的速度。","c":"misc"},{"i":83,"t":"一直不回信息，是去叙利亚打仗了吗？","c":"misc"},{"i":84,"t":"我感觉我们俩很有默契，你不言我不语。","c":"misc"},{"i":85,"t":"上帝到底关了哪扇窗，是我和你的聊天窗嘛。","c":"act"},{"i":86,"t":"嘴甜是因为心甜，心甜是因为你在里面。","c":"misc"},{"i":87,"t":"这个世上，除了你，没有人见过我满嘴情话的样子。","c":"misc"},{"i":88,"t":"年纪大了经不起凶，只想被你宠。","c":"misc"},{"i":89,"t":"今晚一起玩个游戏，叫你动我不动。","c":"misc"},{"i":90,"t":"你的小祖宗在等你，耐心仅剩1%。","c":"misc"},{"i":91,"t":"通知一下，再不回消息，我的素质就要消失了。","c":"misc"},{"i":92,"t":"连声宝贝都不会叫吗？那你会叫什么，叫地主吗？","c":"flirt"},{"i":93,"t":"我是被放逐了吗？怎么一直都收不到消息。","c":"misc"},{"i":94,"t":"虽然我很喜欢跟你聊天，但你发的消息，让大姐很不满意。","c":"flirt"},{"i":95,"t":"你是不是去西天取经了，这么久不联系我。","c":"misc"},{"i":96,"t":"你不回我，我可以放你一马，但请你记住，我是美女，不是放马的。","c":"misc"},{"i":97,"t":"是不是哥哥鱼塘的鱼太多了，我被漏网了吗？","c":"jealous"},{"i":98,"t":"麻烦你去照照镜子，看看我喜欢的人到底有多帅。","c":"flirt"},{"i":99,"t":"哥哥好凶，我好害怕，你以后也会这么对我们的孩子吗？","c":"weak"},{"i":100,"t":"哥哥是单单回我的信息，还是别的妹妹也回了呢？","c":"jealous"},{"i":101,"t":"哥哥，我发现你对我越好，我就越离不开你了，怎么办呢？","c":"act"},{"i":102,"t":"真羡慕哥哥有我这么好的女朋友，不像我，都亲不到自己。","c":"flirt"},{"i":103,"t":"哥哥天天这么忙，我好心疼，都怪我不好，没能好好照顾哥哥。","c":"weak"},{"i":104,"t":"我是不是又打扰到哥哥了，我好自责，还是控制不住想哥哥的心。","c":"weak"},{"i":105,"t":"每次和你聊天，我的输入法都比我还着急，总是自动打出我好想你。","c":"misc"},{"i":106,"t":"月亮不睡我不睡，我等哥哥哄我睡。","c":"flirt"},{"i":107,"t":"凡夫俗子，要不要尝一尝我这小仙女的味道。","c":"flirt"},{"i":108,"t":"这世道太乱了，你不妨跟了我吧。","c":"misc"},{"i":109,"t":"宝，你已经很久没理我了，太有趣了，这天气就是想要你的冷暴力。","c":"misc"},{"i":110,"t":"这怕不是被哪个妹妹绊住了，竟如此日理万机不见人。","c":"jealous"},{"i":111,"t":"像我这样粘人的小宝贝，受到一丝一毫的冷落都会心碎掉的。","c":"flirt"},{"i":112,"t":"不打雷不下雨好烦呀！都找不到理由往你怀里钻。","c":"act"},{"i":113,"t":"也不知道怎么了，一天到晚的想找哥哥，别的都不想。","c":"jealous"},{"i":114,"t":"别人我都不在意，我只在乎哥哥的想法。","c":"jealous"},{"i":115,"t":"我没有忽冷忽热，我只是有点不太确定你对我的感情而已。","c":"misc"},{"i":116,"t":"人总是会变的，从一开始的喜欢你，到后来的更喜欢你。","c":"flirt"},{"i":117,"t":"我大抵是熬不过这一天了，单单是等你的消息就心烦。","c":"misc"},{"i":118,"t":"倒是终被哥哥嫌弃了，不像其他妹妹生的俊俏。","c":"jealous"},{"i":119,"t":"实不相瞒，实在想你，问题不大，我还能忍。","c":"misc"},{"i":120,"t":"道理我都懂，可我要的不是道理，我要的是你。","c":"misc"},{"i":121,"t":"我好笨又惹哥哥生气了，哥哥会原谅我吗","c":"weak"},{"i":122,"t":"哥哥这么厉害说出去的话别人都羡慕S了呢","c":"jealous"},{"i":123,"t":"哥哥这是怎么了，要是我能替你分担一些就好了","c":"act"},{"i":124,"t":"我这样找哥哥聊天，哥哥不会生气吧","c":"act"},{"i":125,"t":"哥哥买的东西果然是世界上Z好的","c":"act"},{"i":126,"t":"虽然我现在也很生气，但是我更担心哥哥气坏了身子","c":"act"},{"i":127,"t":"冷吗?冷就对了心里没我迟早凉","c":"misc"},{"i":128,"t":"我喜欢的人多了，你算老大。","c":"flirt"},{"i":129,"t":"你对姐的爱，能不能像拖拉机上山那样轰轰烈烈。","c":"flirt"},{"i":130,"t":"谁还不会画大饼，下辈子我还做你老婆呢!","c":"jealous"},{"i":131,"t":"哥哥不在妹妹身边，妹妹一个人吃饭都不香了!","c":"jealous"},{"i":132,"t":"第1次见你的时候，我的心就炸成了烟花~","c":"act"},{"i":133,"t":"哥哥要是想打游戏就去吧，不用管我的，我总不能限制你的白由吧","c":"act"},{"i":134,"t":"哥哥怎么什么都会呀，不像我离开哥哥就什么都做不好了","c":"praise"},{"i":135,"t":"叫我一句宝贝，我叫你一句老公~这买卖不亏吧？","c":"flirt"},{"i":136,"t":"你继续装高冷呀，看我能不能把你聊成恋爱脑~","c":"flirt"},{"i":137,"t":"完了，好像中你的毒了·医生说只有你能解。","c":"misc"},{"i":138,"t":"每天都想和哥哥的缘分再深一点。","c":"act"},{"i":139,"t":"哥哥，我们就这样纠缠一辈子好不好？","c":"act"},{"i":140,"t":"叫你哥哥，是觉得没有比“哥哥”更骚的词了。","c":"act"},{"i":141,"t":"我哪有嘟嘟逼人，我只是想要哥哥亲亲。","c":"flirt"},{"i":142,"t":"无论我再怎么坏，哥哥都不要离开我好不好？","c":"act"},{"i":143,"t":"哥哥今天对我爱答不理，那我明天再来找你。","c":"flirt"},{"i":144,"t":"我再怎么坏，也只是想被哥哥宠爱。","c":"flirt"},{"i":145,"t":"给我一个推不开的拥抱好吗？","c":"flirt"},{"i":146,"t":"我刚才换位思考了一下，觉得哥哥应该喜欢我。","c":"flirt"},{"i":147,"t":"哥哥，我们的世界只有彼此好不好？","c":"act"},{"i":148,"t":"哥哥你就认命吧，你再也找不到比我更无理取闹蹬鼻子上脸的人了，你只能跟我好。","c":"act"},{"i":149,"t":"哥哥，你的世界少了我，真的没关系吗？","c":"weak"},{"i":150,"t":"我跟哥哥天下第一好，不服的人自己找哥哥排队去。","c":"act"},{"i":151,"t":"哥哥错过了我的青春期，我可不能错过哥哥的青春期。","c":"act"},{"i":152,"t":"哥哥，你的心也像嘴唇一样软吗？","c":"act"},{"i":153,"t":"哥哥，你说的全世界也包括我吗？","c":"act"},{"i":154,"t":"哥哥，你真的玩够我了吗？不再逗逗我了吗？我有点想你了。","c":"act"},{"i":155,"t":"当年扫射恋哥癖的时候，我躲在哥哥怀里，连枪声都没听到。","c":"act"},{"i":156,"t":"真的好喜欢哥哥呀，所以我谁的醋都吃。","c":"jealous"},{"i":157,"t":"我的任何要求，哥哥都会答应吧？","c":"act"},{"i":158,"t":"我这么喜欢哥哥，哥哥怎么舍得对我使坏的？","c":"flirt"},{"i":159,"t":"哥哥，我的存在对你产生意义了吗？","c":"act"},{"i":160,"t":"你总说我好可爱，其实是好爱我，对不对？","c":"flirt"},{"i":161,"t":"我不仅可爱，还可爱你了呢。","c":"flirt"},{"i":162,"t":"哥哥万事都会保护我的，对吗？","c":"act"},{"i":163,"t":"再次听到你的消息以为你死了是关心你吗，哥哥？","c":"act"},{"i":164,"t":"哥哥，我发誓有一天也要成为和你一样薄情寡义的人。","c":"act"},{"i":165,"t":"哥哥不要钓我，我很腼腆也很单纯，你要叫我宝宝的话，我会以为我们要结婚。","c":"flirt"},{"i":166,"t":"好多人夸我嘴甜，哥哥要不要尝尝？","c":"act"},{"i":167,"t":"终于找到你了，地球上我最喜欢的人。","c":"flirt"},{"i":168,"t":"外面不太好混，我能去哥哥怀里躲一躲吗？","c":"act"},{"i":169,"t":"哥哥我们商量个事呗，你去找富婆吧，她养你，你养我，你就不用那么辛苦，我也有钱花了，我们都不用上班。","c":"act"},{"i":170,"t":"牵着我的手啊，不知道贵重物品要随身携带吗？","c":"misc"},{"i":171,"t":"我的手机好像坏了，一条哥哥的消息都收不到。","c":"act"},{"i":172,"t":"我要睡觉了哥哥，你喜欢我的话就跟我说晚安，不喜欢我的话也要跟我说晚安。","c":"flirt"},{"i":173,"t":"你的存在，让我无法爱上其他男孩。","c":"jealous"},{"i":174,"t":"别人再好我都不稀罕，我的哥哥就是最好的。","c":"jealous"},{"i":175,"t":"哥哥抱，不抱的话，我就一直撒娇撒到你心软。","c":"flirt"},{"i":176,"t":"我的世界很小，小到只装得下一个哥哥。","c":"act"},{"i":177,"t":"不想被凶，就想被哥哥宠。","c":"act"},{"i":178,"t":"哥哥别骗我了呗，情伤报不了医保，你又不给我报销。","c":"act"},{"i":179,"t":"卖萌好累，我站在这呼吸两下，哥哥就爱上我好不好？","c":"flirt"},{"i":180,"t":"我跟谁都不配，就跟哥哥是天生一对。","c":"jealous"},{"i":181,"t":"能让我这么上头的，除了酒，也就只有哥哥你了。","c":"act"},{"i":182,"t":"可以说想你吗会不会太暧昧了","c":"misc"},{"i":183,"t":"好想谈恋爱啊小时候爸妈不让长大了你不让","c":"flirt"},{"i":184,"t":"开启蓝牙能连接你的心嗎","c":"misc"},{"i":185,"t":"最近健忘症越来越严重了我到底是谁的宝宝","c":"jealous"},{"i":186,"t":"见什么世面见见你就好了","c":"misc"},{"i":187,"t":"你怎么只和她聊天我家也有只会后空翻的猫","c":"misc"},{"i":188,"t":"我今天胃口不好，想啃你开胃","c":"misc"},{"i":189,"t":"怎么天天找我聊天再聊下去我们会结婚的","c":"flirt"},{"i":190,"t":"晚安这个词太暧昧了只准你对我讲","c":"misc"},{"i":191,"t":"哥哥别这么直男嘛撒个娇~","c":"act"},{"i":192,"t":"说不出你哪里好,就是想看你洗澡","c":"misc"},{"i":193,"t":"好好监视我以后文案说的都是你","c":"misc"},{"i":194,"t":"小狗疑心大宇宙阴谋篡夺它的位置","c":"misc"},{"i":195,"t":"叫你宝宝没有别的意思只是忘了你名字","c":"jealous"},{"i":196,"t":"太喜欢你噜所以谁的醋我都吃","c":"jealous"},{"i":197,"t":"叽里咕噜的说什么呢听不懂想亲嘴","c":"flirt"},{"i":198,"t":"你问我喜欢吃什么，我zui喜欢吃你的豆腐","c":"flirt"},{"i":199,"t":"对待不同的鱼要用不同的花言巧语是吧","c":"misc"},{"i":200,"t":"在我身边而不是看我朋友圈","c":"misc"},{"i":201,"t":"怎么开口呢？是说天气还是说好想你","c":"misc"},{"i":202,"t":"我喜欢你，来自心脏不是口腔。","c":"flirt"},{"i":203,"t":"乖乖你的心也像嘴唇一样软吗","c":"act"},{"i":204,"t":"不要叫我宝宝你知道的我最吃这一套了","c":"act"},{"i":205,"t":"乖乖谢谢你懂我的奇奇怪怪","c":"act"},{"i":206,"t":"一天86400秒你有多少秒在想我","c":"misc"},{"i":207,"t":"对我用美男计吧，我想将计就计","c":"misc"},{"i":208,"t":"咋了(哥哥这是怎么了)","c":"act"},{"i":209,"t":"在吗(你都不理理人家)","c":"act"},{"i":210,"t":"怪我咯(哥哥不会怪我吧~)","c":"weak"},{"i":211,"t":"你敢凶我(哥哥别这样嘛我害怕)","c":"weak"},{"i":212,"t":"一边去(讨厌~走来点啦)","c":"act"},{"i":213,"t":"我就问问(人家只是担心你嘛)","c":"act"},{"i":214,"t":"有空吗(哥哥今天一定很忙吧~)","c":"act"},{"i":215,"t":"你不服?(不可以嘛~加无辜脸😶)","c":"act"},{"i":216,"t":"你行你上(哥哥是想带我嘛我好感动)","c":"act"},{"i":217,"t":"不行吗(你应该不会介意吧哥哥)","c":"act"},{"i":218,"t":"别那么小气(哥哥应该不会生气吧~)","c":"act"},{"i":219,"t":"赶紧的啊(快一点哦人家都等不及了)","c":"act"},{"i":220,"t":"我自己来(我一个人也可以的~)","c":"act"},{"i":221,"t":"我睡了(哥哥什么时候睡觉呢)","c":"flirt"},{"i":222,"t":"不去拉倒(你不去的话我会很伤心的)","c":"misc"},{"i":223,"t":"随便(我听哥哥就好啦)","c":"act"},{"i":224,"t":"礼物呢(哥哥应该不介意送我个礼物吧)","c":"act"},{"i":225,"t":"你好烦(你这么黏人以后可怎么办呀)","c":"act"},{"i":226,"t":"我在忙(虽然我很忙但不耽误想哥哥)","c":"act"},{"i":227,"t":"我没事(我没事啦其实你不用管我的)","c":"act"},{"i":228,"t":"早点睡(早点休息吧不然我会心疼的)","c":"weak"},{"i":229,"t":"你想得美(讨厌~想什么呢)","c":"act"},{"i":230,"t":"刚刚有事(刚刚有事耽搁了我好自责)","c":"weak"},{"i":231,"t":"你不早说(哥哥能早点告诉我就好啦)","c":"act"},{"i":232,"t":"帮我个忙(帮我个忙好嘛拜托拜托~)","c":"act"},{"i":233,"t":"不用你操心(没关系我一个人我可以)","c":"weak"},{"i":234,"t":"好吧(那好吧~我听你的)","c":"act"},{"i":235,"t":"傻🐶(你怎么傻乎乎的呀~)","c":"act"},{"i":236,"t":"想s?(你是不是活腻歪了呀)","c":"act"},{"i":237,"t":"你大爷(呜呜你讨厌)","c":"misc"},{"i":238,"t":"真下头(你不要这样嘛)","c":"act"},{"i":239,"t":"要你管(这就不用你操心啦)","c":"act"},{"i":240,"t":"漏漏漏(不要啦谢谢~)","c":"act"},{"i":241,"t":"那我走(你这样人家会伤心的)","c":"act"},{"i":242,"t":"你在逗我(你真是个开心果呀)","c":"act"},{"i":243,"t":"看个锤子(你不要再看啦我害羞~)","c":"act"},{"i":244,"t":"咱就是说(我跟你讲哦)","c":"misc"},{"i":245,"t":"啊对对对(那我听你的好了)","c":"misc"},{"i":246,"t":"你二臂吧(你怎么憨憨的呀)","c":"act"},{"i":247,"t":"笑不活了(你好有趣喔~)","c":"act"},{"i":248,"t":"莫挨老子(不要碰我啦讨厌!)","c":"act"},{"i":249,"t":"活该(怎么会这样我好心疼哦)","c":"weak"},{"i":250,"t":"想买(哥哥要是能给我买个xx就好啦)","c":"act"},{"i":251,"t":"烦s了(一见不到哥哥心情就很烦躁呢)","c":"act"},{"i":252,"t":"你管我(哥哥原来这么关心我呀)","c":"act"},{"i":253,"t":"睡不着(哥哥真坏又害得人家睡不着啦)","c":"flirt"},{"i":254,"t":"6(好厉害哦～真羡慕你呀)","c":"praise"},{"i":255,"t":"就要(不管嘛人家就要这个)","c":"act"},{"i":256,"t":"不会(不会的啦)","c":"act"},{"i":257,"t":"别吵(不要再吵了啦)","c":"act"},{"i":258,"t":"不要(不要这样嘛好不好~)","c":"act"},{"i":259,"t":"哦嗯(听到了哦~)","c":"act"},{"i":260,"t":"在干嘛(在干什么呀小笨蛋)","c":"weak"},{"i":261,"t":"你说啥(讨厌说什么呢~)","c":"act"},{"i":262,"t":"你懂个p(你不要乱说哦)","c":"misc"},{"i":263,"t":"你有饼吧(你不要这个样子嘛)","c":"act"},{"i":264,"t":"你不爱我了(哥哥最近都不陪我好难过)","c":"flirt"},{"i":265,"t":"凭啥让我去(这次哥哥去好嘛下次我去)","c":"act"},{"i":266,"t":"再这样分手(下次不要再这样了嘛不然妹妹会伤心的)","c":"jealous"},{"i":267,"t":"都怪你(都怪我不好没和哥哥说清楚)","c":"weak"},{"i":268,"t":"你凶我(哥哥不要这么凶嘛人家怕怕)","c":"act"},{"i":269,"t":"你啥都干不好(不会的话我可以教哥哥)","c":"act"},{"i":270,"t":"你故意的吧(我知道哥哥不是有意的)","c":"act"},{"i":271,"t":"要你何用(帮帮人家嘛妹妹一个人不行)","c":"jealous"},{"i":272,"t":"就知道气我(惹我生气了不该哄哄我嘛)","c":"act"},{"i":273,"t":"那我走(终究是多嘴贫舌惹哥哥烦了)","c":"act"},{"i":274,"t":"凭啥我去(瞧瞧，哥哥这就来使唤人了?)","c":"act"},{"i":275,"t":"别来烦我(哥哥只当妹妹去了罢)","c":"jealous"},{"i":276,"t":"啊，这(这该叫妹妹如何是好)","c":"jealous"},{"i":277,"t":"怪我咯(如此说来倒显得妹妹斤斤计较)","c":"jealous"},{"i":278,"t":"你陪我(哥哥就陪陪我嘛好不好呀)","c":"act"},{"i":279,"t":"滚(哥哥快点走开啦)","c":"act"},{"i":280,"t":"你好烦(哥哥好黏人呀)","c":"act"},{"i":281,"t":"你去忙吧(那我就不打扰哥哥了哦)","c":"act"},{"i":282,"t":"不行(不可以呦)","c":"misc"},{"i":283,"t":"不要(人家就是不想要嘛)","c":"act"},{"i":284,"t":"就要(不管嘛人家也想要嘛)","c":"act"},{"i":285,"t":"快点(快一点哦)","c":"misc"},{"i":286,"t":"气s我了(你再这样我就真的生气了啦)","c":"act"},{"i":287,"t":"帮我个忙(哥哥就帮帮我嘛拜托拜托~)","c":"act"},{"i":288,"t":"要你管(哥哥就不用操心啦)","c":"act"},{"i":289,"t":"我不会(我不会吖要不哥哥教教我嘛)","c":"act"},{"i":290,"t":"不去(可不可以不去呀)","c":"act"},{"i":291,"t":"没生气（我怎么舍得生哥哥的气呢）","c":"act"},{"i":292,"t":"我忘了（我好笨又搞忘了哥哥会怪我嘛）","c":"weak"},{"i":293,"t":"不爱了呗（哥哥最近一定有心事吧）","c":"flirt"},{"i":294,"t":"吃了吗(也不知道哥哥吃饭了没)","c":"act"},{"i":295,"t":"别难过(你这样我会心疼的)","c":"weak"},{"i":296,"t":"给我买(哥哥要是能给我买就好了)","c":"act"},{"i":297,"t":"想你了(也不知道为什么突然好想哥哥)","c":"act"},{"i":298,"t":"就这(原来是这样啊我好笨哦)","c":"weak"},{"i":299,"t":"还得是你(还是哥哥厉害有办法)","c":"praise"},{"i":300,"t":"你行不行啊（哥哥这么厉害一定没问题）","c":"praise"},{"i":301,"t":"吓sker人(哎呀吓到人家了啦)","c":"act"},{"i":302,"t":"喜欢(我真的好喜欢哦)","c":"flirt"},{"i":303,"t":"关我p事(哥哥同妹妹说这些做什么?)","c":"jealous"},{"i":304,"t":"你什么态度(瞧瞧哥哥这说的是什么话)","c":"act"},{"i":305,"t":"不爱了呗(哥哥这会怕不是厌烦妹妹了)","c":"jealous"},{"i":306,"t":"你在逗我(你真是个开心果~)","c":"act"},{"i":307,"t":"给爷整笑了(你不要再逗人家了啦)","c":"act"},{"i":308,"t":"离了个大谱(哇哦~这是真的嘛)","c":"act"},{"i":309,"t":"这都干不好(我相信哥哥一定没问题的)","c":"act"},{"i":310,"t":"为啥不找我(哥哥最近一定有心事吧)","c":"act"},{"i":311,"t":"那你来帮我吗(哥哥是想帮我吗好感动)","c":"act"},{"i":312,"t":"我真的会谢(呜呜怎么可以这样)","c":"misc"},{"i":313,"t":"就知道打游戏(打游戏不带我好难过)","c":"misc"},{"i":314,"t":"就这?好意思送我(是你送的我都喜欢)","c":"flirt"},{"i":315,"t":"给姐整笑了(不要再逗人家了啦~)","c":"act"},{"i":316,"t":"这是可以说的吗(我这么说哥哥不会生气吧)","c":"act"},{"i":317,"t":"你又忽略我了→哥哥是不是太忙啦，都没空留意到我呀","c":"act"},{"i":318,"t":"你能不能帮我一下→我笨笨的不太会弄，要是哥哥愿意帮我就好啦","c":"weak"},{"i":319,"t":"你为什么不回消息→还以为哥哥在忙，是不是我打扰到你啦","c":"act"},{"i":320,"t":"你别敷衍我→我还以为哥哥不想和我说话了，有点小难过","c":"act"},{"i":321,"t":"你考虑一下我的感受→我也没有别的意思，只是偷偷有点委屈而已","c":"jealous"},{"i":322,"t":"你能不能讲点道理→我不太懂这些，哥哥可以慢慢和我说吗","c":"act"},{"i":323,"t":"你不要随便开玩笑→我心思比较敏感，会当真的，哥哥不要逗我啦","c":"act"},{"i":324,"t":"你怎么总是这样子→是不是我哪里做得不好，让哥哥不耐烦了","c":"act"},{"i":325,"t":"你先听我把话说完好不好→我有点啰嗦，麻烦哥哥稍微耐心一点点啦","c":"act"},{"i":326,"t":"你没必要阴阳怪气的→是不是我哪里惹哥哥不开心了呀","c":"act"},{"i":327,"t":"你能不能成熟一点→哥哥本来就很优秀，只是偶尔没有顾及到我而已","c":"praise"},{"i":328,"t":"你不要动不动就冷着我→安安静静的，我会忍不住胡思乱想的","c":"misc"},{"i":329,"t":"这件事你本来就有错→我不想怪哥哥，只是心里有一点点不舒服","c":"act"},{"i":330,"t":"你能不能抽出一点时间→不用特意抽空，只是有空的时候想起我就够啦","c":"act"},{"i":331,"t":"你不要总反驳我→也许是我表达的不好，让哥哥有误会了","c":"act"},{"i":332,"t":"你别事事都只想着自己→我只是会偷偷期待，哥哥也能心疼我一下","c":"weak"},{"i":333,"t":"你说话能不能直白一点→我有点笨，看不懂藏在话里的意思呢","c":"weak"},{"i":334,"t":"你不用刻意敷衍应付→不用勉强迁就我的，我都看得出来的","c":"misc"},{"i":335,"t":"你不要把情绪撒在我身上→我会默默收下的，只是心里会有点酸酸的","c":"misc"},{"i":336,"t":"你能不能换位思考一下→不知道哥哥会不会，也站在我的角度想一想呀","c":"act"},{"i":337,"t":"撒娇八连是：好不好嘛、你最好啦、行不行呀、求求你啦、拜托拜托、爱你呦、我不管、人家要嘛","c":"flirt"},{"i":338,"t":"你已经很久没有联系你的小可爱了","c":"flirt"},{"i":339,"t":"你没有爱好，你只能爱我","c":"flirt"},{"i":340,"t":"道理我都懂，可我要的不是道理，我要的是你","c":"misc"},{"i":341,"t":"日子很苦，但是有了我，我就要把所有甜都给你","c":"misc"},{"i":342,"t":"生活很讨厌，还好我可爱呀","c":"flirt"},{"i":343,"t":"对不起，知错不改可，继续喜欢你吧","c":"weak"},{"i":344,"t":"有特别黏你的小猫，一定是我变得","c":"misc"},{"i":345,"t":"如果你对我好的话，我会对你更更更更更更好","c":"misc"},{"i":346,"t":"温馨提示：你已经半天没有理你的宝贝了","c":"flirt"},{"i":347,"t":"你的小祖宗正在等你，耐心仅剩1%","c":"misc"},{"i":348,"t":"不要让我看见你，否则见一次喜欢一次","c":"flirt"},{"i":349,"t":"我觉得咱俩有距离了，早上起来都不抱我","c":"flirt"},{"i":350,"t":"瞧我那爆脾气，抱一下就好了","c":"flirt"},{"i":351,"t":"千万别跟我生气，毕竟大家早晚都是一个户口本的人","c":"misc"},{"i":352,"t":"谁说我不会乐器的，我会撩拨你的心弦吖","c":"jealous"},{"i":353,"t":"你要加强锻炼，强健身体，好一口气抱我上五楼的家","c":"flirt"},{"i":354,"t":"肚子饿了就打电话给我，我顺便吃个零食嚼给你听","c":"misc"},{"i":355,"t":"我一点也不想你，一点半再想","c":"misc"},{"i":356,"t":"乖一点，好好待在我身边，不准跑，不准放手","c":"act"},{"i":357,"t":"我做腻了小仙女，只想做你的太太","c":"misc"},{"i":358,"t":"好想假装跑太快不小心和你撞个满怀","c":"misc"},{"i":359,"t":"我的被子又香又软又舒服，你要不要跟我一起盖呀","c":"act"},{"i":360,"t":"我的粘人程度9999+%","c":"misc"},{"i":361,"t":"我去宇宙啦，回来摘星星给你","c":"act"},{"i":362,"t":"我困了，快摸摸头哄我睡","c":"flirt"},{"i":363,"t":"你就委屈一下，栽在我手上嘛","c":"weak"},{"i":364,"t":"我就要无理取闹，除非你抱抱","c":"flirt"},{"i":365,"t":"我不想祸害人间，我只想祸害你","c":"misc"},{"i":366,"t":"遇到你，我的小尾巴都藏不住了呢","c":"misc"},{"i":367,"t":"我是国家分配给你的宝贝，不支持退货","c":"flirt"},{"i":368,"t":"反正有你帮我嘛~我可以偷一辈子懒，为什么要学","c":"act"},{"i":369,"t":"我就是这么过分，你要拿我怎么样呢","c":"misc"},{"i":370,"t":"你稍微记一下，我找你的时候就是超级想你，没找你的时候，就是憋着劲想你","c":"misc"},{"i":371,"t":"请你表扬我，因为爱你这件事我做的棒棒哒","c":"flirt"},{"i":372,"t":"我发脾气的时候你要认认真真听，结束了我会认怂","c":"misc"},{"i":373,"t":"钱都归你，而你归我","c":"misc"},{"i":374,"t":"我要脑子有什么用，它只会想你","c":"misc"},{"i":375,"t":"想约你去赏月亮，月亮却约我赏你","c":"misc"},{"i":376,"t":"世界最美好的事莫过于我在闹你笑","c":"misc"},{"i":377,"t":"亲你一口，记得礼尚往来哦","c":"flirt"},{"i":378,"t":"我建议你赶紧喜欢我一下毕竟天这么冷我这么暖","c":"flirt"},{"i":379,"t":"我想做你的小宝贝，就是那种生气了你都舍不得骂我的那种","c":"flirt"},{"i":380,"t":"我有奶糖棒棒糖水果糖跳跳糖泡泡糖各种糖你还不跟我走吗","c":"praise"},{"i":381,"t":"没关系就算哥哥拒绝我我也不会说什么的","c":"weak"},{"i":382,"t":"要是你没时间的话就算了吧我不会逼你的","c":"misc"},{"i":383,"t":"我也好想帮你，但我又害怕给你添麻烦，你会怪我吗？","c":"weak"},{"i":384,"t":"看到你这样我也好难过，可以和我说说吗？说不定我能帮到你呢","c":"misc"},{"i":385,"t":"呜呜，好疼，要哥哥亲亲才能好","c":"flirt"},{"i":386,"t":"我好笨，连这点小事都办不好，又害得哥哥操心了","c":"weak"},{"i":387,"t":"呜呜，人家好害怕，哥哥能保护我吗？","c":"weak"},{"i":388,"t":"对不起，人家不是故意朝你发火的，可能是因为太在乎你了吧","c":"weak"},{"i":389,"t":"我好害怕、是我不好、都怪我、怎么办呀","c":"weak"},{"i":390,"t":"有你我真幸福、你好体贴、你怎么什么都会","c":"praise"},{"i":391,"t":"我知道你..你一定很.吧、没关系的","c":"weak"},{"i":392,"t":"我也好想。要..就好了。要不还是..吧。","c":"misc"},{"i":393,"t":"可是、但是、不过、只可惜","c":"misc"},{"i":394,"t":"好不好呀、行不行嘛、拜托拜托、求求你了","c":"act"},{"i":395,"t":"我就不会、我不一样、不像我","c":"misc"},{"i":396,"t":"你的滴水之恩，我当以身相许~~","c":"act"},{"i":397,"t":"真的太感谢哥哥了，没你我真的不行。","c":"act"},{"i":398,"t":"你的大恩大德我无以回报，亲一个吧~~","c":"flirt"},{"i":399,"t":"哥哥早上有打喷嚏吗，我验证一下你接收到我的思念没！","c":"act"},{"i":400,"t":"好想快点下班回家呀，这样就可以亲亲抱抱我的哥哥啦~~","c":"flirt"},{"i":401,"t":"我想你一定很忙，所以你只要看到前三个字就够啦~~","c":"act"},{"i":402,"t":"娇妻有事急call，家中掌事人看到请回复~~","c":"act"},{"i":403,"t":"请阁下百忙之中抽点时间回我一下，有要事商议。","c":"misc"},{"i":404,"t":"你有一条未读信息，请尽快查收~~","c":"act"},{"i":405,"t":"我打算哄哄你，你可以给我点面子吗？我读书少你别和我一般见识嘛~~","c":"act"},{"i":406,"t":"都是我那该死的脾气惹的祸，我一定狠狠收拾它，所以，原谅我好吗？","c":"misc"},{"i":407,"t":"我不好我检讨，我不对，我有罪，我有错我改过，所以，可以给我一个勾引你的机会吗？","c":"misc"},{"i":408,"t":"快睡，你的头发不允许你熬夜。","c":"flirt"},{"i":409,"t":"你还不睡，是想给本公主侍寝吗？","c":"flirt"},{"i":410,"t":"再不睡，就别怪我一会榨干你~~","c":"weak"},{"i":411,"t":"我喜欢听你的，你说了算~~","c":"flirt"},{"i":412,"t":"哥哥眼光超好的，我相信你选的。","c":"act"},{"i":413,"t":"我嫁鸡随鸡嫁狗随狗，都听你的哒~~###","c":"act"}];
+</script>
+<script>
+/* ================= 基础工具 ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad2 = n => String(n).padStart(2, '0');
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+};
+let toastTimer = null;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 1700);
+}
+
+/* ================= 背景粒子 ================= */
+(function bg() {
+  const c = $('#bg'), ctx = c.getContext('2d');
+  let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let pts = [];
+  let mx = 0, my = 0, tx = 0, ty = 0;
+
+  function resize() {
+    W = c.width = innerWidth * dpr;
+    H = c.height = innerHeight * dpr;
+    c.style.width = innerWidth + 'px';
+    c.style.height = innerHeight + 'px';
+    const n = innerWidth < 600 ? 42 : 70;
+    pts = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .16 * dpr, vy: (Math.random() - .5) * .16 * dpr,
+      r: (Math.random() * 1.6 + .6) * dpr,
+      a: Math.random() * .5 + .25
+    }));
+  }
+  resize();
+  addEventListener('resize', resize);
+  addEventListener('pointermove', e => {
+    tx = (e.clientX / innerWidth - .5) * 26;
+    ty = (e.clientY / innerHeight - .5) * 26;
+  });
+
+  function frame() {
+    mx += (tx - mx) * .05; my += (ty - my) * .05;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+    }
+    // 连线
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+        const d2 = dx * dx + dy * dy;
+        const lim = 130 * dpr;
+        if (d2 < lim * lim) {
+          const o = (1 - Math.sqrt(d2) / lim) * .13;
+          ctx.strokeStyle = 'rgba(94,242,163,' + o.toFixed(3) + ')';
+          ctx.lineWidth = .7 * dpr;
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x + mx * dpr, pts[i].y + my * dpr);
+          ctx.lineTo(pts[j].x + mx * dpr, pts[j].y + my * dpr);
+          ctx.stroke();
+        }
+      }
+    }
+    for (const p of pts) {
+      const x = p.x + mx * dpr, y = p.y + my * dpr;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, p.r * 6);
+      g.addColorStop(0, 'rgba(94,242,163,' + p.a + ')');
+      g.addColorStop(1, 'rgba(94,242,163,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, p.r * 6, 0, 6.3); ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+/* ================= 夹子音引擎 ================= */
+const LEVELS = [
+  {
+    key: 'soft', name: '微夹', badge: '默认', pitch: 1.3, rate: 1.2, gap: 0, prefix: '',
+    desc: '原速照读，句尾挂一个「～」。最像正常人撒娇。',
+    t: t => t.replace(/[。.！!？?]$/, '') + '～'
+  }
+];
+
+const Voice = {
+  supported: ('speechSynthesis' in window) && ('SpeechSynthesisUtterance' in window),
+  on: true,
+  level: 0,
+  voice: null,
+  token: 0,
+  init() {
+    // 只保留过一个音色，旧缓存里的档位索引一律归零，避免出现不存在的音色
+    this.level = 0;
+    const s = store.get('cy_voice', null);
+    if (s) {
+      if (typeof s.on === 'boolean') this.on = s.on;
+    }
+    store.set('cy_voice', { on: this.on, level: 0 });
+    if (!this.supported) { this.on = false; return; }
+    const pick = () => {
+      const all = speechSynthesis.getVoices() || [];
+      const zh = all.filter(v => /^(zh|cmn)/i.test(v.lang || ''));
+      if (!zh.length) return;
+      const pref = [/xiaoxiao/i, /xiaoyi/i, /huihui/i, /tingting/i, /meijia/i, /female/i, /女/i, /google/i];
+      let found = null;
+      for (const p of pref) { found = zh.find(x => p.test(x.name || '')); if (found) break; }
+      this.voice = found || zh[0];
+    };
+    pick();
+    if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', pick);
+    else speechSynthesis.onvoiceschanged = pick;
+    setTimeout(pick, 500);
+  },
+  save() { store.set('cy_voice', { on: this.on, level: this.level }); },
+  conf() { return LEVELS[this.level] || LEVELS[0]; },
+  /** 朗读一句：按当前档位做文本改造 + 分段 + 停顿 */
+  speak(text, opts) {
+    if (!this.supported || !this.on || !text) return false;
+    const o = opts || {};
+    const conf = LEVELS[o.level != null ? o.level : this.level];
+    this.stop();
+    const myToken = this.token;
+    const body = conf.prefix + conf.t(text);
+    let segs;
+    if (!conf.gap) {
+      segs = [body];
+    } else {
+      segs = body.split(/[～~、]/).map(s => s.trim()).filter(Boolean);
+      if (conf.cut) {
+        // 不加任何词，靠切段和停顿做出「一顿一顿」的音色差异
+        const re = new RegExp('.{1,' + conf.cut + '}');
+        segs = segs.reduce((acc, s) => acc.concat(s.match(re) || []), []);
+      }
+    }
+    let i = 0;
+    const step = () => {
+      if (myToken !== this.token) return;
+      if (i >= segs.length) { if (o.done) o.done(); return; }
+      const seg = segs[i++];
+      let u;
+      try { u = new SpeechSynthesisUtterance(seg); } catch (e) { return; }
+      u.pitch = conf.pitch;
+      u.rate = conf.rate;
+      u.volume = 1;
+      if (this.voice) { u.voice = this.voice; u.lang = this.voice.lang; }
+      else u.lang = 'zh-CN';
+      let fired = false;
+      const next = () => {
+        if (fired) return;
+        fired = true;
+        setTimeout(step, conf.gap ? conf.gap + 40 : 20);
+      };
+      u.onend = next;
+      u.onerror = next;
+      // 保险：某些环境 onend 不触发
+      setTimeout(next, 1500 + seg.length * 320 / Math.max(conf.rate, .6));
+      if (o.onstart) o.onstart(seg);
+      try { speechSynthesis.speak(u); } catch (e) { next(); }
+    };
+    step();
+    return true;
+  },
+  stop() {
+    this.token++;
+    if (!this.supported) return;
+    try { speechSynthesis.cancel(); } catch (e) { }
+  }
+};
+
+/* ================= 语音面板 ================= */
+function buildSheet() {
+  const grid = $('#lvl-grid');
+  grid.innerHTML = '';
+  // 总开关
+  const row = document.createElement('button');
+  row.className = 'lvl switch' + (Voice.on ? ' on' : '');
+  row.innerHTML = '<span class="info"><b>开启朗读</b>' +
+    '<span>关掉之后全程静音，文字照看</span></span>' +
+    '<span class="switch-ui"></span>';
+  row.onclick = () => {
+    if (!Voice.supported) { toast('当前浏览器不支持语音朗读'); return; }
+    Voice.on = !Voice.on;
+    Voice.save();
+    if (!Voice.on) Voice.stop();
+    buildSheet(); syncSoundBtn();
+    if (Voice.on) Voice.speak('哥哥～我开麦了哦', {});
+  };
+  grid.appendChild(row);
+  if (!Voice.supported) return;
+
+  LEVELS.forEach((lv, i) => {
+    const b = document.createElement('button');
+    b.className = 'lvl' + (Voice.on && Voice.level === i ? ' on' : '');
+    b.innerHTML = '<span class="rad"></span><span class="info"><b>' + lv.name + '</b>' +
+      '<span>' + lv.desc + '</span></span><span class="badge-lv">' + lv.badge + '</span>';
+    b.onclick = () => {
+      Voice.level = i;
+      if (!Voice.on) { Voice.on = true; }
+      Voice.save();
+      buildSheet(); syncSoundBtn();
+      Voice.speak('哥哥～这样够不够夹呀');
+    };
+    grid.appendChild(b);
+  });
+}
+function syncSoundBtn() {
+  const b = $('#btn-sound');
+  b.textContent = Voice.on && Voice.supported ? '🔊' : '🔇';
+  b.classList.toggle('off', !Voice.on);
+}
+function openSheet() {
+  $('#sheet').classList.add('on');
+  $('#mask').classList.add('on');
+}
+function closeSheet() {
+  $('#sheet').classList.remove('on');
+  $('#mask').classList.remove('on');
+}
+
+/* ================= 题库 ================= */
+const POOL_A = [
+  { q: '在吗', a: '你都不理理人家', w: ['我一个人睡觉好害怕', '买了东西果然是世界上最好的', '你给我买包盐吧，我觉得我们的感情淡了'], n: '明明是自己在找人，却先把你按在"不理人"的罪名上，还顺手撒了个娇。' },
+  { q: '你在干嘛', a: '在干什么呀小笨蛋', w: ['早点休息吧，不然我会心疼的', '我不会吖，要不哥哥教教我嘛', '哥哥就陪陪我嘛，好不好呀'], n: '一句"小笨蛋"，把查岗审问变成了宠溺。' },
+  { q: '你怎么这么晚才回我', a: '少爷这么晚才联系我，是给我排的夜班吗？', w: ['也不知道哥哥吃饭了没', '我没事啦，其实你不用管我的', '哥哥要是能给我买就好了'], n: '不骂你，只把自己安排成"值夜班的宫女"，愧疚感由你自己生产。' },
+  { q: '我睡不着', a: '月亮不睡我不睡，我等哥哥哄我睡。', w: ['哥哥快点走开啦', '你这样，我会心疼的', '那我就不打扰哥哥了哦'], n: '用童谣的节奏提要求，拒绝起来像在欺负小孩。' },
+  { q: '早点睡', a: '早点休息吧，不然我会心疼的。', w: ['哥哥好黏人呀', '我好笨，又搞忘了，哥哥会怪我嘛', '哥哥今天一定很忙吧~'], n: '关心的外壳，实际是在宣示"你的身体归我管"。' },
+  { q: '你去忙吧', a: '那我就不打扰哥哥了哦', w: ['在干什么呀小笨蛋', '也不知道为什么突然好想哥哥', '哥哥快点走开啦'], n: '一个字没抱怨，"不打扰"三个字里全是委屈。' },
+  { q: '我不会', a: '我不会吖，要不哥哥教教我嘛', w: ['你都不理理人家', '哥哥本来就很优秀，只是偶尔没有顾及到我而已', '我没事啦，其实你不用管我的'], n: '认输认得又快又甜，顺手塞给你一个当老师的机会。' },
+  { q: '我想你了', a: '也不知道为什么突然好想哥哥', w: ['少爷这么晚才联系我，是给我排的夜班吗？', '我不会吖，要不哥哥教教我嘛', '哥哥要是能给我买就好了'], n: '"不知道为什么"把自己摘干净——不是我要想你，是它自己想的。' },
+  { q: '帮我个忙', a: '哥哥就帮帮我嘛，拜托拜托~', w: ['早点休息吧，不然我会心疼的', '那我就不打扰哥哥了哦', '你都不理理人家'], n: '叠词加波浪号，把请求变成了撒娇。' },
+  { q: '我要睡觉了', a: '你喜欢我的话就跟我说晚安，不喜欢我的话也要跟我说晚安。', w: ['哥哥好黏人呀', '哥哥就帮帮我嘛，拜托拜托~', '也不知道哥哥吃饭了没'], n: '二选一里其实只有一个选项：晚安是强制项。' },
+  { q: '别生气了', a: '我怎么舍得生哥哥的气呢', w: ['在干什么呀小笨蛋', '我不会吖，要不哥哥教教我嘛', '哥哥快点走开啦'], n: '一秒把自己放到道德高地，还反衬得你小气。' },
+  { q: '你好烦', a: '哥哥好黏人呀', w: ['早点休息吧，不然我会心疼的', '哥哥要是能给我买就好了', '我没事啦，其实你不用管我的'], n: '同样是嫌你烦，这句让你听完还想再来一次。' },
+  { q: '我忘了', a: '我好笨，又搞忘了，哥哥会怪我嘛', w: ['你都不理理人家', '哥哥快点走开啦', '早点休息吧，不然我会心疼的'], n: '先自我定罪，再反问一句，你就没法真怪了。' },
+  { q: '我要买东西', a: '哥哥要是能给我买就好了', w: ['我也不知道为什么突然好想哥哥', '我不会吖，要不哥哥教教我嘛', '哥哥好黏人呀'], n: '"要是能"三个字，把索要包装成了许愿。' },
+  { q: '你吃了吗', a: '也不知道哥哥吃饭了没', w: ['你喜欢我的话就跟我说晚安，不喜欢我的话也要跟我说晚安', '哥哥就帮帮我嘛，拜托拜托~', '那我就不打扰哥哥了哦'], n: '同一句话，主语一换，从查岗变成挂念。' },
+  { q: '别难过了', a: '你这样，我会心疼的', w: ['哥哥快点走开啦', '你都不理理人家', '哥哥要是能给我买就好了'], n: '安慰的重点从"你"挪到"我"，但听起来更暖。' },
+  { q: '我不爱你了', a: '哥哥最近一定有心事吧', w: ['早点休息吧，不然我会心疼的', '哥哥要是能给我买就好了', '我不会吖，要不哥哥教教我嘛'], n: '顶级阴阳：把分手说成关心，刀藏在棉花里。' },
+  { q: '你走开', a: '哥哥快点走开啦', w: ['我喜欢听你的，你说了算~~', '也不知道哥哥吃饭了没', '我没事啦，其实你不用管我的'], n: '加个"啦"，驱逐令立刻变成打闹。' }
+];
+const TAGS = {
+  tui: { name: '以退为进', sub: '示弱背锅，让你欠她一笔' },
+  kua: { name: '捧杀夸夸', sub: '夸到你飘，顺手贬低自己' },
+  yin: { name: '阴阳怪气', sub: '表面温柔，暗里开刀' },
+  liao: { name: '直球开撩', sub: '不装了，就是要你' }
+};
+const POOL_B = [
+  { q: '不用管我，你开心最重要，我没关系的。', a: 'tui', n: '"我没关系"是全场最有力的一句，因为它让你必须有关系。' },
+  { q: '怎么不和我聊天啦，后宫又纳新妃了吗？', a: 'yin', n: '不问你去哪了，直接给你封了个皇帝，然后暗示你后宫超标。' },
+  { q: '哥哥怎么什么都会呀，不像我离开哥哥就什么都做不好了。', a: 'kua', n: '一边把你吹上天，一边把自己缩成离不开你的小动物。' },
+  { q: '道理我都懂，可是我要的不是道理，是你。', a: 'liao', n: '先认输再进攻，逻辑上无懈可击，情绪上无法拒绝。' },
+  { q: '我是不是又打扰到哥哥了，我好自责，还是控制不住想哥哥的心。', a: 'tui', n: '自责是假，让你心疼才是真。' },
+  { q: '哥哥是单单回我的信息，还是别的妹妹也回了呢？', a: 'yin', n: '疑问句的外壳，审讯的内核。' },
+  { q: '当年扫射恋哥癖的时候，我躲在哥哥怀里，连枪声都没听到。', a: 'kua', n: '把喜欢夸张成一场历史事件，吹捧界的天花板。' },
+  { q: '红灯停，绿灯行，做我宝贝行不行？', a: 'liao', n: '不绕弯，押着韵就把人拿下了。' },
+  { q: '没关系，你忙你的，我就在这儿乖乖等你，反正我也习惯了。', a: 'tui', n: '前面是体贴，"反正我也习惯了"才是正片。' },
+  { q: '回的这么慢，是有人枕着你胳膊吗？', a: 'yin', n: '温柔地问，凶狠地暗示。' },
+  { q: '有你我真幸福、你好体贴、你怎么什么都会。', a: 'kua', n: '三连夸，夸到你不好意思不做。' },
+  { q: '奶茶喝腻了，想尝尝你的味道。', a: 'liao', n: '想亲你，但要先绕一杯奶茶。' },
+  { q: '哥哥要是想打游戏就去吧，不用管我的，我总不能限制你的自由吧。', a: 'tui', n: '允许你去，同时给你装上一个摄像头。' },
+  { q: '一直不回信息，是去叙利亚打仗了吗？', a: 'yin', n: '用荒诞的夸张表达"你消失太久"，笑点里带刺。' },
+  { q: '哥哥，你的心也像嘴唇一样软吗？', a: 'liao', n: '一句话，把话题从聊天室搬到了很近的地方。' },
+  { q: '我不会一直黏着你，你有空就认真爱我，没空我就好好爱自己。', a: 'tui', n: '听起来很清醒，其实是一句最后通牒。' }
+];
+const RANKS = [
+  { min: 2000, name: '茶艺宗师', emoji: '🫖', desc: '老天爷赏饭吃。你说的每句话都裹着糖衣，对方还没反应过来就已经在给你点外卖了。' },
+  { min: 1500, name: '特级碧螺春', emoji: '🍃', desc: '一开口就有回甘。示弱和撒娇切换自如，唯一风险是茶到自己都信了。' },
+  { min: 1000, name: '明前龙井', emoji: '🌱', desc: '已经掌握核心要义：话不说满，委屈说一半。再练练收放就能出师。' },
+  { min: 600, name: '一杯淡茶', emoji: '🥛', desc: '有茶味，但还带着点真诚。别慌，真诚是硬伤，也是可以治的。' },
+  { min: 0, name: '白开水', emoji: '💧', desc: '太直了，直得让人心疼。全世界都在喝茶，你还在递白开水——但说真的，跟你聊天最省心。' }
+];
+
+/* 生成一道题 */
+function makeQuestion(kind) {
+  const item = kind === 'A'
+    ? shuffle(POOL_A)[0]
+    : shuffle(POOL_B)[0];
+  if (kind === 'A') {
+    return {
+      kind: 'A', q: item.q, a: item.a, n: item.n,
+      opts: shuffle([{ t: item.a, ok: 1 }].concat(item.w.map(t => ({ t, ok: 0 }))))
+    };
+  }
+  return {
+    kind: 'B', q: item.q, a: TAGS[item.a].name, n: item.n,
+    opts: shuffle(Object.keys(TAGS).map(k => ({
+      t: TAGS[k].name + ' · ' + TAGS[k].sub, ok: k === item.a ? 1 : 0
+    })))
+  };
+}
+function answerText(q) {
+  return q.kind === 'A' ? q.a : q.a;
+}
+
+/* ================= 闯关模式 ================= */
+class ClassicPlay {
+  constructor(root) {
+    this.root = root;
+    this.root.innerHTML = `
+      <div class="card" style="text-align:center;padding:26px 18px">
+        <div style="font-size:42px;filter:drop-shadow(0 0 20px rgba(94,242,163,.6))">🍵</div>
+        <h3 style="margin-top:12px;font-size:17px;letter-spacing:2px">十道题，泡一壶茶</h3>
+        <p style="font-size:12.5px;color:var(--dim);line-height:1.9;margin-top:9px">
+          翻译题：直男原话 → 最茶的版本<br>
+          鉴赏题：一句茶话 → 它属于哪一派
+        </p>
+        <button class="btn" style="margin-top:20px">开始泡茶</button>
+      </div>`;
+    this.root.querySelector('.btn').onclick = () => this.start();
+  }
+  start() {
+    const view = $('#v-play');
+    if (view) view.classList.add('playing');
+    this.i = 0; this.score = 0; this.combo = 0; this.maxCombo = 0; this.rights = 0; this.wrongs = [];
+    const kinds = shuffle(['A', 'A', 'A', 'A', 'A', 'B', 'B', 'B', 'B', 'B']);
+    this.qs = kinds.map(k => makeQuestion(k));
+    this.build();
+    this.playing = true;
+    this.renderQ();
+  }
+  build() {
+    this.root.innerHTML = `
+      <div class="card">
+        <div class="hud">
+          <span class="idx" data-r="idx">01 / 10</span>
+          <span class="combo" data-r="combo"></span>
+          <span class="sc" data-r="sc">0</span>
+        </div>
+        <div class="timer"><i data-r="bar"></i></div>
+        <div class="qwrap">
+          <div class="qtext" data-r="qt">—</div>
+          <button class="spk" data-r="spk">🔊</button>
+        </div>
+        <div class="ask" data-r="ask"></div>
+        <div class="opts" data-r="opts"></div>
+        <div class="fb" data-r="fb">
+          <div class="fb-h" data-r="fbh"></div>
+          <div class="fb-b" data-r="fbb"></div>
+          <div class="fb-a"><button class="mini" data-r="fbspk">🔊 夹一遍正解</button></div>
+        </div>
+        <button class="btn" data-r="next" style="display:none">继续 →</button>
+      </div>`;
+    this.el = {};
+    this.root.querySelectorAll('[data-r]').forEach(n => this.el[n.dataset.r] = n);
+    this.el.spk.onclick = () => this.speakCurrent();
+    this.el.fbspk.onclick = () => {
+      const q = this.qs[this.i];
+      if (q) this.speakText(answerText(q), this.el.fbspk);
+    };
+    this.el.next.onclick = () => this.next();
+  }
+  speakCurrent() {
+    const q = this.qs[this.i];
+    if (!q) return;
+    this.speakText(q.q, this.el.spk);
+  }
+  speakText(text, btn) {
+    if (!Voice.on) { toast('先把夹子音打开'); return; }
+    if (btn) {
+      btn.classList.add('speaking');
+      const clear = () => btn.classList.remove('speaking');
+      Voice.speak(text, { done: clear });
+      setTimeout(clear, 9000);
+    } else Voice.speak(text);
+  }
+  renderQ() {
+    const q = this.qs[this.i];
+    this.locked = false;
+    this.el.idx.textContent = pad2(this.i + 1) + ' / 10';
+    this.el.sc.textContent = this.score + ' 分';
+    this.el.combo.classList.toggle('on', this.combo >= 2);
+    this.el.combo.textContent = '连击 ×' + this.combo;
+    this.el.fb.classList.remove('on');
+    this.el.next.style.display = 'none';
+    if (this.combo < 3) document.body.classList.remove('combo-hot');
+    this.el.qt.textContent = '「' + q.q + '」';
+    this.el.ask.innerHTML = q.kind === 'A' ? '翻成<b>最茶</b>的那一版：' : '这句属于<b>哪一派</b>？';
+
+    this.el.opts.innerHTML = '';
+    q.opts.forEach(o => {
+      const b = document.createElement('div');
+      b.className = 'opt';
+      b.tabIndex = 0;
+      b.setAttribute('role', 'button');
+      b.innerHTML = '<span class="txt"></span><span class="mark">✓</span>';
+      b.querySelector('.txt').textContent = o.t;
+      b.dataset.ok = o.ok ? '1' : '0';
+      b.onclick = () => this.choose(b, o);
+      b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); b.click(); } };
+      this.el.opts.appendChild(b);
+    });
+
+    this.startTimer();
+    if (Voice.on) setTimeout(() => { if (!this.locked) Voice.speak(q.q); }, 260);
+  }
+  startTimer(from) {
+    cancelAnimationFrame(this.raf);
+    this.limit = from || 30000;
+    const total = this.limit;
+    this.qStart = performance.now();
+    const bar = this.el.bar;
+    const tick = () => {
+      const left = Math.max(0, total - (performance.now() - this.qStart));
+      this.left = left;
+      bar.style.width = (left / total * 100) + '%';
+      bar.style.background = left < 5000
+        ? 'linear-gradient(90deg,#ff6fa5,#e0407d)'
+        : 'linear-gradient(90deg,#38d6ff,#5ef2a3)';
+      if (left <= 0) { this.choose(null, null); return; }
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  choose(btn, opt) {
+    if (this.locked) return;
+    this.locked = true;
+    cancelAnimationFrame(this.raf);
+    Voice.stop();
+    const q = this.qs[this.i];
+    const limit = this.limit || 30000;
+    const left = Math.max(0, limit - (performance.now() - this.qStart));
+    const ok = !!(opt && opt.ok);
+
+    this.el.opts.querySelectorAll('.opt').forEach(b => {
+      b.classList.add('locked');
+      if (b.dataset.ok === '1') b.classList.add('correct');
+    });
+    if (btn && !ok) {
+      btn.classList.add('wrong');
+      const m = btn.querySelector('.mark');
+      if (m) m.textContent = '✕';
+    }
+    this.el.opts.querySelectorAll('.opt').forEach(b => {
+      if (b !== btn && b.dataset.ok !== '1') b.classList.add('dim');
+    });
+
+    const h = this.el.fbh, b = this.el.fbb;
+    if (ok) {
+      this.rights++;
+      this.combo++;
+      this.maxCombo = Math.max(this.maxCombo, this.combo);
+      const speed = Math.round(left / limit * 80);
+      const mult = 1 + .15 * Math.min(this.combo - 1, 6);
+      const gain = Math.round((100 + speed) * mult);
+      this.score += gain;
+      h.className = 'fb-h good';
+      h.textContent = '茶气 +' + gain + (this.combo >= 2 ? '　连击 ×' + this.combo : '');
+      b.innerHTML = '正解：<em>' + esc(q.a) + '</em><br>' + esc(q.n);
+      burst(this.el.fb, 26);
+    } else {
+      this.combo = 0;
+      h.className = 'fb-h bad';
+      h.textContent = btn ? '茶凉了，这句不够味' : '超时，茶凉了';
+      b.innerHTML = '正解：<em>' + esc(q.a) + '</em><br>' + esc(q.n);
+      this.wrongs.push({ q: q.q, a: q.a, n: q.n });
+      if (Voice.on) setTimeout(() => { if (this.locked) Voice.speak(answerText(q)); }, 520);
+    }
+    this.el.sc.textContent = this.score + ' 分';
+    this.el.combo.classList.toggle('on', this.combo >= 2);
+    this.el.combo.textContent = '连击 ×' + this.combo;
+    document.body.classList.toggle('combo-hot', this.combo >= 3);
+    this.el.fb.classList.add('on');
+    this.el.next.style.display = 'block';
+    this.el.next.textContent = this.i === 9 ? '查看评定 →' : '继续 →';
+  }
+  next() {
+    if (!this.locked || !this.playing) return;
+    if (this.i === 9) { this.finish(); return; }
+    this.i++;
+    this.renderQ();
+  }
+  finish() {
+    Voice.stop();
+    document.body.classList.remove('combo-hot');
+    this.playing = false;
+    const rank = RANKS.find(r => this.score >= r.min);
+    const best = Math.max(store.get('cy_best', 0), this.score);
+    store.set('cy_best', best);
+    const bs = $('#best-score'); if (bs) bs.textContent = best;
+
+    this.root.innerHTML = `
+      <div class="card">
+        <div class="res">
+          <div class="badge">${rank.emoji}</div>
+          <h2 class="grad">${rank.name}</h2>
+          <p class="desc">${esc(rank.desc)}</p>
+          <div class="bignum"><span data-r="num">0</span><small>茶气值</small></div>
+          <div class="meta-grid" style="margin-top:14px">
+            <div class="meta"><b>${Math.round(this.rights / 10 * 100)}%</b><span>正确率</span></div>
+            <div class="meta"><b>${this.rights}/10</b><span>命中</span></div>
+            <div class="meta"><b>${this.maxCombo}</b><span>最高连击</span></div>
+          </div>
+        </div>
+        <div style="margin-top:18px">
+          <div style="font-size:11px;letter-spacing:2px;color:#7d9a8c;margin-bottom:9px">错题回顾</div>
+          ${this.wrongs.length ? this.wrongs.map(w => `
+            <div class="miss"><div class="q">「${esc(w.q)}」</div>
+            <div class="a">正解：${esc(w.a)}</div>
+            <div class="n">${esc(w.n)}</div></div>`).join('')
+        : '<div class="miss"><div class="q">全对。你这条舌头，怕是喝了不少茶。</div><div class="n">建议立刻去喝一杯白开水，找回初心。</div></div>'}
+        </div>
+        <button class="btn" data-r="again" style="margin-top:16px">再泡一壶</button>
+        <button class="btn ghost" data-r="share" style="margin-top:10px">复制我的茶艺报告</button>
+        <button class="btn ghost" data-r="savepic" style="margin-top:10px">⤓ 下载报告图片</button>
+      </div>`;
+    setTimeout(() => burst(this.root.querySelector('.badge'), 42), 200);
+    const numEl = this.root.querySelector('[data-r=num]');
+    let cur = 0;
+    const iv = setInterval(() => {
+      cur += Math.max(1, Math.round((this.score - cur) / 9));
+      if (cur >= this.score) { cur = this.score; clearInterval(iv); }
+      numEl.textContent = cur;
+    }, 20);
+    this.root.querySelector('[data-r=again]').onclick = () => this.start();
+    this.root.querySelector('[data-r=share]').onclick = () => {
+      const txt = `我在《绿茶大师》泡出 ${this.score} 点茶气，评定：${rank.name} ${rank.emoji}（正确率 ${Math.round(this.rights / 10 * 100)}%）\n一句「在吗」我能翻译出八个意思，你敢接吗？`;
+      copy(txt);
+    };
+    this.root.querySelector('[data-r=savepic]').onclick = () => {
+      saveReport({
+        rank, score: this.score, rights: this.rights,
+        maxCombo: this.maxCombo, total: 10
+      });
+    };
+  }
+  pause() {
+    cancelAnimationFrame(this.raf);
+    Voice.stop();
+    this.pausedLeft = this.left;
+  }
+  resume() {
+    if (this.playing && this.el && this.el.bar && !this.locked) {
+      this.startTimer(this.pausedLeft || 30000);
+    }
+  }
+}
+
+/* ================= 生成分享图 ================= */
+const FONT_CN = '"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif';
+const FONT_EMOJI = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+
+function wrapLines(ctx, text, maxW, maxLines) {
+  const all = [];
+  let line = '';
+  for (const ch of String(text)) {
+    const test = line + ch;
+    if (ctx.measureText(test).width > maxW && line) { all.push(line); line = ch; }
+    else line = test;
+  }
+  if (line) all.push(line);
+  if (all.length <= maxLines) return all;
+  const out = all.slice(0, maxLines);
+  let last = out[maxLines - 1];
+  while (ctx.measureText(last + '…').width > maxW && last.length > 1) last = last.slice(0, -1);
+  out[maxLines - 1] = last + '…';
+  return out;
+}
+
+function saveReport(d) {
+  const W = 750, H = 1090, S = 2;
+  const cv = document.createElement('canvas');
+  cv.width = W * S; cv.height = H * S;
+  const c = cv.getContext('2d');
+  c.scale(S, S);
+  c.textBaseline = 'middle';
+
+  /* 背景 */
+  const bg = c.createLinearGradient(0, 0, W * .3, H);
+  bg.addColorStop(0, '#0b241a');
+  bg.addColorStop(.45, '#061410');
+  bg.addColorStop(1, '#030a07');
+  c.fillStyle = bg; c.fillRect(0, 0, W, H);
+
+  const glow = (x, y, r, col) => {
+    const g = c.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  };
+  glow(640, 110, 360, 'rgba(94,242,163,.22)');
+  glow(90, 950, 330, 'rgba(56,214,255,.14)');
+
+  /* 浮尘：只在顶部和底部的留白里飘，绝不压到正文 */
+  for (let i = 0; i < 30; i++) {
+    const x = Math.random() * W;
+    const y = Math.random() < .5 ? Math.random() * 130 : H - 60 - Math.random() * 90;
+    c.globalAlpha = .07 + Math.random() * .2;
+    c.fillStyle = i % 3 ? 'rgba(94,242,163,.9)' : 'rgba(56,214,255,.9)';
+    c.beginPath();
+    c.arc(x, y, Math.random() * 1.6 + .5, 0, Math.PI * 2);
+    c.fill();
+  }
+  c.globalAlpha = 1;
+
+  /* 顶部品牌 */
+  c.fillStyle = '#5ef2a3';
+  c.shadowColor = 'rgba(94,242,163,.9)'; c.shadowBlur = 14;
+  c.beginPath(); c.arc(62, 68, 7, 0, Math.PI * 2); c.fill();
+  c.shadowBlur = 0;
+
+  c.textAlign = 'left';
+  c.fillStyle = '#eafff4';
+  c.font = 'bold 27px ' + FONT_CN;
+  c.fillText('绿茶大师', 84, 69);
+
+  c.textAlign = 'right';
+  c.fillStyle = '#6f8b7e';
+  c.font = '19px ' + FONT_CN;
+  c.fillText('高情商绿茶话术挑战', W - 56, 69);
+
+  c.strokeStyle = 'rgba(94,242,163,.14)';
+  c.lineWidth = 1;
+  c.beginPath(); c.moveTo(56, 116); c.lineTo(W - 56, 116); c.stroke();
+
+  /* 徽章 */
+  const cx = W / 2, cy = 288, R = 98;
+  const rg = c.createRadialGradient(cx - 30, cy - 34, 8, cx, cy, R);
+  rg.addColorStop(0, 'rgba(94,242,163,.30)');
+  rg.addColorStop(.6, 'rgba(56,214,255,.10)');
+  rg.addColorStop(1, 'rgba(6,20,16,.05)');
+  c.fillStyle = rg;
+  c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = 'rgba(94,242,163,.45)'; c.lineWidth = 1.5;
+  c.shadowColor = 'rgba(94,242,163,.6)'; c.shadowBlur = 32;
+  c.stroke();
+  c.shadowBlur = 0;
+
+  c.textAlign = 'center';
+  c.font = '86px ' + FONT_EMOJI;
+  c.fillText(d.rank.emoji, cx, cy + 6);
+
+  /* 段位 */
+  const tg = c.createLinearGradient(cx - 170, 0, cx + 170, 0);
+  tg.addColorStop(0, '#a6ffd0');
+  tg.addColorStop(.55, '#5ef2a3');
+  tg.addColorStop(1, '#38d6ff');
+  c.fillStyle = tg;
+  c.font = 'bold 52px ' + FONT_CN;
+  c.fillText(d.rank.name, cx, 452);
+
+  /* 评语 */
+  c.fillStyle = '#a9c2b4';
+  c.font = '19px ' + FONT_CN;
+  const lines = wrapLines(c, d.rank.desc, 570, 3);
+  lines.forEach((ln, i) => c.fillText(ln, cx, 512 + i * 33));
+
+  /* 分数 */
+  const yScore = 600 + (lines.length - 1) * 30;
+  c.shadowColor = 'rgba(94,242,163,.7)'; c.shadowBlur = 24;
+  c.fillStyle = '#7bffba';
+  c.font = 'bold 78px ' + FONT_CN;
+  c.fillText(String(d.score), cx, yScore);
+  c.shadowBlur = 0;
+  c.fillStyle = '#6f8b7e';
+  c.font = '17px ' + FONT_CN;
+  c.fillText('茶 气 值', cx, yScore + 50);
+
+  /* 三栏统计 */
+  const sy = 806;
+  c.strokeStyle = 'rgba(255,255,255,.08)';
+  c.beginPath(); c.moveTo(76, sy - 54); c.lineTo(W - 76, sy - 54); c.stroke();
+  [
+    [Math.round(d.rights / d.total * 100) + '%', '正确率'],
+    [d.rights + '/' + d.total, '命中'],
+    [String(d.maxCombo), '最高连击']
+  ].forEach((s, i) => {
+    const x = W / 3 * i + W / 6;
+    c.fillStyle = '#eafff4';
+    c.font = 'bold 36px ' + FONT_CN;
+    c.fillText(s[0], x, sy);
+    c.fillStyle = '#6f8b7e';
+    c.font = '16px ' + FONT_CN;
+    c.fillText(s[1], x, sy + 34);
+    if (i < 2) {
+      c.strokeStyle = 'rgba(255,255,255,.07)';
+      c.beginPath(); c.moveTo(W / 3 * (i + 1), sy - 26); c.lineTo(W / 3 * (i + 1), sy + 42); c.stroke();
+    }
+  });
+
+  /* 页脚 */
+  c.strokeStyle = 'rgba(94,242,163,.12)';
+  c.beginPath(); c.moveTo(56, 934); c.lineTo(W - 56, 934); c.stroke();
+
+  c.fillStyle = '#9dbfae';
+  c.font = '20px ' + FONT_CN;
+  c.fillText('「在吗」我能翻译出八个意思，你敢接吗？', cx, 992);
+
+  c.fillStyle = '#4d6b5c';
+  c.font = '16px ' + FONT_CN;
+  c.fillText('绿茶大师 · 413 句话术挑战 · 纯属玩梗', cx, 1036);
+
+  window.__reportCanvas = cv;
+
+  cv.toBlob(b => {
+    if (!b) { toast('生成失败，换个浏览器试试'); return; }
+    const url = URL.createObjectURL(b);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '绿茶大师-' + d.rank.name + '.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('图片已生成，去看看下载目录');
+  }, 'image/png');
+}
+
+/* ================= 极限 60 秒 ================= */
+class BlitzPlay {
+  constructor(root) {
+    this.root = root;
+    this.render();
+  }
+  render() {
+    const best = store.get('cy_blitz', 0);
+    this.root.innerHTML = `
+      <div class="card" style="text-align:center;padding:26px 18px">
+        <div style="font-size:42px;filter:drop-shadow(0 0 20px rgba(255,111,165,.6))">⚡</div>
+        <h3 style="margin-top:12px;font-size:17px;letter-spacing:2px">60 秒，看你能接几句</h3>
+        <p style="font-size:12.5px;color:var(--dim);line-height:1.9;margin-top:9px">
+          答对 <b style="color:var(--neon)">+1.5s</b>　答错 <b style="color:var(--pink)">-3s</b><br>
+          连击越高，单题分越高
+        </p>
+        <div class="meta-grid" style="margin-top:16px">
+          <div class="meta" style="grid-column:span 3"><b>${best}</b><span>历史最高分</span></div>
+        </div>
+        <button class="btn pink" style="margin-top:18px">开始冲刺</button>
+      </div>`;
+    this.root.querySelector('.btn').onclick = () => this.start();
+  }
+  start() {
+    this.root.innerHTML = `
+      <div class="card">
+        <div class="hud">
+          <span class="idx" data-r="idx">连击 ×0</span>
+          <span class="sc" data-r="sc">0</span>
+        </div>
+        <div class="blitz-top">
+          <div class="ring">
+            <svg width="64" height="64">
+              <circle cx="32" cy="32" r="27" stroke="rgba(255,255,255,.09)" stroke-width="4" fill="none"></circle>
+              <circle data-r="ring" cx="32" cy="32" r="27" stroke="#5ef2a3" stroke-width="4" fill="none"
+                stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="0"
+                style="transition:stroke .3s;filter:drop-shadow(0 0 6px rgba(94,242,163,.9))"></circle>
+            </svg>
+            <div class="num" data-r="time">60</div>
+          </div>
+          <div class="blitz-stat">
+            <b data-r="right">0</b><span>答对</span>
+          </div>
+          <div class="blitz-stat">
+            <b data-r="wrong">0</b><span>答错</span>
+          </div>
+          <div class="blitz-stat" style="margin-left:auto;text-align:right">
+            <b data-r="combo" style="color:var(--gold)">×1</b><span>连击</span>
+          </div>
+        </div>
+        <div class="qwrap" style="margin-top:10px">
+          <div class="qtext" data-r="qt">—</div>
+          <button class="spk" data-r="spk">🔊</button>
+        </div>
+        <div class="ask" data-r="ask"></div>
+        <div class="opts" data-r="opts"></div>
+      </div>`;
+    this.el = {};
+    this.root.querySelectorAll('[data-r]').forEach(n => this.el[n.dataset.r] = n);
+    this.el.spk.onclick = () => { const q = this.q; if (q) Voice.speak(q.q); };
+    this.el.sc.textContent = '';
+    this.time = 60; this.score = 0; this.combo = 1; this.right = 0; this.wrong = 0;
+    this.running = true;
+    this.last = performance.now();
+    this.loop();
+    this.nextQ();
+  }
+  loop() {
+    if (!this.running) return;
+    const now = performance.now();
+    const dt = (now - this.last) / 1000;
+    this.last = now;
+    this.time = Math.max(0, this.time - dt);
+    this.paintTime();
+    if (this.time <= 0) { this.over(); return; }
+    this.raf = requestAnimationFrame(() => this.loop());
+  }
+  paintTime() {
+    const pct = this.time / 60;
+    this.el.time.textContent = Math.ceil(this.time);
+    const C = 169.6;
+    this.el.ring.style.strokeDashoffset = String(C * (1 - pct));
+    const col = this.time < 10 ? '#ff6fa5' : (this.time < 25 ? '#ffd166' : '#5ef2a3');
+    this.el.ring.style.stroke = col;
+    this.el.time.style.color = col;
+  }
+  nextQ() {
+    this.locked = false;
+    this.q = makeQuestion(Math.random() < .5 ? 'A' : 'B');
+    const q = this.q;
+    this.el.qt.textContent = '「' + q.q + '」';
+    this.el.ask.innerHTML = q.kind === 'A' ? '翻成<b>最茶</b>的那一版：' : '属于<b>哪一派</b>？';
+    this.el.opts.innerHTML = '';
+    q.opts.forEach(o => {
+      const b = document.createElement('div');
+      b.className = 'opt';
+      b.tabIndex = 0;
+      b.innerHTML = '<span class="txt"></span>';
+      b.querySelector('.txt').textContent = o.t;
+      b.dataset.ok = o.ok ? '1' : '0';
+      b.onclick = () => this.pick(b, o);
+      this.el.opts.appendChild(b);
+    });
+    if (Voice.on) Voice.speak(q.q);
+  }
+  pick(btn, opt) {
+    if (this.locked || !this.running) return;
+    this.locked = true;
+    Voice.stop();
+    const ok = !!opt.ok;
+    const q = this.q;
+    this.el.opts.querySelectorAll('.opt').forEach(b => {
+      b.classList.add('locked');
+      if (b.dataset.ok === '1') b.classList.add('correct');
+      else b.classList.add('dim');
+    });
+    if (!ok && btn) btn.classList.add('wrong');
+
+    if (ok) {
+      this.right++;
+      this.combo = Math.min(this.combo + .5, 6);
+      const gain = Math.round(100 * this.combo);
+      this.score += gain;
+      this.time = Math.min(99, this.time + 1.5);
+      burst(btn, 18);
+      this.el.sc.style.color = '#5ef2a3';
+      this.el.sc.textContent = '+' + gain;
+    } else {
+      this.wrong++;
+      this.combo = 1;
+      this.time = Math.max(0, this.time - 3);
+      this.el.sc.style.color = '#ff6fa5';
+      this.el.sc.textContent = '-3s';
+    }
+    this.el.right.textContent = this.right;
+    this.el.wrong.textContent = this.wrong;
+    this.el.combo.textContent = '×' + this.combo.toFixed(1).replace('.0', '');
+    this.el.idx.textContent = '总分 ' + this.score;
+    this.paintTime();
+    setTimeout(() => {
+      if (!this.running) return;
+      this.el.sc.style.color = 'var(--neon)';
+      this.nextQ();
+    }, 520);
+  }
+  over() {
+    this.running = false;
+    cancelAnimationFrame(this.raf);
+    Voice.stop();
+    const best = Math.max(store.get('cy_blitz', 0), this.score);
+    store.set('cy_blitz', best);
+    const acc = this.right + this.wrong ? Math.round(this.right / (this.right + this.wrong) * 100) : 0;
+    this.root.innerHTML = `
+      <div class="card">
+        <div class="res">
+          <div class="badge" style="background:radial-gradient(circle at 32% 26%,rgba(255,111,165,.3),transparent 62%);border-color:rgba(255,111,165,.4);box-shadow:0 0 40px -6px rgba(255,111,165,.6)">⚡</div>
+          <h2 style="color:var(--pink)">时间到</h2>
+          <div class="bignum" style="color:var(--pink);text-shadow:0 0 30px rgba(255,111,165,.6)">${this.score}<small>总分</small></div>
+          <div class="meta-grid" style="margin-top:14px">
+            <div class="meta"><b>${this.right}</b><span>答对</span></div>
+            <div class="meta"><b>${this.wrong}</b><span>答错</span></div>
+            <div class="meta"><b>${acc}%</b><span>命中率</span></div>
+          </div>
+          <p class="desc" style="margin-top:12px">历史最高 ${best} 分${this.score >= best && this.score > 0 ? '　🎉 新纪录' : ''}</p>
+        </div>
+        <button class="btn pink" data-r="again" style="margin-top:18px">再来一次</button>
+        <button class="btn ghost" data-r="back" style="margin-top:10px">回到首页</button>
+      </div>`;
+    this.root.querySelector('[data-r=again]').onclick = () => this.start();
+    this.root.querySelector('[data-r=back]').onclick = () => switchTab('play');
+  }
+  pause() {
+    this.running = false;
+    cancelAnimationFrame(this.raf);
+    Voice.stop();
+    if (this.el && this.el.time) this.render();
+  }
+}
+
+/* 粒子爆发 */
+function burst(anchor, count) {
+  if (!anchor || !anchor.getBoundingClientRect) return;
+  const r = anchor.getBoundingClientRect();
+  const cx = r.left + r.width / 2, cy = r.top + Math.min(r.height / 2, 40);
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('i');
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 40 + Math.random() * 110;
+    p.style.cssText = `position:fixed;left:${cx}px;top:${cy}px;width:${3 + Math.random() * 4}px;height:${3 + Math.random() * 4}px;
+      border-radius:50%;pointer-events:none;z-index:40;
+      background:${Math.random() > .5 ? '#5ef2a3' : '#38d6ff'};
+      box-shadow:0 0 10px currentColor;color:#5ef2a3;
+      transition:transform .8s cubic-bezier(.2,.7,.3,1),opacity .8s`;
+    document.body.appendChild(p);
+    requestAnimationFrame(() => {
+      p.style.transform = `translate(${Math.cos(ang) * dist}px,${Math.sin(ang) * dist}px) scale(.2)`;
+      p.style.opacity = '0';
+    });
+    setTimeout(() => p.remove(), 900);
+  }
+}
+
+/* ================= 复制 ================= */
+function copy(text) {
+  const done = () => toast('已复制到剪贴板');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallback());
+  } else fallback();
+  function fallback() {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('复制失败'); }
+    ta.remove();
+  }
+}
+
+/* ================= 话术库 ================= */
+const CAT_NAME = { act: '撒娇', jealous: '吃醋', weak: '示弱', flirt: '直球', praise: '捧场', misc: '其他' };
+const CAT_COLOR = { act: '#5ef2a3', jealous: '#ff6fa5', weak: '#38d6ff', flirt: '#ffd166', praise: '#ffd166', misc: '#7d9a8c' };
+const Lib = {
+  filter: 'all',
+  q: '',
+  shown: 40,
+  favs: new Set(store.get('cy_favs', [])),
+  init() {
+    this.list = $('#lib-list');
+    this.cnt = $('#lib-cnt');
+    this.moreBtn = $('#lib-more');
+    $('#lib-q').addEventListener('input', e => {
+      this.q = e.target.value.trim();
+      this.shown = 40;
+      this.render();
+    });
+    $('#lib-filters').addEventListener('click', e => {
+      const b = e.target.closest('.fbtn');
+      if (!b) return;
+      this.filter = b.dataset.c;
+      $$('#lib-filters .fbtn').forEach(x => x.classList.toggle('on', x === b));
+      this.shown = 40;
+      this.render();
+    });
+    this.moreBtn.onclick = () => { this.shown += 60; this.render(); };
+    this.list.addEventListener('click', e => {
+      const card = e.target.closest('.pcard');
+      if (!card) return;
+      const id = Number(card.dataset.id);
+      const item = DATA.find(d => d.i === id);
+      if (!item) return;
+      const playBtn = e.target.closest('[data-act=play]');
+      const favBtn = e.target.closest('[data-act=fav]');
+      if (favBtn) {
+        if (this.favs.has(id)) this.favs.delete(id); else this.favs.add(id);
+        store.set('cy_favs', Array.from(this.favs));
+        this.render();
+        return;
+      }
+      if (playBtn || e.target.closest('.ptxt')) {
+        this.speak(item.t, card);
+      }
+    });
+    $('#lib-random').onclick = () => this.random();
+    this.render();
+  },
+  random() {
+    const pool = DATA.filter(d => this.match(d));
+    if (!pool.length) { toast('这个筛选下没句子'); return; }
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const all = DATA.filter(d => this.match(d));
+    const idx = all.findIndex(d => d.i === pick.i);
+    if (idx >= this.shown) { this.shown = idx + 6; this.render(); }
+    const card = this.list.querySelector('.pcard[data-id="' + pick.i + '"]');
+    if (card) {
+      card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      card.style.borderColor = '#ffd166';
+      setTimeout(() => card.style.borderColor = '', 1500);
+      this.speak(pick.t, card);
+    }
+  },
+  speak(text, card) {
+    if (!Voice.on) { toast('先把夹子音打开'); return; }
+    $$('.pcard.speaking').forEach(c => c.classList.remove('speaking'));
+    if (card) card.classList.add('speaking');
+    Voice.speak(text, { done: () => card && card.classList.remove('speaking') });
+    if (card) setTimeout(() => card.classList.remove('speaking'), 9000);
+  },
+  match(d) {
+    if (this.filter === 'fav') {
+      if (!this.favs.has(d.i)) return false;
+    } else if (this.filter !== 'all' && d.c !== this.filter) return false;
+    if (this.q && d.t.indexOf(this.q) === -1) return false;
+    return true;
+  },
+  render() {
+    const arr = DATA.filter(d => this.match(d));
+    const slice = arr.slice(0, this.shown);
+    this.cnt.textContent = arr.length;
+    this.list.innerHTML = slice.map(d => `
+      <div class="pcard" data-id="${d.i}">
+        <div class="top-row">
+          <span class="pidx">NO.${pad2(d.i)}</span>
+          <span style="font-size:10px;color:${CAT_COLOR[d.c]};border:1px solid ${CAT_COLOR[d.c]}44;padding:2px 8px;border-radius:99px;letter-spacing:1px">${CAT_NAME[d.c]}</span>
+          ${this.favs.has(d.i) ? '<span class="pidx" style="color:var(--pink)">♥</span>' : ''}
+        </div>
+        <p class="ptxt">${esc(d.t)}</p>
+        <div class="prow">
+          <button class="mini" data-act="play">🔊 夹子音</button>
+          <button class="mini fav ${this.favs.has(d.i) ? 'on' : ''}" data-act="fav">${this.favs.has(d.i) ? '♥ 已收藏' : '♡ 收藏'}</button>
+        </div>
+      </div>`).join('');
+    $('#lib-empty').style.display = arr.length ? 'none' : 'block';
+    this.moreBtn.style.display = arr.length > this.shown ? 'block' : 'none';
+  }
+};
+
+/* ================= 翻译机 ================= */
+/* 按原话类型分组，避免答非所问 */
+const RECIPES = {
+  soft: {
+    ask: ['{X}呀～人家等得花都谢了嘛', '{X}嘛～就回我一句好不好', '哥哥～{X}，我手机都要看穿了'],
+    req: ['{X}呀～就这一次嘛', '哥哥～{X}，拜托拜托～', '{X}嘛，人家保证乖乖的'],
+    mood: ['{X}呀～要哥哥抱抱才能好', '{X}嘛，人家现在只想赖着你', '{X}～你快来哄哄我嘛'],
+    refuse: ['{X}嘛～人家真的不想动', '{X}呀，就这一次让我偷个懒嘛', '{X}～你帮我一下下嘛'],
+    other: ['{X}呀～你说是不是嘛', '{X}，好不好呀～', '{X}嘛～人家就想听你说话']
+  },
+  weak: {
+    ask: ['{X}…是不是我哪里惹你不高兴了', '{X}，我知道你忙，我不催了，就是有点难过', '{X}，是不是我又烦到你了'],
+    req: ['{X}，要是为难就算了，我不会怪你的', '{X}…我知道我不该开口的', '{X}，我是不是又给你添麻烦了'],
+    mood: ['{X}，我没事的，你不用管我', '{X}…我是不是太矫情了', '{X}，你别担心我，我自己待一会就好'],
+    refuse: ['{X}，对不起，是我不够好', '{X}…都怪我，这点事都做不好', '{X}，你别生气好不好，我下次一定'],
+    other: ['{X}，都怪我，你别往心里去', '{X}…我是不是说错话了', '{X}，你别生我的气好不好']
+  },
+  sass: {
+    ask: ['{X}，是有人枕着你胳膊吗', '{X}，哥哥的鱼塘今天满员了？', '{X}，我都快在垃圾堆里找不着自己了'],
+    req: ['{X}，哥哥不会连这点小事都不肯吧', '{X}？还是说这也要请示', '{X}，别人家的哥哥都会答应的'],
+    mood: ['{X}，反正你也不会心疼', '{X}，你忙你的，我算什么呀', '{X}，这天气都比你暖'],
+    refuse: ['{X}，反正我说话也不算数', '{X}，你开心就好，我没关系的', '{X}，倒显得我斤斤计较了'],
+    other: ['{X}，倒是显得我多余了', '{X}，毕竟我什么都不算', '{X}，你开心就好，我没关系的']
+  },
+  direct: {
+    ask: ['{X}。现在，立刻，回我', '{X}，我要的不是解释，是你', '{X}，别让我等，我会想多'],
+    req: ['{X}。不答应我就赖着不走', '{X}，我这是在通知你，不是商量', '{X}，你要是不答应，我就一直看着你'],
+    mood: ['{X}，现在就要你出现', '{X}，我不管，你要负责', '{X}，过来，抱我'],
+    refuse: ['{X}。我就是不想，你能拿我怎样', '{X}，不干，除非你哄我', '{X}，我偏不，除非你亲我一下'],
+    other: ['{X}，因为我想你了，不行吗', '{X}，我就要你，别的不要', '{X}，这就是我的态度']
+  }
+};
+function detectType(s) {
+  if (/还不|怎么|为什么|几点|在哪|干嘛|吗[？?]?$|[？?]/.test(s)) return 'ask';
+  if (/帮我|给我|陪我|带我去|买|借|能不能|可以|做一下|收拾|接我/.test(s)) return 'req';
+  if (/累|烦|难过|生气|不开心|委屈|想哭|饿|困|难受|冷|疼/.test(s)) return 'mood';
+  if (/不想|不要|不去|不做|懒得|别/.test(s)) return 'refuse';
+  return 'other';
+}
+const LAB_SAMPLES = ['你怎么还不回我消息', '我今天好累', '我不想洗碗', '你陪我聊会天', '别生气了', '我想见你', '你怎么又在打游戏', '我好饿'];
+
+const Lab = {
+  style: 'mix',
+  last: [],
+  init() {
+    $('#lab-styles').addEventListener('click', e => {
+      const b = e.target.closest('.fbtn');
+      if (!b) return;
+      this.style = b.dataset.s;
+      $$('#lab-styles .fbtn').forEach(x => x.classList.toggle('on', x === b));
+    });
+    $('#lab-go').onclick = () => this.go();
+    $('#lab-in').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) this.go();
+    });
+    $('#lab-samples').innerHTML = LAB_SAMPLES.map(s =>
+      `<button class="fbtn" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+    $('#lab-samples').addEventListener('click', e => {
+      const b = e.target.closest('.fbtn');
+      if (!b) return;
+      $('#lab-in').value = b.dataset.s;
+      this.go();
+    });
+    this.out = $('#lab-out');
+  },
+  go() {
+    const raw = $('#lab-in').value.trim();
+    if (!raw) { toast('先写一句原话'); $('#lab-in').focus(); return; }
+    const X = raw.replace(/[。.!！?？，,]+$/, '');
+    const type = detectType(raw);
+    let picks;
+    if (this.style === 'mix') {
+      picks = shuffle(Object.keys(RECIPES)).slice(0, 3)
+        .map(k => ({ k, t: shuffle(RECIPES[k][type])[0] }));
+    } else {
+      picks = shuffle(RECIPES[this.style][type]).slice(0, 3).map(t => ({ k: this.style, t }));
+    }
+    const label = { soft: '撒娇', weak: '示弱', sass: '阴阳', direct: '直球' };
+    this.last = picks.map(p => p.t.replace(/\{X\}/g, X));
+    this.out.innerHTML = `
+      <div style="margin-top:16px">
+        <div style="font-size:10.5px;letter-spacing:2px;color:var(--dim2);margin-bottom:8px">原话 · ${esc(raw)} → 茶化三连</div>
+        ${picks.map((p, i) => `
+          <div class="out-card">
+            <div class="lbl">${label[p.k] || '随机'}版</div>
+            <div class="txt">${esc(p.t.replace(/\{X\}/g, X))}</div>
+            <div class="acts">
+              <button class="mini" data-i="${i}" data-act="say">🔊 夹一遍</button>
+              <button class="mini" data-i="${i}" data-act="cp">复制</button>
+            </div>
+          </div>`).join('')}
+        <button class="btn ghost" id="lab-again" style="margin-top:12px">换一批 →</button>
+      </div>`;
+    this.out.querySelectorAll('[data-act]').forEach(b => {
+      b.onclick = () => {
+        const t = this.last[Number(b.dataset.i)];
+        if (b.dataset.act === 'say') {
+          if (!Voice.on) { toast('先把夹子音打开'); return; }
+          b.classList.add('speaking');
+          Voice.speak(t, { done: () => b.classList.remove('speaking') });
+          setTimeout(() => b.classList.remove('speaking'), 9000);
+        } else copy(t);
+      };
+    });
+    $('#lab-again').onclick = () => this.go();
+  }
+};
+
+/* ================= Tab 切换 ================= */
+let classic, blitz, currentTab = 'play';
+function moveInd() {
+  const btn = document.querySelector('#tabs button.on');
+  const ind = $('#tab-ind');
+  if (!btn || !ind) return;
+  if (!btn.offsetWidth) { setTimeout(moveInd, 120); return; }
+  const w = btn.offsetWidth * .78;
+  ind.style.width = w + 'px';
+  ind.style.transform = `translateX(${btn.offsetLeft + (btn.offsetWidth - w) / 2}px)`;
+}
+function switchTab(name) {
+  if (currentTab === name) return;
+  Voice.stop();
+  if (currentTab === 'play' && classic) classic.pause();
+  if (currentTab === 'blitz' && blitz) blitz.pause();
+  currentTab = name;
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === name));
+  moveInd();
+  const fab = $('#lib-random');
+  if (fab) fab.classList.toggle('on', name === 'lib');
+  if (name === 'play' && classic) classic.resume();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ================= 初始化 ================= */
+Voice.init();
+buildSheet();
+syncSoundBtn();
+
+classic = new ClassicPlay($('#play-classic'));
+blitz = new BlitzPlay($('#play-blitz'));
+Lib.init();
+Lab.init();
+
+const bs = $('#best-score');
+if (bs) bs.textContent = store.get('cy_best', 0);
+
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-t]');
+  if (b) switchTab(b.dataset.t);
+});
+$('#btn-sound').onclick = openSheet;
+$('#mask').onclick = closeSheet;
+$('#btn-test').onclick = () => {
+  if (!Voice.on) { Voice.on = true; Voice.save(); buildSheet(); syncSoundBtn(); }
+  Voice.speak('哥哥～你在忙吗，人家等你好久啦');
+};
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeSheet();
+  if (currentTab !== 'play' || !classic) return;
+  const t = e.target;
+  const onControl = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || (t.classList && t.classList.contains('opt')));
+  if ((e.key === 'Enter' || e.key === ' ') && !onControl && classic.locked && classic.el && classic.el.next && classic.el.next.style.display !== 'none') {
+    e.preventDefault(); classic.next();
+  }
+  if (/^[1-4]$/.test(e.key) && classic.el && !classic.locked) {
+    const b = classic.el.opts.querySelectorAll('.opt')[Number(e.key) - 1];
+    if (b) b.click();
+  }
+});
+
+addEventListener('resize', () => setTimeout(moveInd, 80));
+setTimeout(moveInd, 60);
+
+</script>
+</body>
+</html>
