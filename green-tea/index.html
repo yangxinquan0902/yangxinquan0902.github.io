@@ -122,7 +122,8 @@
 
   /* ---------- 首页 Hero ---------- */
   .hero{text-align:center;padding:18px 0 22px;transition:.3s}
-  #v-play.playing.on{display:flex;flex-direction:column;justify-content:center}
+  /* 游戏态禁用入场动画：避免 transform 形成包含块，导致底部“继续”按钮的 fixed 相对视口失效 */
+  #v-play.playing.on{display:flex;flex-direction:column;justify-content:center;animation:none}
   #v-play.playing .hero{display:none}
   #v-play.playing .card{min-height:440px}
   #v-play.playing .disclaimer{display:none}
@@ -204,7 +205,7 @@
   .fb.on{display:block;animation:in .3s}
   /* 解析区与「继续」按钮拉开距离，避免挤在一起 */
   .btn[data-r="next"]{margin-top:16px}
-  .fb.on + .btn[data-r="next"]{margin-top:26px}
+  .card + .btn[data-r="next"]{margin-top:26px}
   .fb-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;margin-bottom:8px;letter-spacing:.5px}
   .fb-h.good{color:var(--neon);text-shadow:0 0 16px rgba(94,242,163,.6)}
   .fb-h.bad{color:var(--pink);text-shadow:0 0 16px rgba(255,111,165,.5)}
@@ -410,6 +411,16 @@
   }
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
+  /* 移动端：答题反馈后的「继续」固定在底部 Tab 上方，免滚动 */
+  @media (max-width:760px){
+    .btn[data-r="next"]{
+      position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));
+      transform:translateX(-50%);width:calc(100% - 30px);max-width:730px;z-index:9;
+      box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 16px 36px -10px rgba(94,242,163,.95),0 8px 24px rgba(0,0,0,.6)
+    }
+    .btn[data-r="next"]:active{transform:translateX(-50%) translateY(2px) scale(.995)}
+    #v-play.playing{padding-bottom:150px}
+  }
   @media (max-width:420px){
     .hero h1{font-size:33px;letter-spacing:4px}
     .qtext{font-size:19px}
@@ -928,8 +939,8 @@ class ClassicPlay {
           <div class="fb-b" data-r="fbb"></div>
           <div class="fb-a"><button class="mini" data-r="fbspk">🔊 夹一遍正解</button></div>
         </div>
-        <button class="btn" data-r="next" style="display:none">继续 →</button>
-      </div>`;
+      </div>
+      <button class="btn" data-r="next" style="display:none">继续 →</button>`;
     this.el = {};
     this.root.querySelectorAll('[data-r]').forEach(n => this.el[n.dataset.r] = n);
     this.el.spk.onclick = () => this.speakCurrent();
