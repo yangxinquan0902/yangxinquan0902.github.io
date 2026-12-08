@@ -55,6 +55,7 @@ body::before{
   text-shadow:0 2px 0 rgba(24,12,45,.55);
   box-shadow:0 10px 28px rgba(0,0,0,.32);
   transition:background .3s;
+  text-wrap:balance;text-align:center;
 }
 .title-block p{
   margin:0;color:var(--neon2);font-size:1.02rem;font-weight:700;letter-spacing:2px;
@@ -336,7 +337,7 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
 .rewardCard button:hover{filter:brightness(1.08)}
 @media(max-width:920px){
   main{grid-template-columns:1fr}
-  .header{flex-direction:column;align-items:flex-start}
+  .header{flex-direction:column;align-items:center}
   .stage{min-height:520px}
   .currentPrize{font-size:1.7rem;min-height:6.6rem;padding:8px 0;margin-bottom:10px;letter-spacing:0}
 }
@@ -719,7 +720,7 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     if(state.stopMode === 'manual'){
       // 手动停止：匀速一直转，不再自动减速；再次点击才开奖
       state.cruising = true;
-      state.cruiseSpeed = .08 + power*.10;   // 每帧弧度，匀速
+      state.cruiseSpeed = -(.08 + power*.10);   // 逆时针匀速：指针按 1,2,3,4 正向经过
       state.cruisePrize = prize;
       state.cruiseIdx = idx;
       state.cruiseFinalMod = finalMod;
@@ -727,7 +728,8 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
       state.spinning = true;
     }else{
       // 自动停止：松手后减速到预设落点（原逻辑）
-      const target = TAU*6 + power*TAU*4 + finalMod;
+      // 逆时针转动：目标角度取负方向多圈，落点与 finalMod 同余
+      const target = finalMod - (TAU*6 + power*TAU*4);
       const start = state.rotation, dur = 4200 + power*1200;
       state.spin = {start, target, t0:performance.now(), dur, prize, idx};
       state.spinning = true;
@@ -742,8 +744,9 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     if(!state.cruising) return;
     const cur = state.rotation;
     const finalMod = state.cruiseFinalMod;
-    const turns = Math.max(1, Math.ceil((cur + TAU - finalMod)/TAU));
-    const target = finalMod + TAU*turns;
+    // 逆时针继续转：取比当前角度小的、与 finalMod 同余的目标
+    const turns = Math.max(1, Math.floor((finalMod - cur)/TAU) + 1);
+    const target = finalMod - TAU*turns;
     state.spin = {
       start: cur, target, t0: performance.now(), dur: 2000,
       prize: state.cruisePrize, idx: state.cruiseIdx
@@ -753,7 +756,7 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
   }
   function finishSpin(){
     const s = state.spin;
-    state.rotation = s.target % TAU;
+    state.rotation = ((s.target % TAU) + TAU) % TAU;
     state.spinning = false;
     const p = s.prize;
     state.spins++;
