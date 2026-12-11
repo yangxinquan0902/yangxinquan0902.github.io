@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>电脑小特工 · CYBER CADET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07081a;
+  --cyan:#00f5ff;
+  --pink:#ff2bd6;
+  --gold:#ffd23f;
+  --green:#2bff88;
+  --purple:#9d4edd;
+  --red:#ff3b5c;
+  --card:rgba(255,255,255,.055);
+  --card-bd:rgba(255,255,255,.12);
+  --txt:#eaf6ff;
+  --muted:#8fa3c8;
+  --font-display:'Orbitron','Noto Sans SC',sans-serif;
+  --font-body:'Noto Sans SC',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{
+  background:radial-gradient(ellipse at 50% -20%,#1a1750 0%,var(--bg) 55%);
+  color:var(--txt);font-family:var(--font-body);
+  user-select:none;
+}
+canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(0,245,255,.10),transparent 65%);
+  transform:translate(-50%,-50%);transition:opacity .3s;opacity:0}
+.app{position:relative;z-index:2;height:100%;width:100%}
+
+/* ============ 通用 ============ */
+.hidden{display:none!important}
+.title-font{font-family:var(--font-display);letter-spacing:2px}
+.neon-cyan{color:var(--cyan);text-shadow:0 0 10px rgba(0,245,255,.8),0 0 28px rgba(0,245,255,.45)}
+.neon-pink{color:var(--pink);text-shadow:0 0 10px rgba(255,43,214,.8),0 0 28px rgba(255,43,214,.45)}
+button{font-family:var(--font-body);cursor:pointer;border:none;outline:none;color:inherit}
+
+/* ============ 屏幕切换 ============ */
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:24px;opacity:0;transform:scale(1.04);
+  pointer-events:none;transition:opacity .45s ease,transform .45s ease}
+.screen.active{opacity:1;transform:scale(1);pointer-events:auto}
+
+/* ============ 主菜单 ============ */
+.badge-top{position:absolute;top:22px;left:50%;transform:translateX(-50%);
+  display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted);letter-spacing:1px}
+.badge-top .dot{width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+.logo{text-align:center;margin-bottom:6px;animation:floatIn .8s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes floatIn{from{opacity:0;transform:translateY(-30px) scale(.9)}to{opacity:1;transform:none}}
+.logo .kicker{font-family:var(--font-display);font-size:13px;letter-spacing:8px;color:var(--cyan);
+  margin-bottom:8px;opacity:.85}
+.logo h1{font-family:var(--font-display);font-size:clamp(38px,7vw,74px);font-weight:900;line-height:1;
+  background:linear-gradient(92deg,var(--cyan),#7de3ff 35%,var(--pink) 75%,#ff8ae6);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(0,245,255,.35));animation:glowShift 4s ease-in-out infinite alternate}
+@keyframes glowShift{to{filter:drop-shadow(0 0 34px rgba(255,43,214,.45))}}
+.logo .sub{font-size:14px;color:var(--muted);margin-top:10px;letter-spacing:3px}
+
+.stats{margin:18px 0 4px;display:flex;gap:14px}
+.stat-pill{background:var(--card);border:1px solid var(--card-bd);border-radius:30px;
+  padding:9px 18px;display:flex;align-items:center;gap:8px;font-size:14px;
+  backdrop-filter:blur(12px)}
+.stat-pill b{font-family:var(--font-display);font-size:18px;color:var(--gold)}
+.star-ico{width:18px;height:18px;background:var(--gold);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  filter:drop-shadow(0 0 6px rgba(255,210,63,.7))}
+
+.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
+  width:min(760px,94vw);margin-top:22px;max-height:56vh}
+.game-card{position:relative;background:var(--card);border:1px solid var(--card-bd);
+  border-radius:20px;padding:22px 20px;overflow:hidden;cursor:pointer;
+  backdrop-filter:blur(14px);transition:transform .25s cubic-bezier(.2,.9,.3,1.2),border-color .25s,box-shadow .25s;
+  animation:cardIn .6s backwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.game-card:nth-child(1){animation-delay:.06s}.game-card:nth-child(2){animation-delay:.14s}
+.game-card:nth-child(3){animation-delay:.22s}.game-card:nth-child(4){animation-delay:.30s}
+.game-card:hover{border-color:var(--accent);filter:brightness(1.1);
+  box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 24px var(--accent-glow)}
+.game-card:active{transform:scale(.97)}
+.game-card .num{position:absolute;top:14px;right:16px;font-family:var(--font-display);
+  font-size:12px;color:var(--muted);opacity:.5}
+.game-card .icon{width:58px;height:58px;border-radius:16px;display:flex;align-items:center;
+  justify-content:center;font-size:30px;margin-bottom:12px;
+  background:var(--accent-glow);border:1px solid var(--accent);
+  box-shadow:inset 0 0 18px var(--accent-glow),0 0 18px var(--accent-glow)}
+.game-card h3{font-family:var(--font-display);font-size:18px;color:var(--accent);margin-bottom:6px}
+.game-card p{font-size:12.5px;line-height:1.6;color:var(--muted);min-height:40px}
+.game-card .stars{display:flex;gap:5px;margin-top:12px}
+.mini-star{width:14px;height:14px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  background:rgba(255,255,255,.14)}
+.mini-star.on{background:var(--gold);filter:drop-shadow(0 0 5px rgba(255,210,63,.6))}
+
+.hint{margin-top:18px;font-size:12px;color:var(--muted);opacity:.7;letter-spacing:1px}
+
+/* ============ 游戏屏 ============ */
+.hud{width:min(920px,96vw);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.btn-back{display:flex;align-items:center;gap:8px;padding:9px 17px 9px 9px;border-radius:50px;
+  background:linear-gradient(120deg,rgba(0,245,255,.20),rgba(0,245,255,.07));
+  border:1px solid rgba(0,245,255,.6);
+  font-family:var(--font-display);font-weight:700;font-size:13px;letter-spacing:.6px;
+  color:#a9f4ff;text-shadow:0 0 12px rgba(0,245,255,.65);
+  box-shadow:0 0 20px rgba(0,245,255,.28),inset 0 0 16px rgba(0,245,255,.1);
+  backdrop-filter:blur(10px);
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
+.btn-back .arw{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  font-size:9px;background:var(--cyan);color:#04121a;border:1px solid var(--cyan);
+  box-shadow:0 0 14px rgba(0,245,255,.7);transition:.2s;text-shadow:none}
+.btn-back:hover{background:linear-gradient(120deg,rgba(0,245,255,.34),rgba(0,245,255,.14));
+  border-color:var(--cyan);color:#fff;
+  box-shadow:0 0 32px rgba(0,245,255,.55),inset 0 0 20px rgba(0,245,255,.16)}
+.btn-back:hover .arw{background:#fff;box-shadow:0 0 20px var(--cyan)}
+.hud-stats{display:flex;align-items:stretch;gap:9px;flex:1;justify-content:flex-end}
+.hud-box{position:relative;min-width:90px;padding:7px 14px 8px;border-radius:12px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.022));
+  border:1px solid rgba(255,255,255,.085);backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 18px rgba(0,0,0,.25)}
+.hud-box::before{content:'';position:absolute;left:16px;right:16px;top:0;height:1.5px;
+  background:var(--hc,var(--cyan));opacity:.9;filter:drop-shadow(0 0 6px var(--hc))}
+.hud-box .lbl{font-family:var(--font-display);font-size:8.5px;letter-spacing:2px;color:#7f8cb0;margin-bottom:1px}
+.hud-box .val{font-family:var(--font-display),'Segoe UI',system-ui,sans-serif;
+  font-size:19px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}
+#hudScore{--hc:var(--cyan)}#comboWrap{--hc:var(--pink)}#hudTime{--hc:var(--gold)}
+#hudScore .val{color:#eafbff;text-shadow:0 0 14px rgba(0,245,255,.5)}
+#comboWrap .val{color:#ffe6fa;text-shadow:0 0 14px rgba(255,43,214,.45)}
+#hudTime .val{color:#fff7db;text-shadow:0 0 14px rgba(255,210,63,.5)}
+#comboWrap{position:relative}
+#comboBadge{position:absolute;top:-14px;right:-6px;background:var(--pink);color:#fff;
+  font-family:var(--font-display);font-size:12px;padding:2px 8px;border-radius:20px;
+  box-shadow:0 0 14px var(--pink);transform:scale(0);transition:transform .2s}
+#comboBadge.show{transform:scale(1)}
+
+.arena{position:relative;width:min(920px,96vw);height:min(560px,62vh);
+  background:linear-gradient(160deg,rgba(20,22,60,.55),rgba(10,8,30,.55));
+  border:1px solid var(--card-bd);border-radius:24px;overflow:hidden;
+  backdrop-filter:blur(8px);box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06)}
+.arena.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+.game-layer{position:absolute;inset:0}
+/* 倒计时 / 提示覆盖层 */
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;background:rgba(7,8,26,.82);backdrop-filter:blur(6px);z-index:20;
+  text-align:center;padding:24px}
+.count-num{font-family:var(--font-display);font-size:120px;font-weight:900;color:var(--cyan);
+  text-shadow:0 0 40px var(--cyan);animation:countPop .3s ease-out}
+@keyframes countPop{0%{transform:scale(2.2);opacity:0}40%{transform:scale(1);opacity:1}100%{transform:scale(.8);opacity:0}}
+.overlay h2{font-family:var(--font-display);font-size:30px;margin-bottom:10px}
+.overlay p{color:var(--muted);font-size:15px;line-height:1.8;max-width:460px}
+.overlay .big-btn{margin-top:24px}
+
+/* ============ 关卡任务简报（开始页） ============ */
+.overlay{background:radial-gradient(ellipse at 50% 42%,rgba(22,26,74,.86),rgba(5,6,20,.95) 72%)}
+.overlay::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(0,245,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,245,255,.055) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(circle at 50% 45%,#000 26%,transparent 76%);
+  mask-image:radial-gradient(circle at 50% 45%,#000 26%,transparent 76%)}
+.brief{position:relative;width:min(540px,94%);max-height:94%;overflow-y:auto;border-radius:20px;padding:30px 34px 26px;
+  scrollbar-width:none;-ms-overflow-style:none;
+  background:linear-gradient(165deg,rgba(26,30,78,.92),rgba(9,11,34,.94));
+  border:1px solid color-mix(in srgb,var(--bc) 42%,transparent);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 26px 70px rgba(0,0,0,.62),
+    0 0 70px color-mix(in srgb,var(--bc) 20%,transparent);
+  animation:briefIn .42s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes briefIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.brief::before{content:'';position:absolute;left:26px;right:26px;top:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--bc),transparent);
+  filter:drop-shadow(0 0 8px var(--bc))}
+.brief .cn{position:absolute;width:13px;height:13px;border:2px solid var(--bc);opacity:.7}
+.brief .cn.tl{left:11px;top:11px;border-right:0;border-bottom:0;border-radius:5px 0 0 0}
+.brief .cn.tr{right:11px;top:11px;border-left:0;border-bottom:0;border-radius:0 5px 0 0}
+.brief .cn.bl{left:11px;bottom:11px;border-right:0;border-top:0;border-radius:0 0 0 5px}
+.brief .cn.br{right:11px;bottom:11px;border-left:0;border-top:0;border-radius:0 0 5px 0}
+.brief-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.brief-tag{font-family:var(--font-display);font-size:10.5px;letter-spacing:4px;color:var(--bc);opacity:.85}
+.brief-live{display:flex;align-items:center;gap:6px;font-family:var(--font-display);
+  font-size:9.5px;letter-spacing:2px;color:#7d8bb3}
+.brief-live i{width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 9px var(--green);animation:livePulse 1.3s ease-in-out infinite}
+@keyframes livePulse{50%{opacity:.25;transform:scale(.65)}}
+.brief-icon{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+  font-size:38px;position:relative;
+  background:radial-gradient(circle,color-mix(in srgb,var(--bc) 26%,transparent),transparent 68%);
+  border:1px solid color-mix(in srgb,var(--bc) 48%,transparent);
+  box-shadow:0 0 30px color-mix(in srgb,var(--bc) 34%,transparent),
+    inset 0 0 22px color-mix(in srgb,var(--bc) 16%,transparent)}
+.brief-icon::after{content:'';position:absolute;inset:-9px;border-radius:50%;
+  border:1px dashed color-mix(in srgb,var(--bc) 34%,transparent);animation:briefSpin 16s linear infinite}
+@keyframes briefSpin{to{transform:rotate(360deg)}}
+.brief h2{font-family:var(--font-display);font-size:27px;letter-spacing:2px;margin:0 0 10px;color:#fff;
+  text-shadow:0 0 20px color-mix(in srgb,var(--bc) 65%,transparent)}
+.brief p{color:#b9c6e6;font-size:13.5px;line-height:1.85;margin:0 auto;max-width:416px}
+.brief-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 24px}
+.brief-meta div{padding:10px 4px;border-radius:11px;text-align:center;
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.075)}
+.brief-meta b{display:block;font-family:var(--font-display);font-size:16px;color:var(--bc);
+  text-shadow:0 0 12px color-mix(in srgb,var(--bc) 50%,transparent);margin-bottom:2px}
+.brief-meta span{font-size:10.5px;color:#8b98bd;letter-spacing:.5px}
+.brief-actions{display:flex;align-items:center;justify-content:center;gap:12px}
+.brief .big-btn{margin-top:0;padding:14px 34px;font-size:15px}
+.brief-ghost{background:rgba(255,255,255,.05);color:#cfd8f0;border:1px solid rgba(255,255,255,.14);
+  font-family:var(--font-display);font-size:12.5px;letter-spacing:1px;padding:14px 22px;
+  border-radius:50px;transition:background .2s,border-color .2s}
+.brief-ghost:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.3)}
+.brief-tip{margin-top:15px;font-size:10.5px;color:#5b6788;letter-spacing:1.5px}
+
+.big-btn{background:linear-gradient(120deg,var(--cyan),#38bdf8);color:#04121a;
+  font-family:var(--font-display);font-weight:700;font-size:16px;letter-spacing:1px;
+  padding:15px 38px;border-radius:50px;transition:.2s;
+  box-shadow:0 0 26px rgba(0,245,255,.45)}
+.big-btn:hover{box-shadow:0 0 40px rgba(0,245,255,.7);filter:brightness(1.12)}
+.big-btn:active{transform:scale(.96)}
+.big-btn.pink{background:linear-gradient(120deg,var(--pink),#ff7ae0);color:#1a0414;
+  box-shadow:0 0 26px rgba(255,43,214,.45)}
+
+/* 时间进度条 */
+.timebar{position:absolute;top:0;left:0;height:4px;width:100%;background:rgba(255,255,255,.08);z-index:15}
+.timebar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--cyan));
+  box-shadow:0 0 12px var(--cyan);transform-origin:left;transition:transform .1s linear}
+.timebar.low i{background:linear-gradient(90deg,var(--red),var(--gold));box-shadow:0 0 12px var(--red)}
+
+/* 飘分 */
+.float-score{position:absolute;font-family:var(--font-display);font-weight:900;font-size:26px;
+  color:var(--green);text-shadow:0 0 14px var(--green);pointer-events:none;z-index:12;
+  animation:floatUp .9s ease-out forwards}
+.float-score.bad{color:var(--red);text-shadow:0 0 14px var(--red)}
+@keyframes floatUp{to{transform:translateY(-70px) scale(1.3);opacity:0}}
+
+/* ===== 键盘游戏 ===== */
+#layer-key .target{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;gap:16px}
+.key-bubble{width:150px;height:150px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:76px;font-weight:900;
+  background:radial-gradient(circle at 35% 30%,rgba(0,245,255,.28),rgba(0,245,255,.06));
+  border:3px solid var(--cyan);box-shadow:0 0 46px rgba(0,245,255,.55),inset 0 0 34px rgba(0,245,255,.2);
+  animation:bubbleIn .35s cubic-bezier(.2,.9,.3,1.4)}
+.key-bubble.special{background:radial-gradient(circle at 35% 30%,rgba(255,43,214,.3),rgba(255,43,214,.06));
+  border-color:var(--pink);box-shadow:0 0 46px rgba(255,43,214,.55),inset 0 0 34px rgba(255,43,214,.2);
+  font-size:22px;text-align:center;line-height:1.2;padding:12px}
+@keyframes bubbleIn{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.key-bubble.pop{animation:bubblePop .3s ease-out forwards}
+@keyframes bubblePop{to{transform:scale(1.7);opacity:0;filter:blur(6px)}}
+.key-hint{font-size:14px;color:var(--muted);letter-spacing:2px}
+.key-hint b{color:var(--cyan)}
+.keyboard-guide{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+  display:flex;gap:6px;opacity:.5;font-family:var(--font-display);font-size:12px}
+.keyboard-guide span{width:26px;height:26px;border:1px solid var(--card-bd);border-radius:6px;
+  display:flex;align-items:center;justify-content:center}
+.keyboard-guide span.hot{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px rgba(0,245,255,.4)}
+
+/* ===== 鼠标游戏 ===== */
+.target-dot{position:absolute;border-radius:50%;cursor:crosshair;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--cyan) 40%,#0369a1);
+  box-shadow:0 0 26px var(--cyan),inset 0 0 12px rgba(255,255,255,.6);
+  animation:dotIn .3s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes dotIn{from{transform:scale(0)}to{transform:scale(1)}}
+.target-dot.gold{background:radial-gradient(circle at 35% 30%,#fff,var(--gold) 45%,#b45309);
+  box-shadow:0 0 30px var(--gold)}
+.target-dot.bomb{background:radial-gradient(circle at 35% 30%,#fff,var(--red) 45%,#7f1d1d);
+  box-shadow:0 0 26px var(--red)}
+.target-dot::after{content:'';position:absolute;inset:22%;border-radius:50%;
+  border:2px solid rgba(255,255,255,.5)}
+.target-dot.bomb::after{background:linear-gradient(45deg,transparent 45%,var(--red) 45%,var(--red) 55%,transparent 55%),
+  linear-gradient(-45deg,transparent 45%,var(--red) 45%,var(--red) 55%,transparent 55%);border:none}
+
+/* ===== 文件整理游戏 ===== */
+.file-item{position:absolute;width:96px;padding:12px 8px;border-radius:14px;cursor:grab;
+  background:var(--card);border:1px solid var(--card-bd);text-align:center;
+  backdrop-filter:blur(10px);transition:box-shadow .2s;touch-action:none}
+.game-card.dragging,.file-card.dragging{opacity:.6}
+.file-icon{font-size:34px;margin-bottom:6px;filter:drop-shadow(0 0 8px currentColor)}
+.file-name{font-size:11px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-item.dragging{box-shadow:0 16px 40px rgba(0,0,0,.6);z-index:30;transform:scale(1.1) rotate(-4deg);
+  cursor:grabbing;transition:none}
+.folder{position:absolute;bottom:24px;width:20%;height:130px;border-radius:16px;
+  border:2px dashed var(--card-bd);background:rgba(255,255,255,.03);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  transition:.2s;font-size:13px;color:var(--muted)}
+.folder .fico{font-size:38px;filter:grayscale(.4)}
+.folder.hover{border-color:var(--accent);background:var(--accent-glow);color:var(--accent);
+  transform:translateY(-6px);box-shadow:0 0 26px var(--accent-glow)}
+.folder.correct{animation:folderOk .5s}
+@keyframes folderOk{50%{transform:scale(1.1);filter:brightness(1.6)}}
+
+/* ===== 安全判断游戏 ===== */
+#layer-safe .scene{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+  width:min(600px,90%);text-align:center}
+.scene-emoji{font-size:76px;margin-bottom:26px;filter:drop-shadow(0 0 22px rgba(0,245,255,.5))}
+.scene-q{position:relative;font-size:20px;line-height:1.55;font-weight:500;
+  background:var(--card);border:1px solid var(--card-bd);border-radius:16px;
+  padding:32px 28px 26px;backdrop-filter:blur(10px);min-height:112px;
+  display:flex;align-items:center;justify-content:center}
+.scene-q .tag{position:absolute;top:11px;right:14px;font-family:var(--font-display);
+  font-size:10px;letter-spacing:1.5px;color:var(--cyan);border-radius:20px;padding:2px 9px;
+  border:1px solid rgba(0,245,255,.5);background:rgba(0,245,255,.08)}
+.scene-q .q-text{max-width:470px}
+.safe-btns{display:flex;gap:16px;justify-content:center;margin-top:30px}
+.safe-btn{flex:1;max-width:220px;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px;border-radius:16px;font-family:var(--font-display);font-size:17px;font-weight:700;
+  border:2px solid transparent;cursor:pointer;
+  transition:background .2s,box-shadow .2s,border-color .2s}
+.safe-btn i{font-size:26px;line-height:1;font-style:normal;filter:drop-shadow(0 0 8px rgba(255,255,255,.25))}
+.safe-btn.ok{color:#8dffc0;border-color:rgba(43,255,136,.6);background:rgba(43,255,136,.13)}
+.safe-btn.ok:hover{background:rgba(43,255,136,.24);border-color:var(--green);
+  box-shadow:0 0 26px rgba(43,255,136,.4)}
+.safe-btn.bad{color:#ff9aae;border-color:rgba(255,59,92,.6);background:rgba(255,59,92,.13)}
+.safe-btn.bad:hover{background:rgba(255,59,92,.24);border-color:var(--red);
+  box-shadow:0 0 26px rgba(255,59,92,.4)}
+.feedback{margin-top:26px;font-size:13px;color:var(--muted);min-height:40px;line-height:1.6;
+  padding:12px 18px;background:var(--card);border-radius:12px;border:1px solid var(--card-bd)}
+.feedback.good{border-color:var(--green);color:var(--green)}
+.feedback.bad{border-color:var(--red);color:#ff8fa3}
+
+/* 文件整理游戏 */
+.folder{position:absolute;bottom:22px;width:120px;height:110px;border-radius:14px;
+  border:2px dashed var(--card-bd);background:rgba(255,255,255,.03);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  transition:.18s;font-size:12px;color:var(--muted)}
+.folder .fico{font-size:34px}
+.folder.dragover{border-color:var(--cyan);background:rgba(0,245,255,.12);
+  transform:scale(1.08);box-shadow:0 0 26px rgba(0,245,255,.35);color:var(--cyan)}
+.file-item{position:absolute;width:76px;height:76px;border-radius:14px;cursor:grab;
+  background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+  border:1px solid var(--card-bd);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;backdrop-filter:blur(8px);transition:box-shadow .2s;
+  box-shadow:0 8px 20px rgba(0,0,0,.35);touch-action:none}
+.file-item .fico{font-size:30px}
+.file-item .flabel{font-size:9px;color:var(--muted)}
+.file-item:active{cursor:grabbing}
+.file-item.dragging{opacity:.35}
+
+/* ============ 硬件实验室 ============ */
+.hw-wrap{position:absolute;inset:0;display:flex;gap:24px;padding:54px 24px 88px}
+.hw-grid{flex:1.25;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding-right:8px}
+.hw-grid::-webkit-scrollbar{width:6px}
+.hw-grid::-webkit-scrollbar-thumb{background:rgba(0,245,255,.3);border-radius:3px}
+.hw-group{font-family:var(--font-display);font-size:11px;letter-spacing:3px;
+  color:var(--cyan);opacity:.8;margin:0}
+.hw-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:13px}
+.hw-part{position:relative;min-height:86px;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;font-size:11px;text-align:center;padding:9px 6px;
+  border:1px solid var(--pc,var(--cyan));color:var(--txt);
+  background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.02));
+  transition:box-shadow .2s,background .2s;box-shadow:0 0 10px color-mix(in srgb,var(--pc,var(--cyan)) 28%,transparent)}
+.hw-part:hover{box-shadow:0 0 24px var(--pc,var(--cyan)),inset 0 0 14px color-mix(in srgb,var(--pc) 25%,transparent)}
+.hw-part.known{background:linear-gradient(150deg,color-mix(in srgb,var(--pc) 32%,transparent),rgba(255,255,255,.03))}
+.hw-part .hi{font-size:27px;line-height:1}
+.hw-part .pl{font-size:9px;color:var(--muted);font-family:var(--font-display)}
+.hw-part .tick{position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;
+  background:var(--green);color:#04140b;font-size:11px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 10px var(--green);opacity:0}
+.hw-part.known .tick{opacity:1}
+.hw-info{flex:.8;min-width:220px;max-width:350px;overflow-y:auto;background:var(--card);
+  border:1px solid var(--card-bd);border-radius:18px;padding:22px 24px;backdrop-filter:blur(12px);transition:.3s;
+  scrollbar-width:none;-ms-overflow-style:none}
+.hw-info::-webkit-scrollbar{width:0;height:0;display:none}
+.hw-info .hi-big{width:136px;height:136px;margin:2px auto 12px;display:grid;place-items:center;
+  font-size:78px;line-height:1;border-radius:50%;text-align:center;
+  background:radial-gradient(circle at 50% 42%,rgba(0,245,255,.18),transparent 68%);
+  border:1px solid rgba(0,245,255,.26);
+  box-shadow:0 0 34px rgba(0,245,255,.14),inset 0 0 34px rgba(0,245,255,.07);
+  filter:drop-shadow(0 6px 18px rgba(0,245,255,.25))}
+.hw-info h3{font-family:var(--font-display);font-size:26px;color:var(--cyan);
+  margin:0 0 4px;text-align:center}
+.hw-info .en{font-family:var(--font-display);font-size:12px;letter-spacing:3px;
+  color:var(--muted);text-align:center}
+.hw-info .desc{font-size:13px;line-height:1.85;margin-top:14px;color:#dbeafe}
+.hw-info .meta{margin-top:12px;padding:11px 13px;border-left:3px solid var(--gold);
+  background:rgba(255,210,63,.08);border-radius:8px;font-size:12px;color:#ffe9a8;line-height:1.7}
+.hw-progress{position:absolute;top:16px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--muted);z-index:2}
+.hw-progress b{color:var(--gold);font-family:var(--font-display);font-size:16px}
+.hw-quiz-btn{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:3}
+
+/* 测验选项 */
+.quiz-box{position:absolute;inset:0;background:rgba(7,8,26,.94);backdrop-filter:blur(10px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;z-index:18}
+.quiz-box h3{font-family:var(--font-display);font-size:22px;color:var(--gold);margin-bottom:8px;text-align:center}
+.quiz-box .qp{font-size:13px;color:var(--muted);margin-bottom:26px}
+.quiz-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(560px,92vw)}
+.quiz-opt{background:var(--card);border:1px solid var(--card-bd);border-radius:14px;padding:18px 12px;
+  font-size:15px;transition:.18s;display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px}
+.quiz-opt:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(0,245,255,.25);filter:brightness(1.1)}
+.quiz-opt.right{border-color:var(--green);background:rgba(43,255,136,.16);box-shadow:0 0 20px rgba(43,255,136,.35)}
+.quiz-opt.wrong{border-color:var(--red);background:rgba(255,59,92,.16);box-shadow:0 0 20px rgba(255,59,92,.35)}
+.quiz-fb{margin-top:20px;font-size:14px;color:var(--green);min-height:22px;text-align:center}
+.quiz-fb.bad{color:#ff8fa3}
+
+/* ============ 软件配对师 ============ */
+.app-quiz{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:20px 24px}
+.app-task{font-size:16px;color:var(--muted);margin-bottom:6px}
+.app-task b{color:var(--gold)}
+.app-scene{font-size:clamp(22px,5vw,40px);margin:10px 0 4px;filter:drop-shadow(0 0 14px var(--purple))}
+.app-question{font-size:clamp(17px,3vw,24px);font-weight:700;text-align:center;margin:8px 0 26px;
+  color:var(--txt);line-height:1.5;max-width:640px}
+.app-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(760px,94vw)}
+.app-opt{background:var(--card);border:1px solid var(--card-bd);border-radius:16px;
+  padding:18px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;transition:.18s;min-height:120px}
+.app-opt:hover{border-color:var(--accent,var(--cyan));filter:brightness(1.15);
+  box-shadow:0 0 22px var(--accent-glow,rgba(0,245,255,.25))}
+.app-opt .ai{font-size:40px;filter:drop-shadow(0 0 10px var(--accent,var(--cyan)))}
+.app-opt .an{font-size:12px;font-weight:700;color:var(--txt)}
+.app-opt .ad{font-size:10px;color:var(--muted)}
+.app-fb{margin-top:22px;font-size:14px;color:var(--green);min-height:22px;text-align:center}
+.app-fb.bad{color:#ff8fa3}
+
+/* ============ 结算 ============ */
+.result-stars{display:flex;gap:14px;justify-content:center;margin:14px 0 20px}
+.big-star{width:64px;height:64px;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  background:rgba(255,255,255,.12);transform:scale(0);animation:starPop .5s cubic-bezier(.2,.9,.3,1.5) forwards}
+.big-star.on{background:linear-gradient(160deg,#fff3b0,var(--gold));
+  filter:drop-shadow(0 0 18px rgba(255,210,63,.8))}
+@keyframes starPop{to{transform:scale(1)}}
+.result-score{font-family:var(--font-display);font-size:52px;font-weight:900;color:var(--cyan);
+  text-shadow:0 0 26px rgba(0,245,255,.5)}
+.result-line{color:var(--muted);font-size:14px;margin-top:6px}
+.confetti{position:absolute;width:10px;height:10px;top:-20px;z-index:5;pointer-events:none}
+
+/* 音效按钮 */
+.sound-btn{position:absolute;top:20px;right:22px;z-index:30;width:42px;height:42px;border-radius:50%;
+  background:var(--card);border:1px solid var(--card-bd);font-size:18px;
+  display:flex;align-items:center;justify-content:center;transition:.2s}
+.sound-btn:hover{border-color:var(--cyan)}
+
+@media(max-width:560px){
+  .games-grid{gap:12px}.game-card{padding:16px 14px}
+  .game-card .icon{width:46px;height:46px;font-size:24px;margin-bottom:8px}
+  .game-card h3{font-size:15px}.game-card p{font-size:11px;min-height:34px}
+  .hud{gap:8px;margin-bottom:11px}
+  .btn-back{padding:7px 11px 7px 7px;font-size:11.5px;gap:5px}
+  .btn-back .arw{width:18px;height:18px;font-size:8px}
+  .hud-stats{gap:6px}
+  .hud-box{padding:6px 9px 7px;min-width:0;flex:1;border-radius:10px}
+  .hud-box .lbl{font-size:7.5px;letter-spacing:1px}
+  .hud-box .val{font-size:16px}
+  .folder{width:80px;height:88px;font-size:10px}
+  .key-bubble{width:120px;height:120px;font-size:60px}
+  .brief{padding:24px 20px 20px;width:96%}
+  .brief-icon{width:66px;height:66px;font-size:30px;margin-bottom:12px}
+  .brief h2{font-size:22px}.brief p{font-size:12.5px;line-height:1.75}
+  .brief-meta{gap:7px;margin:16px 0 18px}.brief-meta b{font-size:14px}.brief-meta span{font-size:9.5px}
+  .brief-actions{flex-direction:column;gap:9px}
+  .brief-actions .big-btn,.brief-ghost{width:100%;padding:13px 0}
+  .brief-tip{margin-top:12px}
+  .hw-wrap{flex-direction:column;gap:12px;padding:50px 14px 76px}
+  .hw-cards{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+  .hw-info{max-width:none;min-height:130px;padding:16px}
+  .hw-info .hi-big{width:74px;height:74px;font-size:40px;margin:0 auto 9px}
+  .hw-info h3{font-size:19px;text-align:center}
+  .scene-emoji{font-size:54px;margin-bottom:16px}
+  .scene-q{font-size:15.5px;line-height:1.5;padding:28px 15px 20px;min-height:92px;border-radius:14px}
+  .scene-q .tag{font-size:8.5px;top:8px;right:10px;padding:1px 8px}
+  .safe-btns{gap:10px;margin-top:20px}
+  .safe-btn{padding:12px;font-size:15px;border-radius:13px;gap:7px}
+  .safe-btn i{font-size:21px}
+  .feedback{font-size:11.5px;padding:10px 12px}
+  .app-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.brief::-webkit-scrollbar{width:0;height:0;display:none}
+/* 矮屏：压缩简报卡，避免出现滚动 */
+@media(max-height:700px){
+  .brief{padding:18px 24px 16px}
+  .brief-icon{width:54px;height:54px;font-size:24px;margin-bottom:8px}
+  .brief-icon::after{inset:-6px}
+  .brief-top{margin-bottom:10px}
+  .brief h2{font-size:21px;margin-bottom:6px}
+  .brief p{font-size:12px;line-height:1.62}
+  .brief-meta{margin:12px 0 14px;gap:8px}
+  .brief-meta div{padding:7px 4px}
+  .brief-meta b{font-size:14px}
+  .brief-actions .big-btn,.brief-ghost{padding:12px 26px;font-size:13px}
+  .brief-tip{margin-top:9px}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="glow"></div>
+
+<div class="app">
+  <!-- 主菜单 -->
+  <section id="menu" class="screen active">
+    <div class="badge-top"><span class="dot"></span>系统在线 · 等待特工接入</div>
+    <button class="sound-btn" id="soundBtn" title="音效开关">🔊</button>
+    <div class="logo">
+      <div class="kicker">CYBER CADET ACADEMY</div>
+      <h1>电脑小特工</h1>
+      <div class="sub">完成训练 · 点亮徽章 · 解锁你的电脑超能力</div>
+    </div>
+    <div class="stats">
+      <div class="stat-pill"><span class="star-ico"></span>已获星星 <b id="totalStars">0</b> / 18</div>
+      <div class="stat-pill">特工等级 <b id="levelText">Lv.1</b></div>
+    </div>
+    <div class="games-grid">
+      <div class="game-card" style="--accent:var(--cyan);--accent-glow:rgba(0,245,255,.16)" onclick="launch('key')">
+        <div class="num">TRAINING 01</div>
+        <div class="icon">⌨️</div>
+        <h3>键盘特训</h3>
+        <p>按键出击，记住字母和数字的位置，练出闪电手速。</p>
+        <div class="stars" id="stars-key"></div>
+      </div>
+      <div class="game-card" style="--accent:var(--pink);--accent-glow:rgba(255,43,214,.16)" onclick="launch('mouse')">
+        <div class="num">TRAINING 02</div>
+        <div class="icon">🎯</div>
+        <h3>鼠标神枪手</h3>
+        <p>精准点击目标，躲开炸弹，成为鼠标操作高手。</p>
+        <div class="stars" id="stars-mouse"></div>
+      </div>
+      <div class="game-card" style="--accent:var(--gold);--accent-glow:rgba(255,210,63,.16)" onclick="launch('file')">
+        <div class="num">TRAINING 03</div>
+        <div class="icon">📁</div>
+        <h3>文件整理师</h3>
+        <p>拖拽文件到正确的文件夹，学会给文件分类。</p>
+        <div class="stars" id="stars-file"></div>
+      </div>
+      <div class="game-card" style="--accent:var(--green);--accent-glow:rgba(43,255,136,.16)" onclick="launch('safe')">
+        <div class="num">TRAINING 04</div>
+        <div class="icon">🛡️</div>
+        <h3>安全小卫士</h3>
+        <p>判断网上的危险陷阱，练就火眼金睛护好自己。</p>
+        <div class="stars" id="stars-safe"></div>
+      </div>
+      <div class="game-card" style="--accent:var(--purple);--accent-glow:rgba(157,78,221,.18)" onclick="launch('hw')">
+        <div class="num">TRAINING 05 · NEW</div>
+        <div class="icon">🖥️</div>
+        <h3>硬件实验室</h3>
+        <p>拆开电脑主机，认识 CPU、内存、硬盘这些神秘部件。</p>
+        <div class="stars" id="stars-hw"></div>
+      </div>
+      <div class="game-card" style="--accent:var(--pink);--accent-glow:rgba(255,43,214,.16)" onclick="launch('app')">
+        <div class="num">TRAINING 06 · NEW</div>
+        <div class="icon">🧩</div>
+        <h3>软件配对师</h3>
+        <p>想做一件事，该用哪个软件？把任务和工具配对起来。</p>
+        <div class="stars" id="stars-app"></div>
+      </div>
+    </div>
+    <div class="hint">点击卡片开始训练 · 共 6 关 · 每关最高 3 颗星</div>
+  </section>
+
+  <!-- 游戏屏 -->
+  <section id="game" class="screen">
+    <div class="hud">
+      <button class="btn-back" onclick="quitGame()"><span class="arw">◀</span>返回基地</button>
+      <div class="hud-stats">
+        <div class="hud-box" id="hudScore"><div class="lbl">得分</div><div class="val" id="scoreVal">0</div></div>
+        <div class="hud-box" id="comboWrap"><div class="lbl">连击</div><div class="val" id="comboVal">0</div><div id="comboBadge">COMBO!</div></div>
+        <div class="hud-box" id="hudTime"><div class="lbl">时间</div><div class="val" id="timeVal">30</div></div>
+      </div>
+      <div style="width:96px"></div>
+    </div>
+    <div class="arena" id="arena">
+      <div class="timebar" id="timebar"><i id="timefill"></i></div>
+      <div id="layer-key" class="game-layer hidden">
+        <div class="target"><div class="key-bubble" id="keyBubble">A</div><div class="key-hint">按下键盘上的 <b id="keyHint">A</b> 键</div></div>
+        <div class="keyboard-guide" id="kbGuide"></div>
+      </div>
+      <div id="layer-mouse" class="game-layer hidden"></div>
+      <div id="layer-file" class="game-layer hidden"></div>
+      <div id="layer-safe" class="game-layer hidden"></div>
+      <div id="layer-hw" class="game-layer hidden"></div>
+      <div id="layer-app" class="game-layer hidden"></div>
+      <div class="overlay" id="overlay"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ==================== 音效引擎 ==================== */
+const Sfx={
+  ctx:null,on:true,
+  init(){if(!this.ctx){try{this.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()},
+  tone(freq,dur=.12,type='sine',vol=.16,delay=0){if(!this.on||!this.ctx)return;
+    const t=this.ctx.currentTime+delay,o=this.ctx.createOscillator(),g=this.ctx.createGain();
+    o.type=type;o.frequency.setValueAtTime(freq,t);g.gain.setValueAtTime(vol,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(this.ctx.destination);
+    o.start(t);o.stop(t+dur)},
+  click(){this.tone(520,.07,'square',.1)},
+  correct(){this.tone(660,.09,'sine',.18);this.tone(880,.12,'sine',.16,.08)},
+  combo(n){const b=520+Math.min(n,10)*40;this.tone(b,.07,'triangle',.14);this.tone(b*1.5,.1,'triangle',.12,.06)},
+  wrong(){this.tone(220,.18,'sawtooth',.16);this.tone(150,.22,'sawtooth',.12,.1)},
+  pop(){this.tone(900,.06,'sine',.1)},
+  win(){[523,659,784,1047].forEach((f,i)=>this.tone(f,.28,'sine',.18,i*.12))},
+  tick(){this.tone(1000,.05,'square',.06)}
+};
+document.getElementById('soundBtn').addEventListener('click',e=>{
+  Sfx.on=!Sfx.on;e.currentTarget.textContent=Sfx.on?'🔊':'🔇';
+  if(Sfx.on){Sfx.init();Sfx.click()}
+});
+
+/* ==================== 粒子背景 ==================== */
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');
+let stars=[];
+function resizeBg(){bg.width=innerWidth*devicePixelRatio;bg.height=innerHeight*devicePixelRatio;
+  bx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  const n=Math.min(150,Math.floor(innerWidth*innerHeight/9000));
+  stars=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:Math.random()*1.6+.3,s:Math.random()*.4+.1,a:Math.random(),hue:Math.random()>.75?1:0}))}
+resizeBg();addEventListener('resize',resizeBg);
+function drawBg(){bx.clearRect(0,0,innerWidth,innerHeight);
+  stars.forEach(p=>{p.y+=p.s;if(p.y>innerHeight+2){p.y=-2;p.x=Math.random()*innerWidth}
+    p.a+=.012;const al=.25+Math.abs(Math.sin(p.a))*.55;
+    bx.beginPath();bx.arc(p.x,p.y,p.r,0,7);
+    bx.fillStyle=p.hue?`rgba(255,43,214,${al})`:`rgba(0,245,255,${al})`;
+    bx.shadowBlur=8;bx.shadowColor=p.hue?'#ff2bd6':'#00f5ff';bx.fill()});
+  bx.shadowBlur=0;requestAnimationFrame(drawBg)}drawBg();
+
+const glow=document.getElementById('glow');
+addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';glow.style.opacity=1});
+addEventListener('mouseleave',()=>glow.style.opacity=0);
+
+/* ==================== 进度存储 ==================== */
+const KEY='cyber_cadet_save_v1';
+let save=JSON.parse(localStorage.getItem(KEY)||'{}');
+function persist(){localStorage.setItem(KEY,JSON.stringify(save))}
+function refreshMenu(){
+  const vals=Object.values(save).map(v=>v.stars||0);
+  const total=vals.reduce((a,b)=>a+b,0);
+  document.getElementById('totalStars').textContent=total;
+  document.getElementById('levelText').textContent='Lv.'+(Math.floor(total/6)+1);
+  ['key','mouse','file','safe','hw','app'].forEach(k=>{
+    const box=document.getElementById('stars-'+k);box.innerHTML='';
+    for(let i=0;i<3;i++){const s=document.createElement('div');
+      s.className='mini-star'+((save[k]?.stars||0)>i?' on':'');box.appendChild(s)}}
+  )}
+
+/* ==================== 通用游戏框架 ==================== */
+const G={current:null,score:0,combo:0,time:30,timer:null,tick:null,duration:30,running:false};
+const $=id=>document.getElementById(id);
+const arena=$('arena'),overlay=$('overlay');
+
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active')}
+function rand(a,b){return Math.random()*(b-a)+a}
+function randInt(a,b){return Math.floor(rand(a,b+1))}
+
+function setScore(v){G.score=Math.max(0,v);$('scoreVal').textContent=G.score}
+function addCombo(){G.combo++;$('comboVal').textContent=G.combo;
+  const b=$('comboBadge');b.classList.toggle('show',G.combo>=3);
+  if(G.combo>=3)Sfx.combo(G.combo)}
+function resetCombo(){G.combo=0;$('comboVal').textContent=0;$('comboBadge').classList.remove('show')}
+
+function floatScore(x,y,txt,bad){const d=document.createElement('div');
+  d.className='float-score'+(bad?' bad':'');d.textContent=txt;
+  d.style.left=x+'px';d.style.top=y+'px';arena.appendChild(d);
+  setTimeout(()=>d.remove(),900)}
+
+function burst(x,y,color,n=14){for(let i=0;i<n;i++){
+  const p=document.createElement('div');p.className='confetti';
+  const a=Math.random()*7,v=rand(60,190);
+  p.style.background=color;p.style.left=x+'px';p.style.top=y+'px';p.style.borderRadius=Math.random()>.5?'50%':'2px';
+  p.style.boxShadow='0 0 8px '+color;arena.appendChild(p);
+  p.animate([{transform:'translate(0,0)',opacity:1},
+    {transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+120}px) rotate(${rand(-360,360)}deg)`,opacity:0}],
+    {duration:rand(500,900),easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>p.remove()}}
+
+function shake(){arena.classList.remove('shake');void arena.offsetWidth;arena.classList.add('shake')}
+
+/* 计时器 */
+function startTimer(dur){G.duration=dur;G.time=dur;$('timeVal').textContent=dur;
+  $('timefill').style.transform='scaleX(1)';$('timebar').classList.remove('low');
+  clearInterval(G.timer);G.timer=setInterval(()=>{
+    if(!G.running)return;
+    G.time-=.1;
+    if(G.time<=0){G.time=0;clearInterval(G.timer);endGame();return}
+    $('timeVal').textContent=Math.ceil(G.time);
+    const ratio=G.time/dur;$('timefill').style.transform='scaleX('+ratio+')';
+    $('timebar').classList.toggle('low',ratio<.25);
+    if(Math.ceil(G.time)!==Math.ceil(G.time+.1))Sfx.tick();
+  },100)}
+
+/* 不限时关卡：正计时，统计已用时 */
+function startStopwatch(){
+  clearInterval(G.timer);G.time=0;G.duration=0;
+  $('timeVal').textContent='0s';
+  $('timefill').style.transform='scaleX(1)';
+  $('timebar').classList.remove('low');
+  G.timer=setInterval(()=>{G.time++;$('timeVal').textContent=G.time+'s'},1000);
+}
+
+/* 立即开始（原 3-2-1-GO 倒计时已移除） */
+function countdown(cb){overlay.classList.add('hidden');cb()}
+
+/* 启动游戏 */
+let currentLayer=null,briefEnter=null;
+const LEVELS={
+  key:{no:'01',icon:'⌨️',name:'键盘特训',color:'#00f5ff',
+    desc:'看清发光圆球里的按键，迅速按下键盘上对应的键。连续答对会累积连击，分数越冲越高。',
+    meta:[['45s','限时'],['连击','COMBO'],['3★','最高']]},
+  mouse:{no:'02',icon:'🎯',name:'鼠标神枪手',color:'#ff2bd6',
+    desc:'点击蓝色目标得分，金色目标分更高。小心：红色炸弹千万别点！',
+    meta:[['60s','限时'],['2.3s','目标停留'],['3★','最高']]},
+  file:{no:'03',icon:'📁',name:'文件整理师',color:'#ffd23f',
+    desc:'把上方掉落的文件，拖到下方对应的文件夹里。全部整理完就能过关。',
+    meta:[['拖拽','操作'],['分类','思维'],['3★','最高']]},
+  safe:{no:'04',icon:'🛡️',name:'安全小卫士',color:'#2bff88',
+    desc:'判断每种上网行为是「安全」还是「危险」，选出正确答案保护自己。',
+    meta:[['10','道题'],['计时','不限时'],['3★','最高']]},
+  hw:{no:'05',icon:'🖥️',name:'硬件实验室',color:'#9d4edd',
+    desc:'认识鼠标、键盘、USB 等外部设备，还有机箱里的 CPU、内存等部件。全部认识后参加小测验！',
+    meta:[['13','个部件'],['8','道测验'],['3★','最高']]},
+  app:{no:'06',icon:'🧩',name:'软件配对师',color:'#ff7ae0',
+    desc:'看任务卡，想一想该用哪个软件完成它，然后从选项里挑出正确的工具。',
+    meta:[['10','个任务'],['50s','限时'],['3★','最高']]}
+};
+function briefHTML(t){
+  const d=LEVELS[t];
+  return '<div class="brief" style="--bc:'+d.color+'">'+
+    '<span class="cn tl"></span><span class="cn tr"></span><span class="cn bl"></span><span class="cn br"></span>'+
+    '<div class="brief-top"><span class="brief-tag">TRAINING '+d.no+'</span>'+
+      '<span class="brief-live"><i></i>READY</span></div>'+
+    '<div class="brief-icon">'+d.icon+'</div>'+
+    '<h2>'+d.name+'</h2><p>'+d.desc+'</p>'+
+    '<div class="brief-meta">'+d.meta.map(m=>'<div><b>'+m[0]+'</b><span>'+m[1]+'</span></div>').join('')+'</div>'+
+    '<div class="brief-actions"><button class="big-btn" onclick="beginRound()">开始挑战</button>'+
+      '<button class="brief-ghost" onclick="quitGame()">返回基地</button></div>'+
+    '<div class="brief-tip">点击按钮 · 或按 ENTER 开始</div></div>';
+}
+function launch(type){
+  Sfx.init();Sfx.click();
+  showScreen('game');G.current=type;setScore(0);resetCombo();
+  document.querySelectorAll('.game-layer').forEach(l=>l.classList.add('hidden'));
+  currentLayer=$('layer-'+type);currentLayer.classList.remove('hidden');
+  overlay.classList.remove('hidden');
+  overlay.innerHTML=briefHTML(type);
+  if(briefEnter)document.removeEventListener('keydown',briefEnter);
+  briefEnter=e=>{if(e.key==='Enter'){e.preventDefault();beginRound()}};
+  document.addEventListener('keydown',briefEnter);
+}
+function beginRound(){
+  if(briefEnter){document.removeEventListener('keydown',briefEnter);briefEnter=null}
+  overlay.classList.add('hidden');
+  countdown(()=>{G.running=true;
+    if(G.current==='key')initKey();
+    if(G.current==='mouse')initMouse();
+    if(G.current==='file')initFile();
+    if(G.current==='safe')initSafe();
+    if(G.current==='hw')initHW();
+    if(G.current==='app')initApp();
+  })}
+function quitGame(){Sfx.click();G.running=false;clearInterval(G.timer);clearInterval(G.tick);
+  if(briefEnter){document.removeEventListener('keydown',briefEnter);briefEnter=null}
+  if(G.current==='key')document.removeEventListener('keydown',keyHandler);
+  currentLayer&&currentLayer.replaceChildren();
+  showScreen('menu');refreshMenu()}
+function endGame(){
+  if(!G.running)return;G.running=false;clearInterval(G.timer);clearInterval(G.tick);
+  if(G.current==='key')document.removeEventListener('keydown',keyHandler);
+  Sfx.win();
+  let stars=G.score>=450?3:G.score>=250?2:1;
+  if(G.current==='mouse')stars=G.score>=600?3:G.score>=350?2:1;
+  if(G.current==='safe')stars=G.score>=80?3:G.score>=50?2:1;
+  if(G.current==='file')stars=G.score>=600?3:G.score>=350?2:1;
+  if(G.current==='hw')stars=G.score>=210?3:G.score>=120?2:1;
+  if(G.current==='app')stars=G.score>=160?3:G.score>=100?2:1;
+  const prev=save[G.current]?.stars||0;
+  if(stars>prev)save[G.current]={stars};persist();
+  overlay.classList.remove('hidden');
+  let sh='';for(let i=0;i<3;i++)sh+='<div class="big-star'+(stars>i?' on':'')+'" style="animation-delay:'+(i*.16)+'s"></div>';
+  overlay.innerHTML='<h2 class="title-font neon-pink">训练完成！</h2><div class="result-stars">'+sh+'</div>'+
+    '<div class="result-score">'+G.score+'</div><div class="result-line">'+(stars===3?'完美特工！满星通过！':stars===2?'干得不错，再接再厉！':'继续练习，你一定可以的！')+'</div>'+
+    (G.duration===0?'<div class="result-line" style="font-size:12.5px;color:#8b98bd">本关用时 '+G.time+' 秒</div>':'')+
+    '<div style="display:flex;gap:12px"><button class="big-btn" onclick="replay()">再来一次 ↻</button>'+
+    '<button class="big-btn pink" onclick="quitGame()">返回基地</button></div>';
+  for(let i=0;i<36;i++)burst(rand(0,arena.clientWidth),rand(0,200),['#00f5ff','#ff2bd6','#ffd23f','#2bff88'][randInt(0,3)],1);
+}
+function replay(){Sfx.click();overlay.classList.add('hidden');setScore(0);resetCombo();
+  currentLayer.replaceChildren();
+  if(G.current==='key'){currentLayer.innerHTML='<div class="target"><div class="key-bubble" id="keyBubble">A</div><div class="key-hint">按下键盘上的 <b id="keyHint">A</b> 键</div></div><div class="keyboard-guide" id="kbGuide"></div>';buildGuide()}
+  countdown(()=>{G.running=true;
+    if(G.current==='key'){initKey()}
+    if(G.current==='mouse')initMouse();
+    if(G.current==='file')initFile();
+    if(G.current==='safe')initSafe();
+    if(G.current==='hw')initHW();
+    if(G.current==='app')initApp();
+  })}
+
+/* ========== 游戏5：硬件实验室 ========== */
+const PARTS=[
+  /* ---- 外部设备：孩子看得见摸得着 ---- */
+  {id:'monitor',icon:'🖥️',name:'显示器',en:'Monitor',color:'#00f5ff',group:'out',
+   desc:'电脑的「脸」，把文字、图片和视频显示出来给你看。',
+   meta:'比喻：显示器就像电视屏幕，电脑想说的话都显示在上面。'},
+  {id:'keyboard',icon:'⌨️',name:'键盘',en:'Keyboard',color:'#ff2bd6',group:'out',
+   desc:'用来打字的工具。敲字母能写出文字，按回车、空格还能给电脑下命令。',
+   meta:'比喻：键盘就像电脑的「嘴巴」，你把想说的话敲给它听。'},
+  {id:'mouse',icon:'🖱️',name:'鼠标',en:'Mouse',color:'#2bff88',group:'out',
+   desc:'在桌面上滑动它，屏幕上的箭头就会跟着动。点一下能打开东西，拖一下能搬动文件。',
+   meta:'比喻：鼠标就像你的手指，帮你在屏幕里点这点那。'},
+  {id:'usb',icon:'🔌',name:'USB 接口 / U盘',en:'USB Drive',color:'#ffd23f',group:'out',
+   desc:'小小的接口，插上U盘就能把照片、作业带给朋友或带到另一台电脑。',
+   meta:'比喻：U盘就像一个便携小书包，把文件装进去带走。'},
+  {id:'speaker',icon:'🔊',name:'音箱',en:'Speaker',color:'#38bdf8',group:'out',
+   desc:'让电脑发出声音。听音乐、看动画、上网课都靠它。',
+   meta:'比喻：音箱就是电脑的嗓子，没有它电脑就是「哑巴」。'},
+  {id:'camera',icon:'📷',name:'摄像头',en:'Webcam',color:'#9d4edd',group:'out',
+   desc:'电脑的「眼睛」。上网课时能看到你，也能拍照片和录像。',
+   meta:'比喻：摄像头就像电脑的眼睛，能看见镜头前的东西。'},
+  /* ---- 主机内部：藏在机箱里的 ---- */
+  {id:'cpu',icon:'🧠',name:'中央处理器',en:'CPU',color:'#ff2bd6',group:'in',
+   desc:'电脑的「大脑」，负责所有的思考和计算。你点的每个按钮、玩的每个游戏，都是它在指挥。',
+   meta:'比喻：CPU 就像班主任，发号施令让所有部件一起工作。'},
+  {id:'ram',icon:'⚡',name:'内存',en:'RAM',color:'#00f5ff',group:'in',
+   desc:'电脑的「临时桌面」，正在运行的程序暂时放在这里。断电后里面的东西会全部消失。',
+   meta:'比喻：内存就像你的书桌，桌面越大能同时摊开的书越多。'},
+  {id:'disk',icon:'💽',name:'硬盘',en:'SSD / HDD',color:'#ffd23f',group:'in',
+   desc:'电脑的「大仓库」，用来长期保存文件、照片和软件。就算关机，东西也还在。',
+   meta:'比喻：硬盘就像书架，关灯后书依然好好放在上面。'},
+  {id:'gpu',icon:'🎨',name:'显卡',en:'GPU',color:'#2bff88',group:'in',
+   desc:'专门负责「画画」的部件，游戏里的3D画面、视频特效都靠它快速算出来。',
+   meta:'比喻：显卡就像美术老师，把枯燥的数据变成漂亮画面。'},
+  {id:'mb',icon:'🔌',name:'主板',en:'Motherboard',color:'#9d4edd',group:'in',
+   desc:'连接所有部件的「大电路板」。CPU、内存、硬盘都插在它上面，互相传递信息。',
+   meta:'比喻：主板就像城市里的道路网，让各个部件互相连通。'},
+  {id:'psu',icon:'🔋',name:'电源',en:'Power Supply',color:'#ff8a3d',group:'in',
+   desc:'给整台电脑供电的「心脏」，把插座里的电变成各个部件需要的电压。',
+   meta:'比喻：电源就像心脏，把能量输送到全身。'},
+  {id:'fan',icon:'🌀',name:'散热风扇',en:'Cooling Fan',color:'#38bdf8',group:'in',
+   desc:'给电脑「降温」的风扇。CPU 工作时会发热，太烫就需要它呼呼吹风。',
+   meta:'比喻：风扇就像电脑的空调，夏天特别重要。'}
+];
+let hwKnown=new Set(),hwQuizIdx=0,hwQuizPool=[],quizMode=false;
+function initHW(){
+  const L=$('layer-hw');L.innerHTML='';hwKnown=new Set();setScore(0);resetCombo();quizMode=false;
+  startStopwatch();
+  const groups=[['out','🖥️ 外部设备 · 看得见摸得着'],['in','🧠 主机内部 · 藏在机箱里']];
+  L.innerHTML='<div class="hw-progress">已探索部件 <b id="hwFound">0</b> / '+PARTS.length+'</div>'+
+    '<div class="hw-wrap"><div class="hw-grid">'+
+    groups.map(g=>'<div class="hw-group">'+g[1]+'</div><div class="hw-cards" data-group="'+g[0]+'"></div>').join('')+
+    '</div><div class="hw-info" id="hwInfo"><div class="hi-big">👈</div><h3>点击部件学习</h3>'+
+    '<div class="en">EXPLORE THE PC</div><div class="desc">左边列出了电脑的各个部件：有你能摸到的鼠标、键盘、USB，也有藏在机箱里的 CPU、内存和硬盘。点一点它们，看看每个是干什么的。全部认识后就能参加小测验！</div></div></div>'+
+    '<button class="big-btn hw-quiz-btn" id="hwQuizBtn" style="opacity:.4;pointer-events:none" onclick="startHWQuiz()">参加小测验 ▶</button>';
+  PARTS.forEach(p=>{
+    const el=document.createElement('div');el.className='hw-part';
+    el.style.setProperty('--pc',p.color);el.dataset.id=p.id;
+    el.innerHTML='<div class="tick">✓</div><div class="hi">'+p.icon+'</div><div>'+p.name+'</div><div class="pl">'+p.en+'</div>';
+    el.onclick=()=>learnPart(p);
+    L.querySelector('[data-group="'+p.group+'"]').appendChild(el);
+  });
+}
+function learnPart(p){
+  const first=!hwKnown.has(p.id);
+  if(first){hwKnown.add(p.id);setScore(G.score+20);Sfx.correct();
+    const r=L$('[data-id="'+p.id+'"]');if(r)r.classList.add('known');
+    const ar=arena.getBoundingClientRect();burst(ar.width*.3,ar.height*.5,p.color,12);
+    $('hwFound').textContent=hwKnown.size;
+    if(hwKnown.size>=PARTS.length){const b=$('hwQuizBtn');b.style.opacity=1;b.style.pointerEvents='auto';
+      Sfx.win();floatScore(arena.clientWidth*.5,60,'可以测验啦!');}
+  }else{Sfx.click()}
+  const info=$('hwInfo');
+  info.innerHTML='<div class="hi-big">'+p.icon+'</div><h3 style="color:'+p.color+'">'+p.name+'</h3>'+
+    '<div class="en">'+p.en+'</div><div class="desc">'+p.desc+'</div><div class="meta">'+p.meta+'</div>';
+}
+function L$(sel){return document.querySelector('#layer-hw '+sel)}
+function startHWQuiz(){
+  if(quizMode)return;
+  quizMode=true;G.running=true;G.current='hw';hwQuizIdx=0;hwQuizPool=[...PARTS].sort(()=>Math.random()-.5).slice(0,8);
+  setScore(0);resetCombo();showHWQuestion();
+}
+function showHWQuestion(){
+  const L=$('layer-hw');
+  if(hwQuizIdx>=hwQuizPool.length){endGame();return}
+  const correct=hwQuizPool[hwQuizIdx];
+  const others=PARTS.filter(p=>p.id!==correct.id).sort(()=>Math.random()-.5).slice(0,3);
+  const opts=[correct,...others].sort(()=>Math.random()-.5);
+  L.innerHTML='<div class="quiz-box"><h3>部件小测验</h3><div class="qp">第 '+(hwQuizIdx+1)+' / '+hwQuizPool.length+' 题</div>'+
+    '<div class="app-question">「'+correct.meta.replace(/^比喻[：:]?/,'')+'」<br>说的是哪个部件？</div>'+
+    '<div class="quiz-opts">'+opts.map(p=>'<button class="quiz-opt" data-id="'+p.id+'">'+p.icon+' '+p.name+'</button>').join('')+'</div>'+
+    '<div class="quiz-fb" id="qfb">想一想，选一选</div></div>';
+  L.querySelectorAll('.quiz-opt').forEach(b=>b.onclick=()=>{
+    const good=b.dataset.id===correct.id,fb=$('qfb');
+    if(good){setScore(G.score+30);b.classList.add('right');fb.className='quiz-fb';fb.textContent='✓ 答对了！';Sfx.correct();
+      const ar=arena.getBoundingClientRect();burst(ar.width/2,ar.height*.58,correct.color,12)}
+    else{b.classList.add('wrong');fb.className='quiz-fb bad';fb.textContent='✗ 正确答案是 '+correct.name;Sfx.wrong();shake()}
+    L.querySelectorAll('.quiz-opt').forEach(x=>x.onclick=null);
+    setTimeout(()=>{hwQuizIdx++;showHWQuestion()},good?800:1300);
+  });
+}
+
+/* ========== 游戏6：软件配对师 ========== */
+const SOFT=[
+  {icon:'📝',name:'文字处理',desc:'写作文、做笔记',color:'#00f5ff'},
+  {icon:'📊',name:'电子表格',desc:'算成绩、做统计',color:'#2bff88'},
+  {icon:'🎨',name:'画图软件',desc:'画画、涂颜色',color:'#ff2bd6'},
+  {icon:'🌐',name:'浏览器',desc:'上网查资料',color:'#38bdf8'},
+  {icon:'🎵',name:'音乐播放器',desc:'听歌、放音乐',color:'#ffd23f'},
+  {icon:'🛡️',name:'杀毒软件',desc:'查杀病毒、保护电脑',color:'#ff3b5c'},
+  {icon:'📷',name:'看图软件',desc:'打开照片、图片',color:'#9d4edd'},
+  {icon:'✉️',name:'邮件客户端',desc:'收发电子邮件',color:'#ff8a3d'}
+];
+const TASKS=[
+  {q:'老师让你写一篇 500 字的作文，用哪个软件？',e:'📝',a:'文字处理'},
+  {q:'你想画一只小猫并给它涂上颜色，用哪个软件？',e:'🐱',a:'画图软件'},
+  {q:'想查一查恐龙的知识，需要打开哪个软件？',e:'🦕',a:'浏览器'},
+  {q:'想把全班同学的考试成绩排好队、算平均分，用哪个？',e:'📈',a:'电子表格'},
+  {q:'想听一首好听的歌放松一下，用哪个软件？',e:'🎧',a:'音乐播放器'},
+  {q:'电脑弹出很多奇怪广告，怀疑中病毒了，该打开哪个？',e:'🦠',a:'杀毒软件'},
+  {q:'想打开旅游时拍的照片看一看，用哪个软件？',e:'🏞️',a:'看图软件'},
+  {q:'要给远方的爷爷奶奶写一封信发过去，用哪个？',e:'💌',a:'邮件客户端'},
+  {q:'想把今天画的画保存成图片文件，一般在哪个软件里？',e:'🖼️',a:'画图软件'},
+  {q:'要在网上看在线课程视频，先要打开哪个软件？',e:'🎓',a:'浏览器'}
+];
+let appIdx=0;
+function initApp(){
+  const L=$('layer-app');L.innerHTML='';appIdx=0;setScore(0);resetCombo();
+  startTimer(50);showAppQuestion();
+}
+function showAppQuestion(){
+  const L=$('layer-app');
+  if(appIdx>=TASKS.length){clearInterval(G.timer);setTimeout(()=>endGame(),200);return}
+  const t=TASKS[appIdx],correct=SOFT.find(s=>s.name===t.a);
+  const others=SOFT.filter(s=>s.name!==t.a).sort(()=>Math.random()-.5).slice(0,3);
+  const opts=[correct,...others].sort(()=>Math.random()-.5);
+  L.innerHTML='<div class="app-quiz"><div class="app-task">任务 '+(appIdx+1)+' / '+TASKS.length+'</div>'+
+    '<div class="app-scene">'+t.e+'</div><div class="app-question">'+t.q+'</div>'+
+    '<div class="app-opts">'+opts.map(s=>'<button class="app-opt" style="--accent:'+s.color+';--accent-glow:'+s.color+'33" data-name="'+s.name+'">'+
+      '<span class="ai">'+s.icon+'</span><span class="an">'+s.name+'</span><span class="ad">'+s.desc+'</span></button>').join('')+'</div>'+
+    '<div class="app-fb" id="afb">选出最合适的软件吧</div></div>';
+  L.querySelectorAll('.app-opt').forEach(b=>b.onclick=()=>{
+    const good=b.dataset.name===t.a,fb=$('afb');
+    if(good){setScore(G.score+20+G.combo*2);addCombo();fb.className='app-fb';fb.textContent='✓ 选对了！';Sfx.correct();
+      const r=b.getBoundingClientRect(),ar=arena.getBoundingClientRect();floatScore(r.left-ar.left+20,r.top-ar.top,'+'+(20+G.combo*2));
+      burst(r.left-ar.left+r.width/2,r.top-ar.top+20,correct.color,10)}
+    else{resetCombo();fb.className='app-fb bad';fb.textContent='✗ 应该用「'+t.a+'」哦';Sfx.wrong();shake()}
+    L.querySelectorAll('.app-opt').forEach(x=>x.onclick=null);
+    setTimeout(()=>{appIdx++;showAppQuestion()},good?700:1200);
+  });
+}
+
+/* ========== 游戏1：键盘特训 ========== */
+const KEYS='ASDFGHJKLQWERTYUIOPZXCVBNM0123456789'.split('');
+const SPECIALS=[{k:' ',label:'空格 SPACE'},{k:'Enter',label:'回车 ENTER'},{k:'Shift',label:'SHIFT'}];
+let curKey=null;
+function buildGuide(){const g=$('kbGuide');if(!g)return;
+  g.innerHTML=['A','S','D','F','G','H','J','K','L',';'].map(c=>'<span data-k="'+c+'">'+c+'</span>').join('')}
+function initKey(){
+  const L=$('layer-key');
+  if(!$('keyBubble')){
+    L.innerHTML='<div class="target"><div class="key-bubble" id="keyBubble">A</div>'+
+      '<div class="key-hint">按下键盘上的 <b id="keyHint">A</b> 键</div></div>'+
+      '<div class="keyboard-guide" id="kbGuide"></div>';
+  }
+  buildGuide();startTimer(45);nextKey();
+  document.addEventListener('keydown',keyHandler);
+}
+function nextKey(){
+  const special=Math.random()<.18,sp=SPECIALS[randInt(0,SPECIALS.length-1)];
+  curKey=special?sp.k:KEYS[randInt(0,KEYS.length-1)];
+  const bub=$('keyBubble');if(!bub)return;
+  bub.className='key-bubble'+(special?' special':'');
+  bub.textContent=special?sp.label:curKey;
+  $('keyHint').textContent=special?(sp.k===' '?'空格':sp.k):curKey;
+  document.querySelectorAll('#kbGuide span').forEach(s=>s.classList.toggle('hot',s.dataset.k===curKey));
+}
+function keyHandler(e){
+  if(!G.running||G.current!=='key')return;
+  let pressed=e.key;
+  if(e.code==='Space')pressed=' ';
+  if(pressed===' ')e.preventDefault();
+  if(pressed.length===1)pressed=pressed.toUpperCase();
+  if(pressed===curKey){
+    setScore(G.score+10+G.combo*2);addCombo();Sfx.correct();
+    const bub=$('keyBubble');bub.classList.add('pop');
+    burst(arena.clientWidth/2,arena.clientHeight*.46,'#00f5ff',16);
+    floatScore(arena.clientWidth/2+40,arena.clientHeight*.4,'+'+(10+G.combo*2));
+    setTimeout(nextKey,180);
+  }else{
+    resetCombo();Sfx.wrong();shake();
+    floatScore(arena.clientWidth/2,arena.clientHeight*.6,'再试试','bad');
+  }
+}
+
+/* ========== 游戏2：鼠标神枪手 ========== */
+let mouseTick=0;
+function initMouse(){
+  const L=$('layer-mouse');L.innerHTML='';startTimer(60);
+  G.tick=setInterval(()=>{
+    if(!G.running)return;
+    if(L.querySelectorAll('.target-dot').length<2)spawnDot(L);
+  },950);
+  spawnDot(L);spawnDot(L);
+}
+function spawnDot(L){
+  const type=Math.random(),d=document.createElement('div');
+  d.className='target-dot'+(type<.1?' bomb':type<.32?' gold':'');
+  const size=type<.1?52:type<.32?46:rand(44,60);
+  d.style.width=size+'px';d.style.height=size+'px';
+  d.style.left=rand(4,88)+'%';d.style.top=rand(6,80)+'%';
+  const life=type<.1?2800:2300;
+  d.animate([{transform:'scale(0)'},{transform:'scale(1)'}],{duration:300,easing:'cubic-bezier(.2,.9,.3,1.4)'});
+  const die=setTimeout(()=>{d.remove()},life);
+  d.addEventListener('mousedown',e=>{
+    if(!G.running)return;e.stopPropagation();clearTimeout(die);
+    const r=arena.getBoundingClientRect();
+    if(d.classList.contains('bomb')){
+      setScore(G.score-30);resetCombo();Sfx.wrong();shake();
+      floatScore(e.clientX-r.left,e.clientY-r.top,'-30 炸弹!','bad');
+    }else{
+      const pts=d.classList.contains('gold')?30:10;
+      setScore(G.score+pts+G.combo*2);addCombo();Sfx.pop();
+      floatScore(e.clientX-r.left,e.clientY-r.top,'+'+(pts+G.combo*2));
+      burst(e.clientX-r.left,e.clientY-r.top,d.classList.contains('gold')?'#ffd23f':'#00f5ff');
+    }
+    d.remove();
+  });
+  L.appendChild(d);
+}
+
+/* ========== 游戏3：文件整理师 ========== */
+const FILES=[
+  {icon:'🖼️',name:'照片.jpg',folder:'img'},{icon:'🎵',name:'歌曲.mp3',folder:'music'},
+  {icon:'📄',name:'作文.docx',folder:'doc'},{icon:'🎬',name:'视频.mp4',folder:'video'},
+  {icon:'🌅',name:'壁纸.png',folder:'img'},{icon:'🎸',name:'音乐.wav',folder:'music'},
+  {icon:'📊',name:'表格.xlsx',folder:'doc'},{icon:'🎞️',name:'动画.mov',folder:'video'}
+];
+const FOLDERS=[{id:'img',icon:'🖼️',label:'图片',color:'#00f5ff',x:6},
+  {id:'music',icon:'🎵',label:'音乐',color:'#ff2bd6',x:29},
+  {id:'doc',icon:'📄',label:'文档',color:'#ffd23f',x:52},
+  {id:'video',icon:'🎬',label:'视频',color:'#2bff88',x:75}];
+function initFile(){
+  const L=$('layer-file');L.innerHTML='';G.score=0;$('scoreVal').textContent='0';resetCombo();
+  startTimer(60);
+  FOLDERS.forEach(f=>{const el=document.createElement('div');el.className='folder';
+    el.style.left=f.x+'%';el.style.setProperty('--accent',f.color);
+    el.style.setProperty('--accent-glow',f.color+'22');
+    el.dataset.id=f.id;el.innerHTML='<div class="fico">'+f.icon+'</div><div>'+f.label+'</div>';
+    L.appendChild(el)});
+  let queue=[...FILES,...FILES].sort(()=>Math.random()-.5),idx=0;
+  function spawn(){
+    if(idx>=queue.length){clearInterval(G.timer);setTimeout(()=>endGame(),300);return}
+    const item=queue[idx++],el=document.createElement('div');
+    el.className='file-item';el.innerHTML='<div class="fico" style="color:'+
+      FOLDERS.find(f=>f.id===item.folder).color+'">'+item.icon+'</div><div class="flabel">'+item.name+'</div>';
+    el.style.left=rand(38,58)+'%';el.style.top=rand(8,20)+'%';L.appendChild(el);
+    let offX=0,offY=0,dragging=false;
+    el.addEventListener('pointerdown',e=>{if(!G.running)return;dragging=true;
+      const r=el.getBoundingClientRect();offX=e.clientX-r.left;offY=e.clientY-r.top;
+      el.setPointerCapture(e.pointerId);el.classList.add('dragging');Sfx.click()});
+    el.addEventListener('pointermove',e=>{if(!dragging)return;
+      const ar=arena.getBoundingClientRect();
+      el.style.left=(e.clientX-ar.left-offX)+'px';el.style.top=(e.clientY-ar.top-offY)+'px';
+      document.querySelectorAll('.folder').forEach(f=>{
+        const fr=f.getBoundingClientRect();
+        f.classList.toggle('hover',e.clientX>fr.left&&e.clientX<fr.right&&e.clientY>fr.top&&e.clientY<fr.bottom)});
+    });
+    el.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;el.classList.remove('dragging');
+      let hit=null;
+      document.querySelectorAll('.folder').forEach(f=>{const fr=f.getBoundingClientRect();
+        if(e.clientX>fr.left&&e.clientX<fr.right&&e.clientY>fr.top&&e.clientY<fr.bottom)hit=f;
+        f.classList.remove('hover')});
+      if(hit&&hit.dataset.id===item.folder){
+        const pts=50;setScore(G.score+pts);addCombo();Sfx.correct();
+        const fr=hit.getBoundingClientRect(),ar=arena.getBoundingClientRect();
+        burst(fr.left-ar.left+fr.width/2,fr.top-ar.top+fr.height/2,FOLDERS.find(f=>f.id===item.folder).color);
+        floatScore(e.clientX-ar.left,e.clientY-ar.top,'+'+pts);
+        hit.classList.add('correct');setTimeout(()=>hit.classList.remove('correct'),400);
+        el.remove();spawn();
+      }else{
+        Sfx.wrong();shake();resetCombo();
+        const ar=arena.getBoundingClientRect();
+        floatScore(e.clientX-ar.left,e.clientY-ar.top,'放错啦','bad');
+        el.style.left=rand(38,58)+'%';el.style.top=rand(8,20)+'%';
+      }
+    });
+  }
+  spawn();
+}
+
+/* ========== 游戏4：安全小卫士 ========== */
+const SCENES=[
+  {e:'🎁',q:'陌生人发来链接说你中奖了，让你点击填写地址',a:false,tip:'中奖链接多为骗局，不要点击，更不要填个人信息。'},
+  {e:'🔒',q:'在公共电脑上输入密码后，选择「不保存密码」',a:true,tip:'不保存密码能保护账号安全，这是正确做法。'},
+  {e:'📷',q:'网友让你拍一张家里的照片发给他',a:false,tip:'泄露家庭环境和位置信息很危险，要拒绝。'},
+  {e:'👤',q:'有人自称是同学，在聊天软件里向你借钱',a:false,tip:'借钱前必须当面或通过电话核实身份，谨防冒充。'},
+  {e:'🛡️',q:'电脑提示系统更新，你去官方网站下载安装',a:true,tip:'通过官方渠道更新系统是安全的好习惯。'},
+  {e:'💾',q:'从不认识的网站下载免费的「游戏外挂」',a:false,tip:'来路不明的软件常带病毒，千万不要下载。'},
+  {e:'🔑',q:'把密码设置成生日，并且告诉了好朋友',a:false,tip:'密码要复杂且保密，不能告诉别人。'},
+  {e:'✅',q:'遇到弹窗广告关闭不了，就找家长或老师帮忙',a:true,tip:'遇到解决不了的问题求助大人，是正确的选择。'},
+  {e:'📱',q:'在群里看到别人转发的信息，不核实就到处传播',a:false,tip:'转发前要核实真伪，不传谣不信谣。'},
+  {e:'🤝',q:'網上认识的新朋友约你线下单独见面',a:false,tip:'不要单独见网友，安全永远是第一位。'}
+];
+let safeIdx=0;
+function initSafe(){
+  const L=$('layer-safe');L.innerHTML='';safeIdx=0;G.score=0;$('scoreVal').textContent='0';resetCombo();
+  clearInterval(G.timer);startStopwatch();showScene();
+}
+function showScene(){
+  const L=$('layer-safe');
+  if(safeIdx>=SCENES.length){setTimeout(()=>endGame(),400);return}
+  const s=SCENES[safeIdx];
+  L.innerHTML='<div class="scene"><div class="scene-emoji">'+s.e+'</div>'+
+    '<div class="scene-q"><span class="tag">第 '+(safeIdx+1)+' / '+SCENES.length+' 题</span>'+
+    '<div class="q-text">'+s.q+'</div></div>'+
+    '<div class="safe-btns"><button class="safe-btn ok" id="btnYes"><i>✅</i><span>安全</span></button>'+
+    '<button class="safe-btn bad" id="btnNo"><i>⛔</i><span>危险</span></button></div>'+
+    '<div class="feedback" id="feedback">这是安全的还是危险的？想一想再选。</div></div>';
+  const answer=ok=>{
+    if(answer.locked)return;answer.locked=true;
+    const right=(ok===s.a),fb=$('feedback'),ar=arena.getBoundingClientRect();
+    if(right){setScore(G.score+10);addCombo();Sfx.correct();
+      fb.className='feedback good';fb.textContent='✓ 答对了！'+s.tip;
+      floatScore(ar.width/2,ar.height*.3,'+10');
+      document.getElementById(ok?'btnYes':'btnNo').style.boxShadow=right?
+        '0 0 26px rgba(43,255,136,.65)':'0 0 26px rgba(255,59,92,.65)';
+    }else{resetCombo();Sfx.wrong();shake();
+      fb.className='feedback bad';fb.textContent='✗ 答错了。'+s.tip;
+      floatScore(ar.width/2,ar.height*.3,'答错了','bad')}
+    setTimeout(()=>{safeIdx++;showScene()},right?1100:1500);
+  };
+  $('btnYes').onclick=()=>answer(true);$('btnNo').onclick=()=>answer(false);
+}
+
+/* ==================== 启动 ==================== */
+refreshMenu();
+</script>
+</body>
+</html>
