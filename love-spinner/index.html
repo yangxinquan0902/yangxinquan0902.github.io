@@ -572,6 +572,58 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
         epic:['#ffd6a5','#ff9f43'], legendary:['#ffe38a','#d4a017']
       },
       rim:['#ffd45e','#d4a017','#fff2c4']
+    },
+    starry:{
+      label:'Starry 星夜', desc:'靛蓝 + 星空紫',
+      vars:{
+        '--neon':'#8b9dff','--neon2':'#6366f1','--neon3':'#dbe4ff',
+        '--bg':'#07091c','--bg2':'#101338',
+        '--tint1':'rgba(139,157,255,.17)','--tint2':'rgba(99,102,241,.17)','--tint3':'rgba(219,228,255,.09)'
+      },
+      rarities:{
+        normal:['#b9c6ff','#6d7fe6'], rare:['#9fb4ff','#4f46e5'],
+        epic:['#c4b5fd','#7c3aed'], legendary:['#e0e7ff','#a5b4fc']
+      },
+      rim:['#8b9dff','#6366f1','#dbe4ff']
+    },
+    matcha:{
+      label:'Matcha 抹茶', desc:'青柠绿 + 米黄',
+      vars:{
+        '--neon':'#a3e635','--neon2':'#4d9f6e','--neon3':'#f4e285',
+        '--bg':'#0a1207','--bg2':'#16210f',
+        '--tint1':'rgba(163,230,53,.15)','--tint2':'rgba(77,159,110,.16)','--tint3':'rgba(244,226,133,.09)'
+      },
+      rarities:{
+        normal:['#d9f99d','#84cc16'], rare:['#bef264','#65a30d'],
+        epic:['#fde68a','#ca8a04'], legendary:['#fef3c7','#facc15']
+      },
+      rim:['#a3e635','#4d9f6e','#f4e285']
+    },
+    rose:{
+      label:'Rose 蔷薇', desc:'玫红 + 覆盆子',
+      vars:{
+        '--neon':'#ff3e8f','--neon2':'#d81b60','--neon3':'#ffc2d1',
+        '--bg':'#1b0714','--bg2':'#2c0b20',
+        '--tint1':'rgba(255,62,143,.18)','--tint2':'rgba(216,27,96,.18)','--tint3':'rgba(255,194,209,.09)'
+      },
+      rarities:{
+        normal:['#ff9ab8','#f43f5e'], rare:['#ff6b9d','#e11d48'],
+        epic:['#e879f9','#a21caf'], legendary:['#ffe4e6','#fb7185']
+      },
+      rim:['#ff3e8f','#d81b60','#ffc2d1']
+    },
+    frost:{
+      label:'Frost 银霜', desc:'冰蓝白 · 清冷',
+      vars:{
+        '--neon':'#cfe9ff','--neon2':'#7ea6cc','--neon3':'#ffffff',
+        '--bg':'#0a1018','--bg2':'#111b2b',
+        '--tint1':'rgba(207,233,255,.14)','--tint2':'rgba(126,166,204,.15)','--tint3':'rgba(255,255,255,.08)'
+      },
+      rarities:{
+        normal:['#e8f4ff','#9ec5e8'], rare:['#d6ecff','#7dd3fc'],
+        epic:['#bae6fd','#818cf8'], legendary:['#ffffff','#cfe9ff']
+      },
+      rim:['#cfe9ff','#7ea6cc','#ffffff']
     }
   };
   let currentSkin = localStorage.getItem('wheelSkin') || 'neon';
