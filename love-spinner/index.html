@@ -910,6 +910,11 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     for(const p of prizes){ roll -= p.weight; if(roll<=0) return p; }
     return prizes[0];
   }
+  // 内容越多转得越快：以默认的 8 条为基准（此时速度不变），映射到 [0.6, 2.0]
+  function contentSpeedFactor(){
+    const n = prizes.length || 1;
+    return Math.max(0.6, Math.min(2.0, n / 8));
+  }
   function spin(){
     if(state.spinning || state.cruising) return;
     const forceHigh = state.pity >= 4;
@@ -923,7 +928,8 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     if(state.stopMode === 'manual'){
       // 手动停止：匀速一直转，不再自动减速；再次点击才开奖
       state.cruising = true;
-      state.cruiseSpeed = -(.08 + power*.10);   // 逆时针匀速：指针按 1,2,3,4 正向经过
+      // 逆时针匀速：内容越多转速越快（系数随条数增大）
+      state.cruiseSpeed = -(.08 + power*.10) * contentSpeedFactor();
       state.cruisePrize = prize;
       state.cruiseIdx = idx;
       state.cruiseFinalMod = finalMod;
@@ -932,7 +938,9 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     }else{
       // 自动停止：松手后减速到预设落点（原逻辑）
       // 逆时针转动：目标角度取负方向多圈，落点与 finalMod 同余
-      const target = finalMod - (TAU*6 + power*TAU*4);
+      // 内容多则多转几圈，相对更快；内容少则少转几圈
+      const contentTurns = TAU * contentSpeedFactor() * 6;
+      const target = finalMod - (contentTurns + power*TAU*4);
       const start = state.rotation, dur = 4200 + power*1200;
       state.spin = {start, target, t0:performance.now(), dur, prize, idx};
       state.spinning = true;
