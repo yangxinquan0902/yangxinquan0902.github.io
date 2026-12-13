@@ -778,7 +778,7 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     }
   };
   let currentSkin = localStorage.getItem('wheelSkin') || 'neon';
-  let segCount = prizes.length, segAngle = TAU / segCount;
+  let segCount = prizes.length, segAngle = TAU / segCount, prizesVersion = 0;
   const wheelC = $('wheelCanvas'), wctx = wheelC.getContext('2d');
   const fxC = $('fxCanvas'), fctx = fxC.getContext('2d');
   const stage = $('stage'), pointer = $('pointer'), hubBtn = $('hubBtn');
@@ -791,7 +791,8 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     overdrive:0, pity:0, sound:true,
     charging:false, power:0, spin:null,
     stopMode: localStorage.getItem('wheelStopMode') || 'manual', // manual(默认) / auto
-    cruising:false, cruiseSpeed:0, cruisePrize:null, cruiseIdx:-1 // 手动模式持续旋转
+    cruising:false, cruiseSpeed:0, cruisePrize:null, cruiseIdx:-1, // 手动模式持续旋转
+    cruiseBase:0, cruiseT0:0 // 绝对时间基准：转速不受帧率影响
   };
   let particles = [], rings = [], lastTickSeg = -1, chargeOsc = null, audioCtx = null;
   const currentPrizeEl = $('currentPrize');
@@ -820,40 +821,61 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     fxC.height = innerHeight * dpr;
     fctx.setTransform(dpr,0,0,dpr,0,0);
   }
-  function drawWheel(){
-    const rect = wheelC.getBoundingClientRect();
-    const w = rect.width, h = rect.height;
+  // 转盘静态画面缓存：内容多时避免每帧重绘上百个扇区/文字导致掉帧。
+  // 静态部分只在尺寸/内容/皮肤变化时重画；动画每帧仅旋转贴图一次。
+  let wheelCache = null, cacheCtx = null, cacheKey = '';
+  function drawWheelStatic(ctx, w, h){
     const cx = w/2, cy = h/2, R = Math.min(w,h)/2 - 6;
-    wctx.clearRect(0,0,w,h);
-    wctx.save(); wctx.translate(cx,cy); wctx.rotate(state.rotation);
+    ctx.clearRect(0,0,w,h);
+    ctx.save(); ctx.translate(cx,cy);
     const r0 = R*.44, r1 = R;
     prizes.forEach((p,i)=>{
       const a0 = i*segAngle - segAngle/2, a1 = a0 + segAngle;
       const c = rarities[p.rarity].colors;
-      const g = wctx.createRadialGradient(0,0,r0,0,0,r1);
+      const g = ctx.createRadialGradient(0,0,r0,0,0,r1);
       g.addColorStop(0, shade(c[0],-18));
       g.addColorStop(.72, shade(c[0],6));
       g.addColorStop(1, shade(c[1],-6));
-      wctx.beginPath();
-      wctx.moveTo(Math.cos(a0)*r0, Math.sin(a0)*r0);
-      wctx.arc(0,0,r1,a0,a1);
-      wctx.arc(0,0,r0,a1,a0,true);
-      wctx.closePath();
-      wctx.fillStyle = g; wctx.fill();
-      wctx.strokeStyle = 'rgba(255,255,255,.22)'; wctx.lineWidth = 2; wctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a0)*r0, Math.sin(a0)*r0);
+      ctx.arc(0,0,r1,a0,a1);
+      ctx.arc(0,0,r0,a1,a0,true);
+      ctx.closePath();
+      ctx.fillStyle = g; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 2; ctx.stroke();
 
       const mid = a0 + segAngle/2;
-      wctx.save(); wctx.rotate(mid);
+      ctx.save(); ctx.rotate(mid);
       const fontSize = Math.max(11, Math.min(R*.085, R*segAngle*.30));
-      wctx.font = `700 ${fontSize}px "Microsoft YaHei",sans-serif`;
-      const label = ellipsisText(wctx, `${i+1}. ${p.name}`, R*.48);
-      wctx.fillStyle = '#fff'; wctx.textAlign='center'; wctx.textBaseline='middle';
-      wctx.shadowColor = 'rgba(0,0,0,.55)'; wctx.shadowBlur = 4;
-      wctx.fillText(label, R*.72, 0);
-      wctx.restore();
+      ctx.font = `700 ${fontSize}px "Microsoft YaHei",sans-serif`;
+      const label = ellipsisText(ctx, `${i+1}. ${p.name}`, R*.48);
+      ctx.fillStyle = '#fff'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 4;
+      ctx.fillText(label, R*.72, 0);
+      ctx.restore();
     });
+    ctx.restore();
+  }
+  function drawWheel(){
+    const rect = wheelC.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    const cx = w/2, cy = h/2, R = Math.min(w,h)/2 - 6;
+    const key = `${w}|${h}|${prizesVersion}|${currentSkin}`;
+    if(!wheelCache || key !== cacheKey){
+      cacheKey = key;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if(!wheelCache) wheelCache = document.createElement('canvas');
+      wheelCache.width = Math.max(1, Math.round(w*dpr));
+      wheelCache.height = Math.max(1, Math.round(h*dpr));
+      cacheCtx = wheelCache.getContext('2d');
+      cacheCtx.setTransform(dpr,0,0,dpr,0,0);
+      drawWheelStatic(cacheCtx, w, h);
+    }
+    wctx.clearRect(0,0,w,h);
+    // 旋转的只有扇区盘，外圈 rim 保持静止
+    wctx.save(); wctx.translate(cx,cy); wctx.rotate(state.rotation);
+    wctx.drawImage(wheelCache, -cx, -cy, w, h);
     wctx.restore();
-    // rim
     const rimColors = skins[currentSkin].rim;
     const rim = wctx.createLinearGradient(0,0,w,h);
     rim.addColorStop(0,rimColors[0]); rim.addColorStop(.5,rimColors[1]); rim.addColorStop(1,rimColors[2]);
@@ -910,11 +932,13 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     for(const p of prizes){ roll -= p.weight; if(roll<=0) return p; }
     return prizes[0];
   }
-  // 内容越多转得越快：以默认的 8 条为基准（此时速度不变）
-  // 用对数缓和增长，避免过早封顶——42 条与 100 条也能拉开速度差
+  // 转速倍率：条数越少转得越慢，条数越多转得越快。
+  // 与条数成正比，钳制在 0.3~6，避免极端内容下过快或过慢：
+  //   2 条=0.30x、8 条≈0.32x、42 条≈1.68x、100 条=4.0x
+  // 手动模式与自动模式共用此倍率，保证两种玩法手感一致。
   function contentSpeedFactor(){
-    const n = prizes.length || 1;
-    return Math.max(0.7, Math.min(2.4, 1 + Math.log(n / 8) * 0.32));
+    const n = Math.max(1, prizes.length || 1);
+    return Math.max(0.3, Math.min(6, n / 25));
   }
   function spin(){
     if(state.spinning || state.cruising) return;
@@ -930,7 +954,10 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
       // 手动停止：匀速一直转，不再自动减速；再次点击才开奖
       state.cruising = true;
       // 逆时针匀速：内容越多转速越快（系数随条数增大）
-      state.cruiseSpeed = -(.08 + power*.10) * contentSpeedFactor();
+      // 用"每秒角度"表示速度，动画按真实经过时间换算，掉帧也不减速
+      state.cruiseSpeed = -(.018 + power*.024) * contentSpeedFactor() * 60;
+      state.cruiseBase = state.rotation;
+      state.cruiseT0 = performance.now();
       state.cruisePrize = prize;
       state.cruiseIdx = idx;
       state.cruiseFinalMod = finalMod;
@@ -940,8 +967,8 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
       // 自动停止：松手后减速到预设落点（原逻辑）
       // 逆时针转动：目标角度取负方向多圈，落点与 finalMod 同余
       // 内容多则多转几圈，相对更快；内容少则少转几圈
-      const contentTurns = TAU * contentSpeedFactor() * 6;
-      const target = finalMod - (contentTurns + power*TAU*4);
+      const contentTurns = TAU * contentSpeedFactor() * 1.3;
+      const target = finalMod - (contentTurns + power*TAU*1);
       const start = state.rotation, dur = 4200 + power*1200;
       state.spin = {start, target, t0:performance.now(), dur, prize, idx};
       state.spinning = true;
@@ -1074,6 +1101,7 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     });
     segCount = prizes.length;
     segAngle = TAU / segCount;
+    prizesVersion++;
     lastTickSeg = -1;
     drawWheel();
     return true;
@@ -1313,8 +1341,12 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
 
   /* ---------- animation ---------- */
   function easeOutQuint(t){ return 1 - Math.pow(1-t,5); }
+  let lastFrameTime = 0;
   function animate(now){
     requestAnimationFrame(animate);
+    // 按真实时间差推进旋转：内容多导致掉帧时，转速不会被拖慢
+    const dt = lastFrameTime ? Math.min(100, now - lastFrameTime) : 16.67;
+    lastFrameTime = now;
     if(state.charging){
       state.power = Math.min(1, state.power + .012);
       const s = 1 - state.power*.18;
@@ -1324,8 +1356,9 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
       pointer.style.transform = 'translateX(-50%)';
     }
     if(state.cruising){
-      // 手动模式持续匀速旋转，不减速、不停止
-      state.rotation = (state.rotation + state.cruiseSpeed) % TAU;
+      // 手动模式持续匀速旋转：按绝对时间算角度，掉帧不影响转速
+      const elapsed = (now - state.cruiseT0)/1000;
+      state.rotation = state.cruiseBase + state.cruiseSpeed * elapsed;
       const ptr = ((-Math.PI/2 - state.rotation) % TAU + TAU) % TAU;
       const seg = Math.round(ptr/segAngle) % prizes.length;
       if(seg!==lastTickSeg){ lastTickSeg=seg; playTick(.5); setCurrentLabel(prizes[seg]); }
@@ -1407,7 +1440,14 @@ canvas#wheelCanvas{display:block;width:100%;height:100%;border-radius:50%}
     o.connect(g).connect(audioCtx.destination);
     o.start(audioCtx.currentTime+when); o.stop(audioCtx.currentTime+when+dur);
   }
-  function playTick(v){ beep(620+Math.random()*120,.04,'square',.05*v); }
+  // 音效节流：条数多/转速快时扇区切换极频繁，限制滴答声频率避免每帧创建音频节点拖垮主线程
+  let lastTickAt = 0;
+  function playTick(v){
+    const now = performance.now();
+    if(now - lastTickAt < 32) return;
+    lastTickAt = now;
+    beep(620+Math.random()*120,.04,'square',.05*v);
+  }
   function startChargeSound(){
     if(!audioCtx||!state.sound||chargeOsc) return;
     chargeOsc = audioCtx.createOscillator();
