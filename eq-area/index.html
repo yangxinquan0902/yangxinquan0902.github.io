@@ -65,7 +65,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;ma
 .btn:active{transform:translateY(0) scale(.985)}
 .btn.primary{background:linear-gradient(140deg,var(--c1),var(--c2));border-color:transparent;box-shadow:0 10px 28px -14px rgba(63,143,109,.9)}
 .btn.icon{padding:11px 14px;font-size:16px}
-.btn.seq{background:linear-gradient(140deg,#8adcb4,#4a9a76 60%,#3a8161);border-color:rgba(255,255,255,.16);color:#06231a;letter-spacing:.3px;
+.btn.seq{background:linear-gradient(140deg,#8adcb4,#4a9a76 60%,#3a8161);border-color:rgba(255,255,255,.16);color:#fff;letter-spacing:.3px;
   box-shadow:0 10px 26px -12px rgba(63,143,109,.95),inset 0 1px 0 rgba(255,255,255,.45);animation:seqPulse 3s ease-in-out infinite}
 .btn.seq:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(63,143,109,1),inset 0 1px 0 rgba(255,255,255,.55)}
 @keyframes seqPulse{0%,100%{box-shadow:0 10px 26px -12px rgba(63,143,109,.9),inset 0 1px 0 rgba(255,255,255,.45),0 0 0 0 rgba(108,199,155,.34)}50%{box-shadow:0 10px 26px -12px rgba(63,143,109,.95),inset 0 1px 0 rgba(255,255,255,.5),0 0 0 8px rgba(108,199,155,0)}}
@@ -74,9 +74,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;ma
 
 .tab{position:relative;border:1px solid rgba(255,255,255,.065);background:rgba(255,255,255,.028);color:#9db5a8;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:800;cursor:pointer;transition:all .3s var(--ease);display:flex;align-items:center;gap:9px;overflow:hidden;backdrop-filter:blur(12px);letter-spacing:.2px}
 .tab:hover{color:var(--txt);transform:translateY(-2px);border-color:rgba(108,199,155,.32);background:rgba(255,255,255,.055)}
-.tab.active{color:#06231a;border-color:rgba(255,255,255,.22);background:linear-gradient(140deg,#8adcb4,#4f9f7b 58%,#3a8161);
+.tab.active{color:#fff;border-color:rgba(255,255,255,.22);background:linear-gradient(140deg,#8adcb4,#4f9f7b 58%,#3a8161);
   box-shadow:0 12px 30px -14px rgba(63,143,109,.95),inset 0 1px 0 rgba(255,255,255,.5)}
-.tab.active .badge{background:rgba(0,0,0,.16);color:#06231a}
+.tab.active .badge{background:rgba(0,0,0,.16);color:#fff}
 .tab .badge{font-size:10.5px;background:rgba(255,255,255,.08);padding:2px 7px;border-radius:999px;font-weight:800;letter-spacing:0;font-variant-numeric:tabular-nums}
 .hint{color:var(--dim);font-size:12px;margin:16px 2px 22px;letter-spacing:.45px}
 .hint b{color:#a9d8be;font-weight:800}
@@ -85,7 +85,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;ma
 .group-title .dot{width:8px;height:8px;border-radius:50%;background:var(--c1);box-shadow:0 0 16px rgba(108,199,155,.9);flex:none}
 .group-title .cnt{font-size:11px;color:var(--muted);font-weight:700;background:rgba(255,255,255,.05);padding:3px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.06)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.072);border-radius:20px;padding:21px 22px 18px;backdrop-filter:blur(16px) saturate(120%);cursor:pointer;
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.072);border-radius:20px;padding:21px 22px 18px;backdrop-filter:blur(16px) saturate(120%);cursor:pointer;
   transition:transform .38s var(--ease),border-color .38s,box-shadow .38s,background .38s;overflow:hidden;animation:rise .55s both;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 18px 40px -30px rgba(0,0,0,.95)}
 @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
@@ -101,14 +101,19 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;ma
   box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 0 0 1px rgba(108,199,155,.35),0 0 54px -14px rgba(63,143,109,.75);animation:playingGlow 2.4s ease-in-out infinite}
 @keyframes playingGlow{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 1px rgba(108,199,155,.5),0 0 74px -12px rgba(63,143,109,.95)}}
 .card .num{position:absolute;top:17px;right:19px;font-size:11px;font-weight:800;letter-spacing:.8px;color:rgba(255,255,255,.22);font-variant-numeric:tabular-nums;transition:color .3s}
-.cat-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;letter-spacing:.3px;line-height:1;color:#a9d8be;background:rgba(108,199,155,.1);border:1px solid rgba(108,199,155,.26);border-radius:999px;padding:5px 10px;margin-bottom:11px;position:relative;z-index:1;max-width:calc(100% - 40px)}
-.scene{font-size:14.6px;font-weight:600;color:#b3cabe;line-height:1.62;margin-bottom:10px;padding-right:46px;position:relative;z-index:1;letter-spacing:.2px}
-.answer{font-size:16.5px;line-height:1.7;font-weight:800;letter-spacing:.2px;background:linear-gradient(96deg,#f2f8f4,#a9cbb6 88%);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;z-index:1}
-.card.rt .answer{font-size:17.5px;line-height:1.68}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 11px;position:relative;z-index:1}
+.card-top .num{position:static;top:auto;right:auto}
+.cat-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;letter-spacing:.3px;line-height:1;color:#a9d8be;background:rgba(108,199,155,.1);border:1px solid rgba(108,199,155,.26);border-radius:999px;padding:5px 10px;position:relative;z-index:1;white-space:nowrap;flex-shrink:0}
+.wrong-card{border-color:rgba(232,140,140,.28)!important}
+.wrong-badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;color:#e8a0a0;background:rgba(232,140,140,.12);border:1px solid rgba(232,140,140,.3);border-radius:999px;padding:5px 10px;white-space:nowrap;flex-shrink:0}
+.wrong-tip{font-size:12.5px;color:#e8c463;line-height:1.6;margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:rgba(232,196,99,.07);border:1px solid rgba(232,196,99,.16);position:relative;z-index:1}
+.scene{font-size:16.6px;font-weight:600;color:#b3cabe;line-height:1.62;margin-bottom:10px;padding-right:46px;position:relative;z-index:1;letter-spacing:.2px}
+.answer{font-size:18.5px;line-height:1.7;font-weight:800;letter-spacing:.2px;background:linear-gradient(96deg,#f2f8f4,#a9cbb6 88%);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;z-index:1}
+.card.rt .answer{font-size:19.5px;line-height:1.68}
 /* 「你回：」与「对象发：」：整行绿色实色字，不加底色不加竖线 */
 .answer.hl{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#6cc79b}
 .answer.hl .you{display:inline;color:#6cc79b;font-weight:900;margin-right:1px;letter-spacing:.6px}
-.card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px;padding-right:58px;position:relative;z-index:1}
+.card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:auto;padding-top:18px;padding-right:58px;position:relative;z-index:1}
 .mini{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.045);color:#9fb6aa;border-radius:10px;padding:6px 0;flex:1 1 0;min-width:0;max-width:134px;justify-content:center;font-size:12.5px;font-weight:700;letter-spacing:.2px;cursor:pointer;
   transition:background .24s var(--ease),color .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease);display:inline-flex;align-items:center;gap:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .mini:hover{color:#e6f5ec;border-color:rgba(108,199,155,.45);background:rgba(108,199,155,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 22px -16px rgba(63,143,109,.9)}
@@ -124,7 +129,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;ma
 .pager{display:flex;align-items:center;justify-content:center;gap:8px;margin:34px 0 12px;flex-wrap:wrap}
 .pager button{border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.04);color:#93ac9f;border-radius:10px;min-width:38px;padding:9px 13px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .25s var(--ease);font-variant-numeric:tabular-nums}
 .pager button:hover:not(:disabled){color:#fff;border-color:rgba(108,199,155,.45);background:rgba(108,199,155,.13);transform:translateY(-1px)}
-.pager button.on{color:#06231a;border-color:rgba(255,255,255,.2);background:linear-gradient(140deg,#8adcb4,#4f9f7b 60%,#3a8161);box-shadow:0 10px 22px -14px rgba(63,143,109,.95),inset 0 1px 0 rgba(255,255,255,.4)}
+.pager button.on{color:#fff;border-color:rgba(255,255,255,.2);background:linear-gradient(140deg,#8adcb4,#4f9f7b 60%,#3a8161);box-shadow:0 10px 22px -14px rgba(63,143,109,.95),inset 0 1px 0 rgba(255,255,255,.4)}
 .pager button:disabled{opacity:.3;cursor:not-allowed}
 .pager .dots{color:var(--dim);padding:0 2px}
 .pager .pinfo2{color:var(--dim);font-size:11.5px;margin-left:12px;letter-spacing:.3px}
@@ -141,7 +146,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;ma
 .pbtn{border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.055);color:var(--txt);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;cursor:pointer;transition:all .26s var(--ease);font-size:15px;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .pbtn:hover{background:rgba(108,199,155,.2);border-color:rgba(108,199,155,.35);transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 22px -16px rgba(63,143,109,.9)}
 .pbtn:active{transform:scale(.94)}
-.pbtn.main{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#8adcb4,#4f9f7b 58%,#36805f);border-color:rgba(255,255,255,.2);color:#06231a;font-size:17px;
+.pbtn.main{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#8adcb4,#4f9f7b 58%,#36805f);border-color:rgba(255,255,255,.2);color:#fff;font-size:17px;
   box-shadow:0 12px 26px -14px rgba(63,143,109,1),inset 0 1px 0 rgba(255,255,255,.5)}
 .pbtn.main:hover{box-shadow:0 16px 32px -14px rgba(63,143,109,1),inset 0 1px 0 rgba(255,255,255,.6)}
 .pinfo{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
@@ -232,10 +237,10 @@ select option{background:#14201a}
  .group-title{font-size:16px;margin:26px 0 14px}
  .card{padding:17px 17px 14px;border-radius:18px}
  .card:hover{transform:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 18px 40px -30px rgba(0,0,0,.95)}
- .scene{font-size:14px;padding-right:38px;margin-bottom:9px}
- .answer{font-size:15.5px;line-height:1.66}
- .card.rt .answer{font-size:16.5px}
- .card-actions{gap:10px;margin-top:15px;padding-right:46px}
+ .scene{font-size:16px;padding-right:38px;margin-bottom:9px}
+ .answer{font-size:17.5px;line-height:1.66}
+ .card.rt .answer{font-size:18.5px}
+ .card-actions{gap:10px;margin-top:auto;padding-top:15px;padding-right:46px}
  .mini{padding:6px 0;flex:1 1 0;min-width:0;max-width:none;font-size:12px}
  .player{gap:9px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));bottom:0;border-radius:0}
  .pbtn{width:33px;height:33px;border-radius:11px;font-size:13px}.pbtn.main{width:41px;height:41px;border-radius:13px;font-size:16px}
@@ -257,6 +262,155 @@ select option{background:#14201a}
  .pbtn{width:32px;height:32px}.pbtn.main{width:40px;height:40px}
 }
 .btn,.tab,.card,.voice,.mini,.pbtn,.pclose{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* ===== 修炼模式 · 新增功能样式 ===== */
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.searchbox{flex:1 1 220px;min-width:180px;position:relative}
+.searchbox input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:13px;padding:11px 62px 11px 15px;font-size:13.5px;color:var(--txt);outline:none;transition:all .28s var(--ease)}
+.searchbox input:focus{border-color:rgba(108,199,155,.5);background:rgba(255,255,255,.08);box-shadow:0 0 0 3px rgba(108,199,155,.08)}
+.searchbox input::placeholder{color:var(--dim)}
+.searchbox .sicon{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none;opacity:.7}
+.searchbox .sclear{position:absolute;right:38px;top:50%;transform:translateY(-50%);width:19px;height:19px;border-radius:50%;border:none;background:rgba(255,255,255,.14);color:var(--txt);font-size:12px;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1;padding:0}
+.searchbox.has .sclear{display:flex}
+.modebtn{border:1px solid var(--bd);background:rgba(255,255,255,.05);color:#9db5a8;border-radius:13px;padding:11px 15px;font-size:13px;font-weight:700;cursor:pointer;transition:all .28s var(--ease);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.modebtn:hover{border-color:rgba(108,199,155,.45);color:var(--txt);transform:translateY(-1px)}
+.modebtn.on{background:linear-gradient(140deg,#8adcb4,#4f9f7b 58%,#3a8161);border-color:rgba(255,255,255,.2);color:#fff;box-shadow:0 10px 22px -14px rgba(63,143,109,.95)}
+.searchstat{font-size:12px;color:var(--muted);margin:6px 2px 14px}
+.srchit{color:#a9d8be;font-weight:800}
+.mtag{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);white-space:nowrap}
+.mtag[data-l="0"]{color:#e8c463;border-color:rgba(232,196,99,.3);background:rgba(232,196,99,.08)}
+.mtag[data-l="1"]{color:#8ec5ff;border-color:rgba(142,197,255,.3);background:rgba(142,197,255,.08)}
+.mtag[data-l="2"]{color:#7fe0a8;border-color:rgba(127,224,168,.32);background:rgba(127,224,168,.09)}
+.lvbtns{display:flex;gap:7px;margin-top:11px}
+.lvbtn{flex:1;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);color:#9fb6aa;border-radius:10px;padding:7px 4px;font-size:11.5px;font-weight:700;cursor:pointer;transition:.24s var(--ease)}
+.lvbtn:hover{color:#fff;border-color:rgba(108,199,155,.4)}
+.lvbtn.s0.on{color:#e8c463;border-color:rgba(232,196,99,.5);background:rgba(232,196,99,.12)}
+.lvbtn.s1.on{color:#8ec5ff;border-color:rgba(142,197,255,.5);background:rgba(142,197,255,.12)}
+.lvbtn.s2.on{color:#7fe0a8;border-color:rgba(127,224,168,.5);background:rgba(127,224,168,.12)}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,10,8,.7);backdrop-filter:blur(8px)}
+.modal.open{display:flex}
+.modal-box{width:min(660px,100%);max-height:88vh;overflow-y:auto;background:linear-gradient(165deg,#15271f,#0e1a15);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:26px;box-shadow:0 30px 90px -30px #000,inset 0 1px 0 rgba(255,255,255,.07);animation:modalIn .4s var(--ease)}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:20px}
+.modal-head h2{font-size:21px;font-weight:900;background:linear-gradient(96deg,#fff,#a9d8be);-webkit-background-clip:text;background-clip:text;color:transparent}
+.modal-head p{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.6}
+.modal-close{flex:none;width:42px;height:42px;border-radius:13px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.1);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:.26s var(--ease)}
+.modal-close:hover{background:rgba(63,143,109,.4);transform:rotate(90deg)}
+.prac-scene{font-size:19px;font-weight:800;line-height:1.6;padding:22px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--bd);margin-bottom:16px}
+.prac-cat{font-size:11px;font-weight:800;color:#a9d8be;letter-spacing:.5px;margin:0 0 12px 0;display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.qz-head .qz-score #qzScoreNum{white-space:nowrap}
+.prac-answer{font-size:18px;font-weight:800;line-height:1.7;padding:22px;border-radius:16px;background:linear-gradient(150deg,rgba(108,199,155,.16),rgba(63,143,109,.06));border:1px solid rgba(108,199,155,.32);margin:16px 0 0;display:none}
+.prac-answer.show{display:block;animation:fadeIn .35s var(--ease) both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.prac-actions{display:flex;gap:10px;flex-wrap:wrap}
+.prac-actions .btn{flex:1;justify-content:center;min-width:120px}
+.prac-progress{font-size:11.5px;color:var(--dim);margin-top:18px;text-align:center;letter-spacing:.4px}
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.dash-card{background:rgba(255,255,255,.045);border:1px solid var(--bd);border-radius:16px;padding:17px 12px;text-align:center}
+.dash-card .dv{font-size:27px;font-weight:900;background:linear-gradient(120deg,#8adcb4,#4f9f7b);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;line-height:1.2}
+.dash-card .dl{font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.3px}
+.dash-sec{background:rgba(255,255,255,.035);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:12px}
+.dash-sec h3{font-size:12px;color:var(--muted);letter-spacing:1.5px;font-weight:800;margin-bottom:14px;text-transform:uppercase}
+.heat{display:flex;gap:5px;flex-wrap:wrap}
+.heat i{width:15px;height:15px;border-radius:4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.05);display:block}
+.heat i.l1{background:rgba(63,143,109,.4)}.heat i.l2{background:rgba(108,199,155,.72)}.heat i.l3{background:#8adcb4;box-shadow:0 0 10px rgba(108,199,155,.5)}
+.dash-note{font-size:11.5px;color:var(--dim);line-height:1.8;margin-top:10px}
+.mastery-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.06);margin-bottom:9px}
+.mastery-bar i{display:block;height:100%}
+.mastery-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.mastery-legend span{display:inline-flex;align-items:center;gap:6px}
+.mastery-legend b{width:9px;height:9px;border-radius:3px;display:inline-block}
+.dash-reset{margin-top:14px;font-size:11.5px;color:var(--dim);text-align:right}
+.dash-reset button{border:none;background:none;color:#c98a8a;cursor:pointer;font-size:11.5px;text-decoration:underline;padding:4px}
+/* 情景判断 */
+.qz-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;font-size:11.5px;color:var(--muted)}
+.qz-head .qz-score{color:#a9d8be;font-weight:800;display:inline-flex;align-items:center;gap:10px}
+.qz-refresh{border:1px solid rgba(108,199,155,.35);background:rgba(108,199,155,.1);color:#a9d8be;border-radius:9px;padding:5px 11px;font-size:11px;font-weight:800;cursor:pointer;transition:.24s var(--ease)}
+.qz-refresh:hover{background:rgba(108,199,155,.22);color:#fff;transform:translateY(-1px)}
+.qz-prog{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:18px}
+.qz-prog i{display:block;height:100%;background:linear-gradient(90deg,#8adcb4,#4f9f7b);border-radius:99px;transition:width .4s var(--ease)}
+.qz-scene{display:flex;align-items:center;gap:14px;font-size:17.5px;font-weight:800;line-height:1.62;padding:20px 22px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--bd);margin-bottom:8px;text-align:left}
+.qz-cat{flex:0 0 auto;display:inline-block;font-size:10.5px;font-weight:800;color:#a9d8be;letter-spacing:.5px;padding:3px 9px;border-radius:99px;background:rgba(108,199,155,.12);border:1px solid rgba(108,199,155,.25);white-space:nowrap}
+.qz-qtext{flex:1;text-align:left}
+.qz-opts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.qz-opt{text-align:left;border:1.5px solid var(--bd);background:rgba(255,255,255,.035);color:var(--txt);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;cursor:pointer;transition:.24s var(--ease);display:flex;gap:11px;align-items:flex-start}
+.qz-opt:hover:not(.locked){border-color:rgba(108,199,155,.5);background:rgba(108,199,155,.07);transform:translateX(3px)}
+.qz-opt .k{flex:none;width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:12px;font-weight:900;color:#9fb6aa}
+.qz-opt.locked{cursor:default}
+.qz-opt.right{border-color:rgba(127,224,168,.6);background:rgba(127,224,168,.12)}
+.qz-opt.right .k{background:rgba(127,224,168,.28);color:#c9f5dc}
+.qz-opt.wrong{border-color:rgba(224,127,127,.5);background:rgba(224,127,127,.1)}
+.qz-opt.wrong .k{background:rgba(224,127,127,.25);color:#f5c9c9}
+.qz-exp{margin-top:14px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--bd);animation:fadeIn .35s var(--ease) both}
+.qz-exp .verdict{font-size:13px;font-weight:900;margin-bottom:12px;letter-spacing:.3px}
+.qz-exp .verdict.good{color:#7fe0a8}.qz-exp .verdict.bad{color:#e8c463}
+.qz-wrong-note{font-size:12px;font-weight:800;color:#e8a0a0;background:rgba(232,160,160,.1);border:1px solid rgba(232,160,160,.28);border-radius:10px;padding:8px 12px;margin:-4px 0 14px;letter-spacing:.3px}
+.qz-explain{display:flex;gap:9px;font-size:12.5px;line-height:1.65;color:#a9bcb1;margin-bottom:9px}
+.qz-explain b{flex:none;color:#e8c463;font-weight:900}
+.qz-explain.ok b{color:#7fe0a8}
+.qz-tip{margin-top:12px;padding:12px 15px;border-radius:12px;background:linear-gradient(140deg,rgba(108,199,155,.14),rgba(63,143,109,.05));border:1px solid rgba(108,199,155,.28);font-size:12.5px;line-height:1.65;color:#cfe9db}
+.qz-tip b{color:#8adcb4}
+.qz-next{margin-top:16px;width:100%;justify-content:center}
+.qz-done{text-align:center;padding:16px 4px}
+.qz-done .big{font-size:52px;font-weight:900;background:linear-gradient(120deg,#8adcb4,#4f9f7b);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.qz-done .lbl{font-size:13px;color:var(--muted);margin:6px 0 18px}
+.qz-done .msg{font-size:15px;line-height:1.7;color:#cfe9db;padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--bd);margin-bottom:18px}
+/* 成长等级 */
+.rank-card{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;margin-bottom:16px;background:linear-gradient(135deg,rgba(108,199,155,.16),rgba(63,143,109,.05));border:1px solid rgba(108,199,155,.3);position:relative;overflow:hidden}
+.rank-card::after{content:'';position:absolute;right:-30px;top:-40px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,rgba(108,199,155,.18),transparent 70%)}
+.rank-badge{flex:none;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px -10px rgba(63,143,109,.9)}
+.rank-info{flex:1;min-width:0;position:relative;z-index:1}
+.rank-info .rk-top{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.rank-info .rk-name{font-size:19px;font-weight:900;color:#eafff4}
+.rank-info .rk-lv{font-size:11px;font-weight:800;color:#a9d8be;letter-spacing:.5px}
+.rank-info .rk-desc{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.rank-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
+.rank-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8adcb4,#4f9f7b);transition:width .6s var(--ease)}
+.rank-info .rk-next{font-size:10.5px;color:var(--dim);margin-top:6px}
+/* 判断力测评 */
+.qz-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.qz-stat-cell{background:rgba(255,255,255,.045);border:1px solid var(--bd);border-radius:13px;padding:14px 10px;text-align:center}
+.qz-stat-cell .v{font-size:22px;font-weight:900;color:#a9d8be;font-variant-numeric:tabular-nums;line-height:1.2}
+.qz-stat-cell .l{font-size:10.5px;color:var(--muted);margin-top:5px}
+.qz-stat-note{font-size:11.5px;color:var(--dim);line-height:1.7}
+/* 急救卡 */
+.sos-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.sos-tab{border:1px solid var(--bd);background:rgba(255,255,255,.04);color:#9db5a8;border-radius:11px;padding:8px 13px;font-size:12px;font-weight:700;cursor:pointer;transition:.24s var(--ease)}
+.sos-tab:hover{border-color:rgba(108,199,155,.45);color:var(--txt)}
+.sos-tab.on{background:linear-gradient(140deg,#8adcb4,#4f9f7b);border-color:rgba(255,255,255,.2);color:#fff}
+.sos-list{display:flex;flex-direction:column;gap:10px}
+.sos-card{padding:15px 17px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--bd);cursor:pointer;transition:.24s var(--ease);animation:fadeIn .3s var(--ease) both}
+.sos-card:hover{border-color:rgba(108,199,155,.4);background:rgba(108,199,155,.05)}
+.sos-card .sc-q{font-size:12.5px;color:#8ec5ff;font-weight:700;margin-bottom:7px}
+.sos-card .sc-a{font-size:14.5px;line-height:1.65;color:#eafff4;font-weight:600}
+.sos-card .sc-hint{font-size:10.5px;color:var(--dim);margin-top:8px}
+.sos-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.sos-acts .mini{flex:0 0 auto}
+/* 导出按钮 */
+.export-btns{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.export-btns .btn{flex:1;justify-content:center;min-width:130px}
+/* 跟读录音 */
+.rec-ref{font-size:16px;font-weight:700;line-height:1.7;padding:18px 20px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid var(--bd);margin-bottom:12px}
+.rec-ref .rr-q{font-size:12px;color:#8ec5ff;font-weight:700;margin-bottom:7px}
+.rec-demo{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.rec-demo-tip{font-size:11px;color:var(--dim)}
+.rec-stage{text-align:center;padding:22px 12px 26px;border-radius:18px;background:linear-gradient(165deg,rgba(108,199,155,.08),rgba(255,255,255,.02));border:1px solid var(--bd);margin-bottom:16px}
+.rec-mic{font-size:52px;line-height:1;filter:grayscale(.4);transition:.3s var(--ease)}
+.rec-mic.recording{filter:none;animation:micPulse 1.1s ease-in-out infinite}
+@keyframes micPulse{0%,100%{transform:scale(1);text-shadow:0 0 0 rgba(255,90,90,0)}50%{transform:scale(1.13);text-shadow:0 0 26px rgba(255,90,90,.65)}}
+.rec-time{font-size:26px;font-weight:900;color:#eafff4;font-variant-numeric:tabular-nums;margin-top:12px;line-height:1.2}
+.rec-status{font-size:12px;color:var(--muted);margin-top:8px}
+.rec-controls{display:flex;gap:9px;flex-wrap:wrap}
+.rec-controls .btn{flex:1;justify-content:center;min-width:110px;font-size:13px}
+.rec-controls .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.rec-controls .btn.act-rec{background:linear-gradient(140deg,#f07a7a,#c94f4f);color:#fff;border-color:rgba(255,255,255,.2)}
+.rec-note{font-size:11.5px;color:var(--dim);line-height:1.7;margin-top:14px;text-align:center}
+@media(max-width:560px){
+ .rec-controls .btn{min-width:calc(50% - 5px)}
+ .dash-grid{grid-template-columns:repeat(2,1fr)}
+ .modal{padding:12px}.modal-box{padding:20px 17px}
+ .toolbar .modebtn{flex:1 1 auto;justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -275,6 +429,18 @@ select option{background:#14201a}
     </div>
   </header>
 
+  <div class="toolbar">
+    <div class="searchbox" id="searchBox">
+      <input type="text" id="searchInput" placeholder="搜场景 / 关键词，如：拒绝、敬酒、加薪…" autocomplete="off">
+      <button class="sclear" id="searchClear" aria-label="清空搜索">✕</button>
+      <span class="sicon">🔍</span>
+    </div>
+    <button class="modebtn" id="sosBtn">🆘 急救卡</button>
+    <button class="modebtn" id="quizBtn">⚖️ 情景判断</button>
+    <button class="modebtn" id="practiceBtn">🎯 盲盒练习</button>
+    <button class="modebtn" id="dashBtn">📊 成长中心</button>
+  </div>
+  <div class="searchstat" id="searchStat" style="display:none"></div>
   <nav class="tabs" id="tabs"></nav>
   <div class="hint" id="hint"></div>
   <main id="content"></main>
@@ -336,6 +502,109 @@ select option{background:#14201a}
 </aside>
 <div class="toast" id="toast"></div>
 
+<!-- 盲盒练习 -->
+<div class="modal" id="practiceModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div><h2>🎯 盲盒练习</h2><p>随机抽一个场景，先在心里想好你怎么说，再看参考话术，然后换一题接着练。</p></div>
+      <button class="modal-close" id="practiceClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="prac-scene" id="pracScene">准备中…</div>
+    <div class="prac-actions">
+      <button class="btn primary" id="pracShow">👀 看参考话术</button>
+      <button class="btn" id="pracNext">🎲 换一题</button>
+    </div>
+    <div class="prac-answer" id="pracAnswer"></div>
+    <div class="prac-progress" id="pracProgress"></div>
+  </div>
+</div>
+
+<!-- 跟读录音 -->
+<div class="modal" id="recModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div><h2>🎤 跟读练习</h2><p>先听示范，再自己说一遍录下来，回放对比。录音只存在你自己设备上，不会上传。</p></div>
+      <button class="modal-close" id="recClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="rec-ref" id="recRef"></div>
+    <div class="rec-demo">
+      <button class="btn" id="recDemoBtn">🔊 听示范朗读</button>
+      <span class="rec-demo-tip">先听标准说法，再开口跟读</span>
+    </div>
+    <div class="rec-stage">
+      <div class="rec-mic" id="recMic">🎙️</div>
+      <div class="rec-time" id="recTime">00:00</div>
+      <div class="rec-status" id="recStatus">点击下方按钮开始录音</div>
+    </div>
+    <div class="rec-controls">
+      <button class="btn primary" id="recStart">● 开始录音</button>
+      <button class="btn" id="recStop" disabled>■ 停止</button>
+      <button class="btn" id="recPlay" disabled>▶️ 回放我的</button>
+      <button class="btn" id="recDelete" disabled>🗑️ 删除</button>
+    </div>
+    <div class="rec-note" id="recNote"></div>
+  </div>
+</div>
+
+<!-- 急救卡 -->
+<div class="modal" id="sosModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div><h2>🆘 高情商急救卡</h2><p>被冒犯、被催、被拒绝、被劝酒……遇到突发场景，一键查到能直接用的话术。点任意卡片可朗读。</p></div>
+      <button class="modal-close" id="sosClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="sos-tabs" id="sosTabs"></div>
+    <div class="sos-list" id="sosList"></div>
+  </div>
+</div>
+
+<!-- 情景判断 -->
+<div class="modal" id="quizModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div><h2 id="quizTitle">⚖️ 情景判断</h2><p id="quizDesc">真实两难场景，4 个回复只有 1 个是高情商。选完看逐项解析，练的是"判断力"——这才是从"看懂"到"会用"的关键。</p></div>
+      <button class="modal-close" id="quizClose" aria-label="关闭">✕</button>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<!-- 学习数据 -->
+<div class="modal" id="dashModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div><h2>📊 我的学习数据</h2><p>你的每一次朗读、练习和收藏，都记在这里。数据只存在你自己的设备上。</p></div>
+      <button class="modal-close" id="dashClose" aria-label="关闭">✕</button>
+    </div>
+    <div class="rank-card" id="rankCard"></div>
+    <div class="dash-grid" id="dashGrid"></div>
+    <div class="dash-sec">
+      <h3>⚖️ 判断力测评</h3>
+      <div id="quizStat"></div>
+    </div>
+    <div class="dash-sec">
+      <h3>收藏掌握度</h3>
+      <div class="mastery-bar" id="masteryBar"></div>
+      <div class="mastery-legend" id="masteryLegend"></div>
+      <div class="dash-note">收藏的话术可以在卡片上标记「待复习 / 模糊 / 已掌握」，复习本会自动按状态排序。</div>
+    </div>
+    <div class="dash-sec">
+      <h3>最近 30 天活跃</h3>
+      <div class="heat" id="heat"></div>
+      <div class="dash-note" id="streakNote"></div>
+    </div>
+    <div class="dash-sec">
+      <h3>📒 我的话术本</h3>
+      <div class="dash-note" style="margin-top:0">把复习本里收藏的话术导出成文档，随时可查、可打印、可带走。</div>
+      <div class="export-btns">
+        <button class="btn" id="exportTxt">📄 导出为 TXT</button>
+        <button class="btn" id="copyAll">📋 复制全部话术</button>
+      </div>
+    </div>
+    <div class="dash-reset"><button id="dashReset">清空学习数据</button></div>
+  </div>
+</div>
+
 <script>
 window.GAME_DATA = {"tabs":[{"id":"一句话话术高情商篇","name":"高情商","icon":"✨","desc":"一句话高情商回复","groups":[{"name":"一、日常社交与夸赞应对","items":[{"q":"对方问：\"这件事你认为该怎么解决？\"","a":"是呀，该怎么解决呢？你肯定已经有更好的方法了吧？"},{"q":"对方说：\"你反应比别人慢半拍。\"","a":"哎呀，我就是反应慢嘛，还得多和你们这些聪明人学一学呢！"},{"q":"别人说：\"你今天穿的衣服真漂亮。\"","a":"谢谢，你今天发型也不错，很有气质"},{"q":"别人问你年龄时","a":"大家都说我看上去像 18 岁，咱俩差不多吧？"},{"q":"别人说：\"感谢你的帮助。\"","a":"见外了，别客气，以后还有我需要麻烦你的地方呢"},{"q":"别人夸你颜值很高、长得俊","a":"我就喜欢你这种有眼光的美女或帅哥"},{"q":"别人说：\"不觉得你多美、多有气质。\"","a":"真正又美又有气质的美女都特别善于称赞别人，我觉得你就很美"},{"q":"别人说近期工作很烦","a":"你总是加班，如果是我，我也很烦"},{"q":"别人问你在不在","a":"你先说什么事，我再决定在不在"},{"q":"别人夸你","a":"你更厉害，连说话都让人喜欢"},{"q":"别人鼓励你的时候","a":"谢谢你一直对我抱有希望"},{"q":"对方夸你好看","a":"你不仅长得好看，说话还那么让人喜欢"},{"q":"别人对你说：\"这次谢谢你帮忙了。\"","a":"大家都是朋友，以后互相照应嘛！"},{"q":"别人夸你：\"衣服很漂亮。\"","a":"谢谢，今天因为要见你嘛，所以穿得好看一点"},{"q":"别人夸你：\"身材真好。\"","a":"你身材好就算了，颜值又这么高，而且说话还这么讨人喜欢"},{"q":"对方说你有点矮","a":"没办法，都是给颜值压的"},{"q":"别人问：\"你想吃什么？\"","a":"为了不吃穷你，还是你来决定吧！"},{"q":"有人夸你名字真好听","a":"被你念出来好像更好听了"},{"q":"有人问：\"我这件衣服穿上好看吗？\"","a":"上次的已经很好看了，这次比上次更好看"},{"q":"去 KTV 不小心切了别人的歌","a":"啊，有人唱啊？我还以为是原唱，以为没人唱我才切的"},{"q":"当一个人好久没有找你，你主动找他","a":"我不找你，你也不找我，就冲这默契，咱也得出去干一杯呀"},{"q":"当对方突然冷淡你了","a":"我们最近都靠精神交流了"},{"q":"有人给你发红包","a":"心意和红包，我选较贵重的收下啦"},{"q":"别人问：\"你吃饭了吗？\"","a":"如果你请客，我愿意再吃一次"},{"q":"有人夸你：\"颜值真高。\"","a":"我就喜欢你这么一本正经地说大实话"},{"q":"有人说你晒黑了","a":"我故意晒黑的，因为我不想做个肤浅的人"},{"q":"有人说：\"感谢你的帮助。\"","a":"别客气，以后还有我需要麻烦你的地方呢"},{"q":"客户说：\"你们产品太贵了。\"","a":"不要觉得贵，要看对不对。适合您的，贵也不贵；不适合您的，再便宜也是贵"},{"q":"朋友夸你","a":"我发现你呀，人长得好看也就算了，连说话都这么好听"},{"q":"长辈夸你","a":"您的鼓励就是我的动力"},{"q":"别人夸你：\"人品真好。\"","a":"人品好不好，那得看跟谁在一块了，经常跟你在一起，肯定不一样"},{"q":"别人说你又长胖了","a":"我这不是想让我在你心里的分量重一点嘛？"},{"q":"别人夸你：\"你很优秀。\"","a":"近朱者赤嘛，和你在一起，怎么能不潜移默化呢？"},{"q":"有人说：\"我喜欢你的高情商。\"","a":"你眼光真好，我也喜欢我自己，但是我更喜欢你"},{"q":"同事夸你","a":"那可不，优秀的人都是混同一个圈子的，要不我怎么会认识你呢？"},{"q":"有人称赞你的气质时","a":"谢谢夸奖，跟你相比不值一提"},{"q":"别人问：\"你是一个人吗？\"","a":"我怕我半个人呀，会吓死你"},{"q":"参加婚礼，亲戚笑嘻嘻地问：\"什么时候可以吃上你的喜酒啊？\"","a":"谢谢！有你的问候和关心就是喜事一件！来，敬你一杯"},{"q":"别人问候你","a":"托你的福，近期还不错"},{"q":"有人说你很有才华","a":"彼此彼此，你不光是有才华，而且还很低调呢"},{"q":"有人和你说：\"他最近长痘痘了。\"","a":"这就是传说中的美得冒泡"},{"q":"有人说他没怎么读过书","a":"你的颜值胜于才华"},{"q":"有人问你多大了？","a":"年龄只是个数字，我还年轻着呢"},{"q":"有人问：\"你工资多少？\"","a":"不多不少，刚好够花"},{"q":"对方说：\"你怎么那么忙？\"","a":"跟重要的人聊天，当然要字字斟酌，慎之又慎"},{"q":"对方问：\"你怎么现在还不结婚？\"","a":"担心你找不到对象，给你留个后路"},{"q":"对方问：\"你在干嘛？\"","a":"在想怎么说话，才能让你开心"},{"q":"对方说他长得不好看","a":"请尊重我的审美，你是怀疑我眼光不好？"},{"q":"对方和你说：\"早啊。\"","a":"希望每天都能听到你说早安"},{"q":"当对方说好无聊","a":"还好我不无聊，有喜欢的人陪我聊天"}]},{"name":"二、饭局酒桌话术","items":[{"q":"别人问你会喝酒吗","a":"我擅长倒酒"},{"q":"饭局别人夸你酒量好","a":"酒量好不好，那看跟谁喝。跟您喝心情好，状态肯定不一样了"},{"q":"饭局上领导夸你能干","a":"强将手下无弱兵嘛，怎么能给您丢脸呢？"},{"q":"饭局别人敬酒时，怎么拒绝？","a":"身体原因不能喝，我敬您一杯茶。茶虽然没有度数，但是我对您的心意可是有高度的"},{"q":"你请客吃饭，客人说菜点多了","a":"我也不知道哪道菜适合您的口味，索性就多点了几道，试一试不合适咱们再换，招待不周请多包涵"},{"q":"饭局上你迟到了，有人开玩笑：\"你吃点剩菜剩饭吧\"","a":"看你说的，我来是为了跟大家聚聚，没饭也得来啊"},{"q":"公司聚餐敬酒，老板说：\"你是哪个部门的？我怎么没印象？\"","a":"老板不认识我，是我的问题，我必须敬老板一杯，加强老板对我的印象"},{"q":"客人自己不小心把菜汤洒在身上","a":"看来今年您要发大财了，连油水都想要靠近你"},{"q":"客人的杯中酒少了，你去倒酒","a":"添酒添福，天增岁月，人增寿呀"},{"q":"客人不小心把酒弄洒时","a":"酒倒福到，满地开花，荣华富贵呀"}]},{"name":"三、恋爱与亲密关系","items":[{"q":"当男人不回你消息，如何幽默地调侃他？","a":"如果沉默是金的话，看来你已经发财了"},{"q":"男朋友给你发红包，怎么回复？","a":"收到的一瞬间，只想自夸一句——我眼光真好"},{"q":"伴侣夸你","a":"谢谢亲爱的，我这点水平啊，跟你的眼光相比根本就不值一提"},{"q":"女生说：\"我们不合适。\"","a":"相似的人适合玩闹，互补的人才能终老"},{"q":"女生说：\"我比你大。\"","a":"相比青涩的柠檬，我更喜欢成熟的玫瑰"},{"q":"女生说：\"我们还不了解。\"","a":"有的人见了一面，就心生爱慕、相见恨晚；有的人哪怕在一起一辈子，也不见得了解对方"},{"q":"女生问：\"你觉得我胖吗？\"","a":"该胖的地方胖，该瘦的地方瘦"},{"q":"女生问：\"你会做饭吗？\"","a":"晚上去我家就知道了，家庭主男可不是浪得虚名"},{"q":"女生说：\"你会爱我一辈子吗？\"","a":"海枯石烂、相濡以沫、比翼双飞，是为我们量身定做的"},{"q":"女生说：\"你不懂我。\"","a":"你的心浩瀚如宇宙，我还没有全部参透"},{"q":"女生说：\"你太矮了。\"","a":"我这身高还不是为了凸显你的高度吗？"},{"q":"女生说：\"今天好累啊。\"","a":"心疼你一秒，今天早点休息"},{"q":"好朋友给你发红包，如何回复？","a":"谁又用钱砸我呀？这套我还真吃，谢谢你了"},{"q":"对方问：\"你喜欢什么类型？\"","a":"我喜欢的只有你一个类型"},{"q":"对方问：\"你会跟我结婚吗？\"","a":"这也是我想问你的"},{"q":"对方问：\"你想要什么礼物？\"","a":"你就是上天给我最好的礼物"},{"q":"有人表白说：\"我喜欢你。\"","a":"你的眼光真好，我也喜欢我自己，但我更喜欢你。（适用于你也喜欢对方时）"}]},{"name":"四、职场沟通","items":[{"q":"对方说：\"老板最近对你很关照啊。\"","a":"那肯定是我近期工作完成得好呀"},{"q":"领导夸你","a":"火车跑得快，全靠车头带。有您这么优秀的领导带头，我一定会加倍努力"},{"q":"领导发来的红包，怎么回复？","a":"感谢领导的准确扶贫，距离买房又近了一步"},{"q":"同事发来的红包，怎么回复？","a":"突然感觉周围都暗了，原来是你的红包在发光"},{"q":"领导问：\"你在不在？\"","a":"领导，您有什么安排吗？"},{"q":"领导说谢谢","a":"领导您客气了，您先忙，有问题随时喊我"},{"q":"领导说：\"你这两天工作很累吧？\"","a":"谢谢领导关心。这两天接触不少新工作，虽然很累，但是学到很多东西，有不足的地方还请您多指教"},{"q":"领导突然问：\"现在有空吗？\"","a":"领导，有新工作安排吗？如果急的话，我先把手头的工作放一放，您请说"},{"q":"领导说你辛苦了","a":"没事儿，领导比我更辛苦！"}]},{"name":"五、领导潜台词解读","items":[{"q":"领导说：\"你要和同事多走动，多和他们接近。\"","a":"近期有人告你状了"},{"q":"领导说：\"你要好好干。\"","a":"你近期状态不行，要及时改正"},{"q":"领导说：\"你很有个性。\"","a":"你性格是时候收敛一下了，强得有点过了"},{"q":"领导说：\"这个工作你要跟某某配合下。\"","a":"迅速和对方沟通、对接，询问工作进展情况、借鉴已有成果，完成新工作"},{"q":"领导说：\"这事情你看着办。\"","a":"如果这么简单的事情都办不好，接下来我就办了你"},{"q":"领导说：\"这个岗位很锻炼人的，你能学到很多东西。\"","a":"这个岗位会累死人的，杂七杂八都要你干"},{"q":"领导说：\"你这人很成熟也很老实。\"","a":"你有点缺心眼"},{"q":"领导说：\"这个事情你找个时间办一下。\"","a":"赶紧、马上、立刻去办，办完向我汇报"},{"q":"领导说：\"某某近期在忙什么？\"","a":"大家这么忙，怎么没见他干活？"},{"q":"领导说：\"这个活动的方案有了，你看看，有什么好建议？\"","a":"有啥好点子，麻溜地说出来，跟我一起想想这个怎么做"},{"q":"领导说：\"这是我的想法，大家有意见尽管提？\"","a":"就这样吧，方案我已经定了，你们照我说的去干吧！"},{"q":"领导说：\"这件事回头或改天再说吧。\"","a":"这个想法纯属扯淡，我现在不想谈了，你别磨叽了，赶紧下一个话题吧"},{"q":"领导说：\"这个事，我原则上同意，但可以稍作调整。\"","a":"大部分不同意，要按我下边说的改"}]}]},{"id":"回怼话术","name":"回怼","icon":"🔥","desc":"金句反击","groups":[{"name":"回怼","items":[{"a":"几个妈啊，这么说话"},{"a":"说话挺脏啊，上厕所没擦嘴吗?"},{"a":"触景生情，你就占了两个字"},{"a":"百度搜不到你，搜狗一定能搜到"},{"a":"拿你当人的时候，你尽量装得像点好吗?"},{"a":"说话的时候小点声，我怕狗"},{"a":"你就好像莎士比亚没有士"},{"a":"小东西长得真随机"},{"a":"也许你很了不起，但我未必看得起"},{"a":"脑浆摇匀了再跟我说话"},{"a":"说你B，铅笔不乐意"},{"a":"真想立马把我码的鞋，拍到你码的脸上"},{"a":"赶紧晃晃脑袋，听是大海的声音"},{"a":"你的脖子真可爱，上面顶个猪脑袋"},{"a":"你笑起来真好看，像隔壁的大傻蛋"},{"a":"我爱你 你爱他 我瞎你也瞎"},{"a":"你快躲起来，收垃圾的来了"},{"a":"拆穿多没意思，我还是喜欢看你演"},{"a":"真羡慕你的皮肤，保养的这么厚"},{"a":"蛤蟆跳悬崖，你给我装什么蝙蝠"},{"a":"脑浆摇匀了在跟我说话"},{"a":"小东西，长得还挺随机"},{"a":"骨骼挺惊奇，聊斋第几集?"},{"a":"我看你挺凶的，我的qq农场缺条狗，明天来上班吧"},{"a":"作为失败的典型，你真是太成功了"},{"a":"上帝把智慧酒满人间，唯独给你撑了把伞"},{"a":"我这又不是草船，轮不到你在我这贩箭"},{"a":"哪个下水道没关好，又让你爬出来了"},{"a":"肮脏他娘哭肮脏，肮脏死了"},{"a":"日照香炉生紫烟，你和M猪在狂欢"},{"a":"瞧我这记性，又把你当人看了"},{"a":"为什么我不骂人，因为我骂的不是人"},{"a":"面子给多了，狗都觉得自己是狮子了"},{"a":"你要是去医院神经科看病，你就是重点观察对象"},{"a":"我看你挺凶的，要不你来我家看大门吧"},{"a":"你是什么牌子的塑料袋，这么能装"},{"a":"麻烦你离我远点，影响到我周围的空气了"},{"a":"不管你圈子多大，好好跟我说话"},{"a":"别拿自己脸说事，美的不突出，丑的不别致"},{"a":"驴一天啥事不干，净踢你脑袋了"},{"a":"物以类聚，人狗殊途"},{"a":"你说的真好，跟放屁一样"},{"a":"不去攀，不去比，不拿畜生气自己"},{"a":"上帝把智慧洒满人间，就你打了把伞"},{"a":"你真是眉毛底下挂俩蛋，光会眨眼不会看"},{"a":"瞧我这近视眼，差点把你看成人了"},{"a":"我看你是扒了皮的癞蛤蟆，活着讨厌，死了还吓人"},{"a":"你是池塘里的癞蛤蟆吗，叫起来没个完"},{"a":"癞蛤蟆打吹欠，好大的口气"},{"a":"说话这么好听，上完厕所一定擦过嘴了"},{"a":"你家在敦煌吗?(壁画这么多)"},{"a":"我以前见过裹小脚的，没见过裹小脑的"},{"a":"小嘴跟抹了蜜似的，老往外喷"},{"a":"看你这发言，智商停在胎教水平吧"},{"a":"吃扑棱蛾子了吗，这么能闹腾"},{"a":"你好厉害，一定是自己长大的吧"},{"a":"你爸妈挺幽默的吧，生了个玩笑"},{"a":"尘归尘，土归土，挥手告别二百五"},{"a":"我可以道歉，但你必须跪着听"},{"a":"你爹妈给你这张脸，是为防早恋还是反恐"},{"a":"你的智商和脐带一块剪断的吧"},{"a":"你这嘴腌了几年了，这么入味"},{"a":"你五官长得真好，各长各的"},{"a":"我看你是武大郎喝药续杯，不知死活"},{"a":"你还真是老母鸡上天，不是什么好鸟"},{"a":"我看你是一个人拜把子，你算老几?"},{"a":"老娘不给你台阶下，你连跪下的资格都没有"},{"a":"你真是屎壳郎喷香水，不值一闻"},{"a":"我看你是土狗打嗝，屎吃多了"},{"a":"我看你是老母牛不下崽，牛逼坏了"},{"a":"你要是长的不丑的话，还挺好看的"},{"a":"吃了多少大蒜，好大的口气"},{"a":"只是因为在人群中多看了你一眼，我便瞎了眼"},{"a":"收起你的爱吧，我打假都打累了"},{"a":"天下之大，大不过你缺德那块心眼"},{"a":"天太冷了，没事盖多点土别瞎蹦哒"},{"a":"清朝早没了，你的话不是圣旨"},{"a":"你厨艺一定很好吧，看你挺会添油加醋的"},{"a":"你还真是老母猪穿胸罩，一套又一套"},{"a":"你是哪个动物园里跑出来的鹦鹉，学人说话这么像"},{"a":"现在动物园饲养员门槛这么低了吗? 养出来你这么个东西"},{"a":"你不去做厨师屈才了，又会甩锅又会添油加醋的"},{"a":"公主发病才叫公主病，你那叫野鸡情绪失控综合症"},{"a":"人有悲欢离合，牛马点缀生活"},{"a":"小脑发育不完全，大脑完全不发育"},{"a":"话说的这么漂亮，上完厕所肯定擦过嘴了"},{"a":"什么牌子的垃圾袋，这么能装"},{"a":"脸就一张，就不能省着点丢吗?"},{"a":"看不清自己?家里没镜子总有尿吧"},{"a":"你把油放锅里，看看是油溅还是你贱"},{"a":"人前一套，人后一套，装的不累吗?"},{"a":"您那心机，女人心计都没你心思缜密"},{"a":"我猜你是凌晨一点出生，因为那时候正好是丑时"},{"a":"你说我卸了妆是万圣节，那你脱了裤子就是儿童节"},{"a":"会说话就好好说，不会说话就跟狗一桌"},{"a":"百度搜不到，你搜狗一定可以"},{"a":"今天想骂人，不想骂你"},{"a":"人类进化的时候，你躲起来了吧"},{"a":"看你说话的逻辑，直肠通大脑吧"},{"a":"老娘变天鹅的时候，你还是个蛋呢"},{"a":"你要是有病别来找我，我不是兽医"},{"a":"你就像个苦瓜，穿的清凉长的败火"},{"a":"豆腐都有脑，可你却没有"},{"a":"你长的很有考古价值呀"},{"a":"少吃点盐吧，看你挺闲的"},{"a":"你眼屎擦干净，看清楚再说"},{"a":"瞧我这记性，又把您当人看了"},{"a":"你的智商和脐带一起剪断了吧"},{"a":"跟人沾边的事，你是样样不做啊"},{"a":"我会给你留面子，但我希望你长脑子"},{"a":"你站在原地，别动，我去给你买俩橘子"},{"a":"不要仗着自己脑袋有问题，就为所欲为"},{"a":"很多事情想不通，照照镜子你就懂了"},{"a":"你看起来好眼熟，像我昨天扔掉的那袋垃圾"},{"a":"就你这脑子，屎壳郎见了都得推"},{"a":"吃亏是福？那我祝你福如东海"},{"a":"真是方向分不清南北，蠢得有点东西。你们一家人的垃圾分类做得可谓是登峰造极"},{"a":"脑子里没东西就多装点水，省得被小肠占了位置！"},{"a":"蝙蝠身上绑鸡毛，你忘了自己是个什么鸟"},{"a":"嘴闲就去舔马桶别在这叭叭的"},{"a":"你肺活量是多少呀？能把牛b吹的这么大？"},{"a":"十八辈子都没干好事才会认识你，连丢进太阳都嫌不够环保"},{"a":"马戏团训练出来的智商果然就是硬伤啊"},{"a":"你的存在就像是个笑话，每次看到你都让我捧腹大笑，感谢你的贡献"},{"a":"你一辈子都在做蠢事，还是蛮有毅力的！"},{"a":"见过马桶在厕所的，没见过在嘴里的"},{"a":"你好像肠胃不好，上厕所的时候把脑袋拉出去了！"},{"a":"你是不是风油精喝多了，净说风凉话"},{"a":"你那么嚣张，是有动物协会在保护你吗？"},{"a":"你脑袋空不要紧 关键是不要进水"},{"a":"别人说你矮时，你就要告诉他狗眼看人低"},{"a":"你肺活量一定很好吧 这么能吹"},{"a":"是金子总会发光的，你这玻璃碴子只会反光"},{"a":"知道你很直 但是也不能用嘴拉吧"},{"a":"我不是看不起你 而是压根懒得理你"},{"a":"驴一天啥事都不干，竟踢你的脑袋了"},{"a":"缺德考试满分学员？"},{"a":"你这嘴腌了几年啊这么入味儿"},{"a":"素质高低全凭心情好坏，"},{"a":"你晃晃脑袋，听听有没有大海的声音"},{"a":"这么喜欢装X，下辈子当条内裤算了"},{"a":"你应该多吃点化妆品，增加点内在美，"},{"a":"人心都有两面 你看到我哪面你就配哪面"},{"a":"人类进化的时候，你是躲起来了吗？"},{"a":"你家住敦煌吗？壁画真多"},{"a":"你瞅你那五官，谁也不服谁"},{"a":"不要自己有病，还给别人开药"},{"a":"小嘴抹了开塞露似的，老往外喷"},{"a":"触景生情，你就占了两个字：畜生"},{"a":"中国那么多兵器你不学，偏学剑"},{"a":"拿你当人的时候，你装的像点好吗"},{"a":"如果吼能解决问题，驴都可以统治世界"},{"a":"真是面子给多了，你都以为自己像个人了"},{"a":"虽然你傻，但你在做自己，我为你感到开心"},{"a":"你的存在，是完美的避孕科普"},{"a":"人进化的时候，你是被自然漏掉了吗？"},{"a":"公主那叫公主病，您这症状得挂禽类急诊"},{"a":"你的智商，常年不在服务区"},{"a":"你长的真省化妆品，也真费眼睛"},{"a":"脑子不用的话，可以捐给火锅店"},{"a":"你是什么品牌的垃圾袋，这么能装？"},{"a":"你家户口本挺薄的吧?"},{"a":"你是我键盘上唯一打不出来的脏字"},{"a":"别人裹小脚，你裹小脑"},{"a":"你简直是海平面下的智商基础"},{"a":"你唯一的贡献，就是丰富了物种多样性"},{"a":"确认过眼神，你是我懒得理的人"},{"a":"你的人生，就像个404错误"},{"a":"你这脑子，玩扫雷都费劲"},{"a":"你的脸皮，是信用卡级别的厚度"},{"a":"你英文名是不是叫Ctrl+C?"},{"a":"你简直是行走的负能量Wi-Fi"},{"a":"别人是活着，您顶多算是个 正在输入…"},{"a":"不敢正面交锋，就别在背后议论小老弟"},{"a":"你脑子里的水，是为了养鱼吗？"},{"a":"你的人生就像拼多多，全是套路，毫无价值"},{"a":"你是ETC吗？怎么这么爱抬杠？"},{"a":"你这种水平，建议重开"},{"a":"你是属蚊子的吗？又吵又烦还爱吸血"},{"a":"跟人沾边的事情，你是一件都不做啊"},{"a":"村头老婶子剁的饺子馅，都没你嘴碎"},{"a":"我打了狂犬病疫苗，还需要怕你吗"},{"a":"别以为你长得丑，我就不敢骂你了"},{"a":"圆圈钢圈呼啦圈，你一周胖一圈"},{"a":"鸡蛋鸭蛋恐龙蛋，你就是个大笨蛋"},{"a":"冬瓜西瓜哈密瓜，你就是个大傻瓜"},{"a":"东风无力百花残，你怕不是个脑残"},{"a":"甲方全是巨能作，每天都得背黑锅"},{"a":"人生自古谁无死，你是傻子你先死"},{"a":"曾经沧海难为水，让我爱你想得美"},{"a":"问君能有几多愁，抽刀砍断你狗头"},{"a":"风萧萧兮易水寒，你真让爸爸心寒"},{"a":"飞流直下三千尺，没人比你更无耻"},{"a":"你是一条酸菜鱼，又酸又菜又多余"},{"a":"你是一份黄焖鸡，又黄又闷又垃圾"},{"a":"你是一块五花肉，又污又花又多肉"},{"a":"你是一份小炒肉，又小又吵又有肉"},{"a":"你是一条土豆丝，又土又逗又屌丝"},{"a":"你是一个老冰棍，又老又冰又光棍"},{"a":"你是一块绿豆沙，又绿又逗又很傻"},{"a":"你是一瓶老干妈，又丑又干又大妈"},{"a":"东风西风龙卷风，你天天都喝西北风"},{"a":"健身防身穿一身，你出生注定是单身"},{"a":"山外青山楼外楼，你这智商没救头"},{"a":"你是可乐加味精，又冲又作又神经"},{"a":"你是一根老油条，又滑又硬又难嚼"},{"a":"建议你出门带个脑子，别光带张嘴"},{"a":"苍蝇不叮无缝蛋，你这漏洞随便钻"},{"a":"兔子不吃窝边草，你这吃相有点糙"},{"a":"酒香不怕巷子深，你这臭味传得真"},{"a":"良药苦口利于病，你这废话害人行"},{"a":"三个臭皮匠顶个诸葛亮，你这一个顶仨白眼狼"},{"a":"你脑袋里装的是棉花，还是没发酵的豆腐渣"},{"a":"天生我材必有用，你这废材没啥用"},{"a":"千金散尽还复来，你这穷酸没未来"},{"a":"孤帆远影碧空尽，你这人品没人信"},{"a":"你是一首跑调歌，难听得让人哆嗦"},{"a":"人之初性本善，你这本性有点烂"},{"a":"君子坦荡荡，你这小人常戚戚"},{"a":"天若有情天亦老，你这德行有点讨"},{"a":"床前明月光，你丑得心慌"},{"a":"举头望明月，你傻得真切"},{"a":"你是属老鼠的，偷奸耍滑没个正招"}]}]},{"id":"夸人顺口溜","name":"夸人","icon":"🎤","desc":"顺口溜夸人","groups":[{"name":"夸人","items":[{"a":"天空传来一声响，欢迎各位来捧场"},{"a":"玩归玩，闹归闹，大家开心最重要"},{"a":"一生朋友一生情，一生有你才会赢"},{"a":"多赚钱，少生气，兜里不缺人民币"},{"a":"一升官，二发财，天天都有好运来"},{"a":"吃得好来睡得好，财神天天把你找"},{"a":"天晴晴，水蓝蓝，祝你越来越有钱"},{"a":"人之初，性本善，祝你年赚三千万"},{"a":"四面八方财运通，钞票多到数不清"},{"a":"人缘广，财源广，黄金万两名声响"},{"a":"日进斗金就是富，住不完的大别墅"},{"a":"早也发，晚也发，顿顿鲍鱼和龙虾"},{"a":"不缺吃，不缺穿，代代子孙当大官"},{"a":"家业大，本领大，交的朋友遍天下"},{"a":"芝麻开花节节高，一年更比一年好"},{"a":"万事顺心又顺意，日子过得甜蜜蜜"},{"a":"出门在外有人帮，所遇好事都成双"},{"a":"身体好，没烦恼，长命百岁不显老"},{"a":"不服山，不服水，就服你这张巧嘴"},{"a":"你这说话真好听，一看就是高材生"},{"a":"你的口才就是好，美女帅哥都能唠"},{"a":"口才好，嘴巴甜，一年四季不缺钱"},{"a":"又能干，又会说，挣钱肯定多又多"},{"a":"大眼睛，双眼皮，到哪都是万人迷"},{"a":"顾盼生辉大眼睛，越看越像大明星"},{"a":"山外青山楼外楼，人美钱多还温柔"},{"a":"人美心善身材好，天天招财又进宝"},{"a":"人美心善头发好，一看就是大领导"},{"a":"身材棒，头发长，一看就是老板娘"},{"a":"时髦fashion又青春，小小年纪开大奔"},{"a":"姐妹就是很靓丽，出门座驾法拉利"},{"a":"姐妹气质很高雅，随手都能开宝马"},{"a":"不化妆，不打扮，姐妹素颜也好看"},{"a":"不下厨房不做菜，走到哪都人人爱"},{"a":"风格潇洒又贼酷，出行豪车住别墅"},{"a":"人帅潇洒有实力，早晚开上法拉利"},{"a":"又高又帅又有爱，一看就是富二代"},{"a":"不服天，不服地，就服你这硬实力"},{"a":"走的走，来的来，一看你就是人才"},{"a":"找你办事真给力，身价少说得上亿"},{"a":"只要大家心情好，财源滚滚少不了"},{"a":"我的朋友太优秀，三天三夜夸不够"},{"a":"天若有情天亦老，此生遇你真是好"},{"a":"顿顿都吃小龙虾，大钱小钱随便抓"},{"a":"吃不完，用不完，财富多到数不完"},{"a":"不仅有才情商高，钱财再多也不飘"},{"a":"天增岁月人增寿，各位越来越优秀"},{"a":"大姐实力无人敌，颜值也是万人迷"},{"a":"大哥有爱又有钱，英俊潇洒美少年"},{"a":"各位能文又能武，天天开的是路虎"},{"a":"不仅能武还能文，分分钟拿下心上人"},{"a":"暴富暴美爆桃花，磕的CP永不塌"},{"a":"熬夜不会掉头发，每天有人送鲜花"},{"a":"送福送喜送吉祥，祝你天天开心喜洋洋"},{"a":"送喜送福送安康，愿各位颜值举世无双，财富天天有进账"},{"a":"张总豪爽又大气，生意越做越如意"},{"a":"美女衣服穿成白，祝你升官又发财"},{"a":"不服山、不服水，就服美女这张嘴"},{"a":"不服山不服水，就服大哥这张嘴"},{"a":"美女眼睛亮晶晶，越看越像大明星"},{"a":"稍微有点姿色也就算了，你怎么美的这么过分呢"},{"a":"我说你漂亮啊，可真不是夸你，我只是在描述你"},{"a":"人美心地善，穿啥都好看"},{"a":"人美、头发长，一看就是老板娘"},{"a":"人美、头发短，一看就是大老板"},{"a":"头发修的长，一看就是老板娘"},{"a":"人美心又好，幸福活到老"},{"a":"走过南，闯过北，认识美女不后悔"},{"a":"现实美女千千万，咱家美女最好看"},{"a":"天苦有情天亦老，咱家美女你最好"},{"a":"你这人漂亮，嘴巴也很甜，一看绝对不差钱"},{"a":"不服天不服地，就服大哥这实力"},{"a":"稳重有风度，历经风雨不迷路"},{"a":"人品好长的帅，到哪都有人招待"},{"a":"人品好，长得帅，走到哪都有人接待"},{"a":"人帅又吃苦，肯定开路虎"},{"a":"人帅又有爱，肯定富一代"},{"a":"会说又能干，一看就是男子汉"},{"a":"会说又顾家，一看就是企业家"},{"a":"头发往后倒，一看就是大领导"},{"a":"头发一扒拉，一看就是企业家"}]}]},{"id":"怼人歇后语","name":"歇后语","icon":"🥢","desc":"搞笑歇后语","groups":[{"name":"歇后语","items":[{"a":"麻雀吃蟋蟀 ----- 雀食蟀"},{"a":"吃饺子不吃皮 ----- 调皮"},{"a":"寡妇生孩子 ----- 来路不明"},{"a":"断柄的锄头 ----- 没把握"},{"a":"瞎子逛大街 ----- 目中无人"},{"a":"八二年的龙井 ----- 老绿茶了"},{"a":"山羊放了绵羊屁 ----- 洋气又骚气"},{"a":"一个人拜把子 ----- 你算老几"},{"a":"看见岳父不搭腔 ----- 有眼不识泰山"},{"a":"上厕所不带纸 ----- 高手"},{"a":"下了锅的挂面 ----- 硬不起来"},{"a":"上坟烧报纸 ----- 糊弄鬼呢"},{"a":"死王八炖汤 ----- 憋一肚子坏水"},{"a":"王八买西瓜 ----- 滚的滚，爬的爬"},{"a":"小刀拉屁股 ----- 开了眼了"},{"a":"半路上丢算盘 ----- 失算"},{"a":"肚脐眼放屁 ----- 你咋想的"},{"a":"张飞穿针 ----- 大眼瞪小眼"},{"a":"染房的师傅 ----- 好色"},{"a":"石头放在鸡窝里 ----- 混蛋"},{"a":"白骨精说人话 ----- 妖言惑众"},{"a":"三更天说笑话 ----- 高兴的太早了"},{"a":"半夜收玉米 ----- 瞎掰"},{"a":"蚊子放屁 ----- 小气"},{"a":"小蜜蜂摸电门 ----- 麻了个bee"},{"a":"武则天守寡 ----- 失去李治"},{"a":"马的脑袋 ----- 头头是道"},{"a":"曹丕的岳父不说话 ----- 甄姬爸无语"},{"a":"癞蛤蟆找青蛙 ----- 长得丑玩得花"},{"a":"太监开会 ----- 无稽之谈"},{"a":"医生卖棺材 ----- 死活都要钱"},{"a":"孔夫子搬家 ----- 净书"},{"a":"梁山上的军师 ----- 吴用"},{"a":"老太太割双眼皮 ----- 大开眼界"},{"a":"离谱妈妈给离谱开门 ----- 离谱到家"},{"a":"小乌龟吃煤炭 ----- 黑心小王八"},{"a":"吴京踩了周杰伦 ----- 精彩绝伦啊"},{"a":"曹丕媳妇进菜园 ----- 甄姬拔菜"},{"a":"小王八掉眼泪 ----- 鳖伤心"},{"a":"吃饱了的牛肚子 ----- 草包"},{"a":"多啦A梦的百宝袋 ----- 真能装"},{"a":"猪拱门帘 ----- 全凭这张嘴"},{"a":"知识海洋里的一匹马 ----- 马的智障"},{"a":"厕所里跳高 ----- 过粪了"},{"a":"HR提离职 ----- 不干人事"},{"a":"老奶奶爬楼梯 ----- 不服都不行"},{"a":"发了霉的葡萄 ----- 一肚子坏水"},{"a":"熊猫点外卖 ----- 笋到家了"},{"a":"被窝里晒太阳 ----- 窝日"},{"a":"二百五拉二胡 ----- 就离谱"},{"a":"屎壳郎赶上拉稀 ----- 白来一趟"},{"a":"吃瓜子吃出虾米 ----- 什么人都有"},{"a":"肯尼迪坐敞篷车 ----- 脑洞大开"},{"a":"蜜蜂摸电门 ----- 府了个bee"},{"a":"乌龟办走读 ----- 憋不住笑了"},{"a":"档里拉二胡 ----- 扯淡"},{"a":"张嘴闭嘴契丹语 ----- 满嘴胡话"},{"a":"八百年前立的旗杆 ----- 老光棍"},{"a":"屁股上描眉画眼 ----- 好大的面子"},{"a":"搭棚子卖绣花针 ----- 买卖不大，架子不小"},{"a":"白骨精放屁 ----- 空穴来风"},{"a":"小母牛去南极 ----- 牛逼到了极点"},{"a":"小刀拉屁股 ----- 开眼了"},{"a":"屁股朝天 ----- 有眼无珠"},{"a":"用纱布擦屁股 ----- 给我漏了一手"},{"a":"七仙女分遗产 ----- 懂得岛"},{"a":"瞎子拉琴 ----- 瞎扯"},{"a":"水仙花不开花 ----- 装辣呢"},{"a":"蚪身上纹青蛙 ----- 你在秀你妈呢"},{"a":"癫蛤蟆追青蛙 ----- 长得丑玩的花"},{"a":"狗掀门帘子 ----- 全凭一张嘴"},{"a":"屎壳郎戴面具 ----- 奥不要脸"},{"a":"棺材里放屁 ----- 阴阳怪气"},{"a":"钢管子杵青蛙 ----- 顶呱呱"},{"a":"杨颖恐吓刘欢 ----- 卑鄙下流"},{"a":"阴沟里的辣椒 ----- 阴险又毒辣"},{"a":"王八屁股长疖子 ----- 烂龟腚"},{"a":"天生属蜂窝煤 ----- 心眼"},{"a":"光屁股拉磨 ----- 转着圈的不要脸"},{"a":"光屁股打老虎 ----- 既不要脸又不要命"},{"a":"海边盖房子 ----- 浪到家了"},{"a":"没壳的王八垫桌角 ----- 硬撑"},{"a":"山羊放了个绵羊屁 ----- 既骚气又洋气"},{"a":"吃铁丝拉笊篱 ----- 真tm能编"},{"a":"屎壳郎打哈欠 ----- 好大的口气"},{"a":"武则天死老公 ----- 失去理智"},{"a":"蝙蝠身上擦鸡毛 ----- 你算什么鸟"},{"a":"茅坑里跳远 ----- 过粪了"},{"a":"小青蛙跳水 ----- 普普通通"},{"a":"老太太钻被窝 ----- 给爷整笑了"},{"a":"王八退房 ----- 憋不住了"},{"a":"寄居蟹搬家 ----- 蚌不住了"},{"a":"纱窗擦屁股 ----- 露一手"},{"a":"寿星吃砒霜 ----- 嫌自己命长"},{"a":"麻雀斗公鸡 ----- 自不量力"},{"a":"两只癫蛤蟆逛夜店 ----- 一个比一个能蹦跶"},{"a":"乌龟吃王八 ----- 六亲不认"},{"a":"裤裆里拼刺刀 ----- 调皮捣蛋"},{"a":"两只狐狸吵架 ----- 一派胡言"},{"a":"耗子洞里打群架 ----- 你屋里横"},{"a":"龙王离了水晶宫 ----- 寸步难行"},{"a":"大粪缸里练游泳 ----- 你不怕屎啊"},{"a":"耗子给猫当伴娘 ----- 这个世界太疯狂"},{"a":"三九天里穿裙子 ----- 美丽动人"},{"a":"白骨精遇上孙悟空 ----- 原形毕露"},{"a":"过河的竹子 ----- 死不回头"},{"a":"徒手抓刺猬 ----- 无从下手"},{"a":"屁股缝里长豆芽 ----- 窝囊菜"},{"a":"光屁股看天 ----- 有眼无珠"},{"a":"三班的小母牛 ----- 不是一般的牛"},{"a":"裤裆里着火 ----- 裆燃了"},{"a":"阎王老婆怀孕 ----- 心怀鬼胎"},{"a":"吃大饼逛酒吧 ----- 该省的省该花的花"},{"a":"烟囱里招手 ----- 把我往黑道上领"},{"a":"厕所里跳高 ----- 过粪"},{"a":"小伙睡凉炕 ----- 全凭火力旺"},{"a":"水太深风太大 ----- 没有实力别说话"},{"a":"大姑娘出嫁 ----- 又喜又怕"},{"a":"二两米煮稀饭 ----- 不愁"},{"a":"骑马不带鞭 ----- 全靠拍马屁"},{"a":"光屁股坐板凳 ----- 有板有眼"},{"a":"脱裤子放屁 ----- 多此一举"},{"a":"赖厨子做席 ----- 不想给你炒"},{"a":"老母猪带胸罩 ----- 一套又一套"},{"a":"蛤蟆靠青蛙 ----- 穿的不花玩的花"},{"a":"癞蛤蟆跳悬崖 ----- 想装蝙蝠侠"},{"a":"吃竹子拉筐 ----- 真能编"},{"a":"小青蛙过马路 ----- 冒充迷彩小吉普"},{"a":"被窝里放屁 ----- 能文能武"},{"a":"茅房里打灯笼照 ----- 找死"},{"a":"芝麻地里撒黄豆 ----- 杂种"},{"a":"小刀扎屁股 ----- 开眼了"},{"a":"母牛屁股挂鞭炮 ----- 牛逼爆了"},{"a":"小母牛按门铃 ----- 牛逼到家了"},{"a":"老寿星吃砒霜 ----- 活得不耐烦"},{"a":"铁匠铺的料 ----- 挨打的货"},{"a":"屎壳郎打哈欠 ----- 嘴臭"},{"a":"财神爷放屁 ----- 钱多撑的"},{"a":"毒蛇钻进竹筒里 ----- 假装正直"},{"a":"老太太摸电门 ----- 精神抖擞"},{"a":"吴京踩杰伦 ----- 精彩绝伦"},{"a":"老鹰打饱嗝 ----- 鸡儿吃多了"},{"a":"山羊放了绵阳屁 ----- 洋气又骚气"},{"a":"癞蛤蟆跳悬崖 ----- 想当蝙蝠侠"},{"a":"邻居晒花椒 ----- 麻了隔壁"},{"a":"裤裆着火 ----- 当然了"},{"a":"屎壳郎戴面具 ----- 臭不要脸"},{"a":"小蜜蜂去南极 ----- 牛逼到了极点"},{"a":"档里拉二胡 ----- 扯淡"},{"a":"白骨精放屁 ----- 空穴来风"},{"a":"吃铁丝拉笊篱 ----- 真能编"},{"a":"癞蛤蟆追青蛙 ----- 长得丑玩的花"},{"a":"乌龟办走读 ----- 憋不住笑了"},{"a":"哆啦A梦的百宝袋 ----- 真能装"},{"a":"茅房里打灯笼 ----- 找死"},{"a":"芝麻地里撒黄豆 ----- 杂种"},{"a":"老太太过马路 ----- 不服都不行"}]}]},{"id":"搞笑","name":"搞笑","icon":"🤣","desc":"幽默段子","groups":[{"name":"搞笑","items":[{"a":"我发誓不熬夜了，再熬就再发誓"},{"a":"为什么会胖，太多心事放在心里，不好瘦"},{"a":"命运的齿轮没转，人生的链子快掉完"},{"a":"我目前的存款已经足够下辈子不吃不喝"},{"a":"不考虑物种的话，我还是想跟床结婚"},{"a":"我肚子疼，能买水果看看我吗？最好苹果17"},{"a":"拿得出手的叫前任，拿不出手的叫没谈过"},{"a":"下次吵架去楼梯吵吧，这样吵完就有台阶下了"},{"a":"道理我都懂，事也拎得清，但我不讲理"},{"a":"君子爱财，取之有道，只是这个道，我不知道"},{"a":"我和工作像没感情的夫妻一没感情，还离不了"},{"a":"你稍微对我好一点，我就记好久好久"},{"a":"我不敢要求太多，怕连现在的温柔都没有"},{"a":"你一凶我，我就不敢说话了"},{"a":"以为是我老了不中用了，原来是不中用的我老了"},{"a":"满脑子的智慧，硬生生的撑大了我的脸"},{"a":"好看的锁骨千篇一律，有趣的肚皮弹来弹去"},{"a":"爱情小坦克，谁撞谁休克"},{"a":"奶茶一杯，开心加倍；奶茶两杯，体重翻倍"},{"a":"上辈子做恶多端，这辈子早起上班"},{"a":"不到两点我不睡，太平间里抢C位"},{"a":"每天少吃一粒米，肖战女友就是你"},{"a":"交友别摆鸿门宴，社会玩的是排面"},{"a":"每天多学一分钟，时代俊峰挑老公"},{"a":"别睡了，没我的觉你睡不明白"},{"a":"讨厌我没关系，我活着不是为了取悦你"},{"a":"英雄不问出处，富婆不问岁数"},{"a":"没人牵手手，那咱俩揣兜兜"},{"a":"我总徘徊在吃饱与吃撑之间"},{"a":"晒美食，是对平凡生活的热爱"},{"a":"多年前你一句保重，我至今没瘦"},{"a":"如果在意体重，那就对不起食物了"},{"a":"青春岁月已老，而我们，还在烧烤"},{"a":"得不到就是得不到，别老说你不想要"},{"a":"成年人的世界，无需共鸣，沉默即安"},{"a":"人都有两面，你看到我哪面，你就配哪面"},{"a":"东方不亮西方亮，憨批啥样你啥样"},{"a":"英雄不问出处，恋爱找我，速度"},{"a":"体重，不会因为少喝一杯奶茶就变轻"},{"a":"人家天天搞钱搞事业，我可倒好我搞笑"},{"a":"我学临床，所以放假在家离不开床"},{"a":"英雄不问出处，美女干饭不问斤数"},{"a":"如果我没有这张嘴，玛莎拉蒂都到手了"},{"a":"上天给了我很多变胖的机会，我都抓住了"},{"a":"心事都得憋着，怪不得我肚子瘦不下去"},{"a":"大漠孤烟直，干饭不能迟；长河入海流，饭堂我最牛"},{"a":"其实人活着就是给屎保温的"},{"a":"谈谈就行了，结婚我另有标准"},{"a":"生活给我一巴掌，我说没有上次爽"},{"a":"我的发际线大概是被设置置顶了"},{"a":"是我还不够小人吗，怎么还不得志"},{"a":"黄瓜靠拍，人生靠嗨，年轻不嗨，老年痴呆"},{"a":"我现在头发都留不住了，我还指望能留住什么"},{"a":"我的生活很好：随薪锁欲，薪尽自然凉"},{"a":"很喜欢发工资，有种领低保的感觉"},{"a":"人家减重减的是腰，为啥我减的是脑细胞"},{"a":"爱会不会消失我不知道，我只知道没钱吃饭，我会消失"},{"a":"谁把我的钱挣了，我怎么挣不到钱了"},{"a":"与其被动失眠，不如主动熬夜"},{"a":"我就算是狗也该遇到疼我的主人了"},{"a":"我问他为什么要离开我，她说朵拉爱冒险"},{"a":"不拜金我拜什么，难道拜托你不要离我吗"},{"a":"最近健忘症越来越严重了，我到底是谁的宝"},{"a":"几块钱的香许几万块的愿"},{"a":"有人说我朋友圈没营养，难道你的朋友圈炖排骨"},{"a":"有没有一种可能，我经常喝拿铁，把命喝苦了"},{"a":"只要心态好，公司就是巴厘岛"},{"a":"活着没信心，死了没决心，不死不活还闹心"},{"a":"不要烦不要烦，工作永远做不完"},{"a":"我看你是癞蛤蟆跳悬崖，想装蝙蝠侠"},{"a":"好好活下去，每天都有新的打击"},{"a":"除了干饭皆无向往，被窝之外都是他乡"},{"a":"区区几百块钱，对我来说叫钱吗？真逗，那是我的命"},{"a":"一寸光阴一寸金，工资到账我开心"},{"a":"我以前也热爱生活，后来上班调理好了"},{"a":"生活嘛，一半是发疯，一半是烟火，主打一个心态稳"},{"a":"梦想还是要有的，不然喝多了聊啥"},{"a":"钱包和人生一样，前途一片光明，却伸手不见五指"},{"a":"我这人没什么优点，除了好看，一无是处（好看划掉）"},{"a":"有时候你就像安眠药，见你一眼才能入睡"},{"a":"熬夜让人快乐，快乐让人熬夜，我和快乐锁死了"},{"a":"别人是恋爱脑，我是干饭脑，爱情诚可贵，干饭价更高"},{"a":"没文化真可怕，我想喝西北风，都分不清哪里是西北，好烦"},{"a":"努力不一定有回报，但是不努力，真的很轻松"},{"a":"我的钱包就像我的心，总是空荡荡的"},{"a":"癞蛤蟆靠青蛙，穿的不花玩的花"},{"a":"头晕乎乎的，感觉缺点维生素RMB"},{"a":"举手之劳，不必以身相许"},{"a":"别说谢谢，说爱我"},{"a":"说了我在忙，就不要问我忙什么，问了我还得给你现编"},{"a":"失败是成功之母，那成功之父是谁?转我十块钱，你就是成功支付"},{"a":"只要能打败我的人，我都不会跟他们打"},{"a":"别人靠脸吃饭，我靠脂肪活得很安全"},{"a":"我的发际线正在练习后退走"},{"a":"今天的风算是把我吹明白了，没爱可以，没外套是真不行"},{"a":"工资三瓜两枣，同事歪瓜裂枣"},{"a":"没有人可以利用我，因为我没有用"},{"a":"别那么见外，万一哪天成了一个户口本上的人那多不好"},{"a":"刀不锋利马太瘦，我还不想给你斗"},{"a":"本来挺想你的，后来玩手机忘记了"},{"a":"长江后浪推前浪你爹啥样我啥样"},{"a":"走一步算一步，实在不行死半路"},{"a":"与其逼自己一把，不如放自己一马"},{"a":"仙女打工，必有苦衷"},{"a":"本来今年是想咸鱼翻身的，没想到粘锅了"},{"a":"所谓生活不如意，就是缺少人民币"},{"a":"钱虽然没挣着，但也没白干，起码累着了"},{"a":"爱过，恨过，痛过，伤过，就是没瘦过"},{"a":"每当我好不容易找到成功的钥匙，就有人把锁换了"},{"a":"目前状态：小小的脑袋，装着大大的发财梦"},{"a":"正义都能迟到，为什么上班不能迟到"},{"a":"没有获得一丝真情，给我泼天的富贵怎么了"},{"a":"我能给你的不多，容我打个欠条，用余生偿还可好"},{"a":"拜过把子发过誓，这顿咱先AA制"},{"a":"我的靠山，应该是被愚公移走了"},{"a":"我的星期天，多半是被女娲补上了"},{"a":"我的薪水，大概是被大禹治没了"},{"a":"我的休息日，可能是被后羿射没了"},{"a":"我的脑海，只怕是被精卫填平了"},{"a":"我的对象，肯定是被月老顺手剪了红线"},{"a":"我的梦想，好像是被夸父追丢了"},{"a":"我的最后一点温柔，是被孟婆按头灌了三碗汤"},{"a":"最重要的是，我的钱肯定是被凿壁偷光了"},{"a":"谢什么谢，我帮你是图你人，又不是图你这个谢"},{"a":"大恩不言谢，记得涌泉相报就好"},{"a":"我爱你，希望有机会你可以把这三个字还给我"},{"a":"我的记性什么时候这么好了，每天一醒来都记得想你"},{"a":"除了哥哥的美色，我不接受任何贿赂"},{"a":"一定要长得好看吗?长得好笑不行吗"},{"a":"你回个嗯，我就算有遗言都不想说了"},{"a":"我要回家了，家里的蚊子饿一天了"},{"a":"如果有人说要养你，小心他用的是剩饭"},{"a":"你说天长，我就递酒"},{"a":"没有过不去的坎，只有过不完的坎"},{"a":"以我现在的工资，那远山都懒得呼唤我"},{"a":"建议晚餐只吃七分饱，留着三分吃烧烤"},{"a":"不要脸这事，如果干的好，叫心理素质过硬"},{"a":"有事直说，反正我也帮不了你"},{"a":"很外向，上班总想坐老板的位置"},{"a":"鱼和熊掌不可兼得，唯有穷和单身可以"},{"a":"不要相信任何女人会爱你，除非那个女人是我"},{"a":"我不能保证每个帅哥爱我，但我能保证我爱每个帅哥"},{"a":"只要小伙精神在，到哪都是实力派"},{"a":"我这清汤寡水的日子，被造谣的风生水起"},{"a":"恋爱要跟印度人谈，他们画的饼还会飞"},{"a":"我的胃和我的心，总有一个是空的"},{"a":"为什么没人找我聊天，我看起来不识字吗？"},{"a":"好女人志在四方，喝西北不要声张"},{"a":"趁年轻多出去走走，以后送外卖才知道路"},{"a":"花了一百算命，大师告诉我只有一条命"},{"a":"不喜欢我就算了，我有的是人不喜欢"},{"a":"破碎感我没有，破产感倒是有一点"},{"a":"终于实现经济自由了，钱全自己跑了"},{"a":"本想威震四方，结果震碎了镜子"},{"a":"要上班了，心情就像远赴边疆和亲的公主"},{"a":"凡事看得开，生活才能嗨"},{"a":"天下无难事，只要肯放弃"},{"a":"能打败我的人，我不跟他打"},{"a":"生活不能拿捏，那就拿铁"},{"a":"优秀的人，连罩杯都是A"},{"a":"只要心态好，哪里都是巴厘岛"},{"a":"终于想通了，有些事情是想不通的"},{"a":"年轻真好，我也是年纪大了才知道"},{"a":"你别生气，听我狡辩，我给你编"},{"a":"本想今年咸鱼翻身，没想到粘锅了"},{"a":"这一生敢爱敢恨，唯独不敢上称"},{"a":"努力不一定会被看到，但摸鱼一定会"},{"a":"去了医院才知道，人比号容易挂"},{"a":"一直很尊重人民币，没偷，没抢，没有"},{"a":"别人早恋我早睡，我是养生小宝贝"},{"a":"还未老，想低保，小小年纪，苦恼苦恼"},{"a":"上着班，看着表，一到饭点，快跑快跑"},{"a":"吃得苦中苦，心里会更堵"},{"a":"为什么我胖？因为我没钱，我难瘦"},{"a":"17岁：会出头的，27岁：挥锄头的"},{"a":"茫茫人海，相识一场也算报应"},{"a":"被五险一金，困住的自由灵魂"},{"a":"睡前原谅一切，醒后重计前嫌"},{"a":"每天都要元气满满，接受新的打击"},{"a":"有钱的劳斯莱斯，没钱的劳死累死"},{"a":"我不能让所有人满意，但我能让所有人不满意"},{"a":"一路上有你，苦一点也愿意，苦太多就算了"},{"a":"生活给我一巴掌，我说没上次响"},{"a":"本想盖上被子大哭一场，结果睡着了"},{"a":"有钱的时候就败家，没钱的时候就拜佛"},{"a":"好烦，到了富婆的年纪却没有富婆的能力"},{"a":"不上班带来经济问题，上班带来精神问题"},{"a":"每天早出晚归的，财神敲门我都不在家"},{"a":"别问我有没有男朋友，你追你的，不影响"},{"a":"你看不上我素颜，我看不上你没钱"},{"a":"后来我学会了化妆，你学会了画饼"},{"a":"转我十块钱，你就是成功之父(支付)"},{"a":"大师，七情六欲，怎么光剩下食欲了"},{"a":"与其庸人自扰，不如吃顿烧烤"},{"a":"先帝创业未半，而中途花光预算"},{"a":"走一步看一步，实在不行si半路"},{"a":"现在这个金价，孙悟空都得把金箍棒卖了"},{"a":"下班时我谁都不想理，上班时狗我都想聊两句"},{"a":"开始理解公鸡了，我早起也想尖叫"},{"a":"早点睡吧，3万的工资在等着我"},{"a":"我性格有点问题，但我漂亮，所以问题不大"},{"a":"我的钱虽然不是大风刮来的，但很像大风刮走的"},{"a":"老骥伏枥，志在千里，横扫饥饿，做回自己"},{"a":"我可以跟着你吃苦，但我自己不能吃"},{"a":"安慰别人一套一套，安慰自己绳子一套"},{"a":"白天疯，中午疯，晚上疯，感觉人生达到了巅峰"},{"a":"我想把房子卖了，去环游世界，可房东死活不同意"},{"a":"有人看海有人被爱，有人加班到现在"},{"a":"没什么才艺，给大家表演一个美女下班"},{"a":"月亮不睡你不睡，医院等着你缴费"},{"a":"先是朋友后是妹，最后变成小宝贝"},{"a":"枯藤老树昏鸦，不会说话变哑巴"},{"a":"如果全世界都不要你了，别忘了还有我，我也不要你"},{"a":"磨刀不误砍柴工，喝完咖啡再打工"},{"a":"大金链子小手表，一天三顿小烧烤"},{"a":"人生得意须尽欢，喝完奶茶再搬砖"},{"a":"老婆长老婆短，老婆缺钱你不管"},{"a":"春风不度玉门关，我佛不度铁憨憨"},{"a":"两个黄鹂鸣翠柳，你还没有男朋友"},{"a":"如果我有什么让你不喜欢的地方，麻烦你自己克服一下"},{"a":"咖啡苦，心里堵，只能忍着去挣两千五"},{"a":"青春没有售价，牛马正是在下"},{"a":"几千的工资，受着万元的苦，这叫千薪万苦"},{"a":"东风吹战鼓擂，这月更比上月肥"},{"a":"想喝奶茶想吃肉，想不运动躺着瘦"},{"a":"今年这个行情，想跟别人跑都没有人要"},{"a":"为什么骗钱犯法，骗感情不犯法？因为感情不值钱"},{"a":"太喜欢睡觉了，有一种入土为安的感觉"},{"a":"但凡我有点本事，也不至于一点本事也没有"},{"a":"心情不好打王者，打了两把发现刚刚心情挺好"},{"a":"招蜂引蝶的技术没有，招蚊子咬，我倒是一流"},{"a":"从今天起，做一个无情的人，劈柴，喂马，让马消化不良"},{"a":"只要我把自己吃的够圆，就没人可以把我看扁"},{"a":"作息乱乱的，人笨笨的，意志淡淡的"},{"a":"爱过，痛过，伤过，恨过，就是没瘦过"},{"a":"有钱看心理医生，没钱只好信佛"},{"a":"色即是空，空即是色，你不一样，你特么有空就色"},{"a":"以为有车了想去哪去哪，现实就是哪有停车位就去哪"},{"a":"打工就像喝粥，吃不饱又饿不着，关键还得慢慢熬"},{"a":"算命的说我1月份会走运，我问什么运？他说：春运"},{"a":"机会就像秃子头上一根毛，能抓住就抓住了抓不住就没了"},{"a":"以后吵架不用讲道理，给钱就行，钱到位了我自己劝自己"},{"a":"左脚清华，右脚北大，两脚打滑，回到乡下"},{"a":"鱼与熊掌不可兼得，但急性子和拖延症却在我身上完美共存"},{"a":"躺又躺不平，卷又卷不赢，仰卧起坐腰又不行"},{"a":"每次ATM取100元，点钞声像要给我几万似的"},{"a":"别人笑起来很好看，你不一样，你看起来很好笑！"},{"a":"今年不想过了，麻烦退我一岁，谢谢！"},{"a":"我不是真正的快乐，我老板才是"},{"a":"先擦鼻涕后提裤，从此走上社会路"},{"a":"你有你的颜值，我有我的短裤，不是很短，但是很酷"},{"a":"葡萄美酒夜光杯，牛马一杯我一杯"},{"a":"天气炎热，想玩水的朋友可以来我家洗碗"},{"a":"申请成为你爱里的永久居民"},{"a":"上班一条虫，下班一条龙"},{"a":"打工去了，心情就像远赴边疆和亲的公主"},{"a":"跟你说个坏消息，我对你的思想不纯洁了"},{"a":"烧几块钱的香，敢许几个亿的愿"},{"a":"每天状态就是: 要么睡四五个小时，要么睡十四五个小时"},{"a":"我是一个自律的人，一天三顿少一顿都不行"},{"a":"年纪越大越谈不上恋爱，因为大脑全是反诈"},{"a":"时间紧，衣服紧，眉头紧，手头紧，这才是前程四紧"},{"a":"会就会，不会就不会，约会什么意思"},{"a":"可可爱爱，只有眼袋"},{"a":"外面6度，我怀里37度，你还不懂吗?"},{"a":"人生不摆烂，快乐少一半"},{"a":"我的愿望很小，就四个字:日渐富有!"},{"a":"一定要身材好吗?胃口好不行吗"},{"a":"我现在就是个三无产品，无语无力无助"},{"a":"说我朋友圈没营养，咋滴，你在朋友圈炖骨头汤?"},{"a":"自从疯了以后，感觉事情好办多了"},{"a":"靠自己是靠不住了，只能靠老天保佑了"},{"a":"万丈高楼平地起，辉煌还得靠自己"},{"a":"我给你道个歉，你跪下听"},{"a":"我发现我心里众生平等，只有你一个超重"},{"a":"别人每天精神焕发，我每天精神病发"},{"a":"只要对象换得快，没有悲伤只有爱"},{"a":"长得好看的是青梅竹马，长得丑的就是一个村滴"},{"a":"我明明是因为没有钱才上班，为什么上班了还是没有钱"},{"a":"我一直在通往成功的路上，可这条路一直在施工"},{"a":"社会没有遮天树，只有一物降一物"},{"a":"下雨天打孩子，闲着也是闲着"},{"a":"减肥出尔反尔，干饭言出必行"},{"a":"要做个有气质的流氓，有品位的色狼，有知识的文盲"},{"a":"我建议大家对我的长相，理解为主，欣赏为辅"},{"a":"穷不可怕啊，可怕的是穷的是我"},{"a":"尽情笑吧，趁你现在还有牙"},{"a":"会说话就好好说，不会说话就跟狗一桌"},{"a":"你难过了一定要跟我讲，让我知道你也有今天"},{"a":"看不清自己?家里没镜子总有尿吧"},{"a":"正义都能迟到，上班凭什么不能迟到"},{"a":"安慰别人时一套一套，安慰自己总想绳子一套"},{"a":"还以为喜欢我呢? 聊半天在这偷我表情包呢"},{"a":"水太深风太大，没有实力别说话"},{"a":"花花世界迷人眼:没有实力别赛脸"},{"a":"在生气与窝囊之间选择了生窝囊气"},{"a":"是金子总会发光，是吧铁子"},{"a":"5G时代您这2G的回复速度，怀旧呢?"},{"a":"开心是一天，不开心也是一天，就这样过了两天"},{"a":"为什么专家建议晚餐吃七分饱，还有三分是留着夜宵"},{"a":"别看你穿的很危险，但你长的很安全"},{"a":"别跟我客气，早晚都是一个户口本的人"},{"a":"我只是对胖子的世界好奇，进去逛了一圈就迷路了"},{"a":"厕所里跳高，过粪了"},{"a":"闹钟一响，脑海里出现500条请假理由，但没一条是靠谱的"},{"a":"谋爱之前先谋生，不是你的你别挣"},{"a":"不想起床，下辈子当床上四件套"},{"a":"先穿袜子再穿鞋先当孙子再当爷"},{"a":"那咋了，拼多多说我是最幸运的人"},{"a":"他们都看不起我，偏偏我也不争气"},{"a":"古代的女子会吟诗，现代的女子会作对"},{"a":"脸乃身外之物，可要可不要，钱乃必要之物，不得不要"},{"a":"因为太喜欢你，所以看谁都像是情敌"},{"a":"天下没有不透风的墙，隔壁那饭菜真香"},{"a":"好想骂人，可是我的人设是甜妹"},{"a":"我眼里也有光，医生说那是散光"},{"a":"早知道人间有上班这种事，当初就不应该下凡"},{"a":"别人琴棋书画样样精通，我煎炒烹炸样样都吃"},{"a":"重新爱上自己的原因，仅仅是因为洗了个头"},{"a":"触景生情，你就占了两个字"},{"a":"只要小伙心态好到哪都是巴厘岛"},{"a":"养的最成熟的多肉，就是自己"},{"a":"我的才华: 复制 粘贴 发送"},{"a":"别人再好，都是别人的，我不一样，我是你的"},{"a":"想吧唧你一口，尝尝你到底是什做的，怎么这么可爱"},{"a":"我已经长大了，所以我要两根油条一杯豆浆"},{"a":"不听老人言，快乐好几年"},{"a":"不要给我硬碰硬，我受的是伤，你要的是命"},{"a":"吃大饼逛酒吧，该省的省该花的花"},{"a":"太喜欢熬夜了，有种和阎王单挑的感觉"},{"a":"年轻人你就记住，别管记住什么你就记住"},{"a":"有人说我脸大，笑死，没文化真可怕，这叫宽容"},{"a":"天生我才必有用，我能不用就不用"},{"a":"老母猪带胸兆，一套又一套"},{"a":"咱俩这聊天频率，比中彩票概率还低"},{"a":"回个消息而已，又不是让您破解摩斯密码"},{"a":"再不回，我就要申请\"失踪人口\"协查了"},{"a":"您这已读不回的操作，是在参加\"沉默是金\"大赛吗？我先给您投一票"},{"a":"咱聊天能不能别搞\"饥饿营销\"，回个消息跟挤牙膏似的，我这好奇心都快饿扁了"},{"a":"回个\"嗯\"也行，别让我以为手机欠费的是我"},{"a":"回消息别这么抠，难不成是在攒着凑九宫格再发？"},{"a":"您这已读不回，是打算让我脑补剧情？"},{"a":"咱俩聊天像单机游戏，我疯狂输出，你静音挂机。给个道具续命行不行？"}]}]},{"id":"撩人情话","name":"撩人情话","icon":"💌","desc":"甜蜜情话","groups":[{"name":"撩人情话","items":[{"a":"白天想在你心上，晚上想你在身上!"},{"a":"睡不着觉，因为睡不着你!"},{"a":"日久不一定生情，但肯定会累"},{"a":"我要露出点小马脚来，好让你看出来我喜欢你"},{"a":"听说你有个弟弟，下次带我见见"},{"a":"我哪懂什么穿搭，我只知道跟你很搭"},{"a":"对你就像喝酒一样，因为总想先干为敬"},{"a":"喜欢不能当饭吃，但被你喜欢，我会好好吃饭"},{"a":"好想钻进你的怀里，把所有的温柔都给你，让你属于我一个人!"},{"a":"宝，我发现我越来越粘人了，还不是因为你太有魅力，把我迷得走不动道"},{"a":"你是不是在我脑袋里做了个小手脚? 现在脑袋里只有你，想着想着，我都快疯了!"},{"a":"洗澡不带我，睡觉不带我，凉快的照片也不发给我，终究还是见外了"},{"a":"你给我买杯奶茶吧，我感觉我们关系不甜了"},{"a":"我的被子又香又软又舒服，你要不要跟我一起盖呀"},{"a":"这么大我从来没有怕过，可现在有点怕了，怕失去了你"},{"a":"哪来的好脾气，还不是因为喜欢你开心吗？"},{"a":"你小子能活三万多天，跟我睡两天怎么啦？"},{"a":"幸福这个东西，我一定要亲手给你，别人给的我不放心"},{"a":"我是大白兔奶糖，融化了就黏在你身上"},{"a":"我最近有点心塞，因为心里塞满了你"},{"a":"别惹我生气，我跟别的女孩子不一样。别的女孩子会生气会发嗲，会撒娇，我不会，我会骂人，会删除，会拉黑，还会跟你死犟到底"},{"a":"我要道歉了，麻烦你跪下来听"},{"a":"我打算哄哄你，希望你给我点面子"},{"a":"给你买了我爱吃的，吃完我们和好吧"},{"a":"虽然我错了，但是你不原谅我，那就是你的不对"},{"a":"宝，我的台阶呢，你看见了吗?我找不到了"},{"a":"吵架归吵架，生气归生气，又不是不爱你了"},{"a":"长得帅，就可以肆无忌惮地生气吗?"},{"a":"像你这么大度的人，怎么能跟小女子一般见识"},{"a":"小时候家里穷，吃了上顿没下顿，现在长大了，聊了上句没下句"},{"a":"有点想你了，不过问题不大，看帅哥能解决的，尽量不打扰你"},{"a":"你的眼睛没我的好看，因为我的眼睛里有你"},{"a":"除了你的美色，我不接受任何贿赂"},{"a":"我要把可爱和温柔都设置成仅你可见"},{"a":"外面风大，有什么事咱被窝里说，"},{"a":"以后我的舌头就是你的小零食啦"},{"a":"你这么完美，就是有一个缺点，缺点我"},{"a":"看不惯就滚，我床单都铺好了"},{"a":"你吃一口我吃一口，咱俩就是小两口"},{"a":"你不回消息的时候，我都在想自己哪句话不够懂事"},{"a":"是我不该太主动，让你觉得我的喜欢特别廉价"},{"a":"我感觉你这个时候该想我了，所以我立马出现等你了"},{"a":"举头望明月，低头亲亲抱抱我"},{"a":"虽然喜欢一个人不能当饭吃，但是喜欢一个人可以很下饭"},{"a":"我低血糖了，快说几句甜言蜜语救救我"},{"a":"我的心跳，时刻取决于你"},{"a":"不怕麻烦是吗？那麻烦你跟我谈个恋爱"},{"a":"为什么要害我，害我这么喜欢你"},{"a":"买包盐吧，我觉得咱俩感情淡了"},{"a":"可以做我老公吗？我从小就没老公"},{"a":"想不出情话了，等见面了我用行动表示"},{"a":"凡夫俗子，难道你不想尝尝本仙女的味道吗？"},{"a":"你拿什么抵抗我？直接点，说爱我"},{"a":"告诉你一个秘密，我和我的身体都很想你"},{"a":"我看人很难的，你这个人，一看就是我的人"},{"a":"别惹我，小心我睡你床，坐你副驾驶，花你赚的钱，每天累得你上气不接下气"},{"a":"这个世上，除了你，没有人见我满嘴情话的样子"},{"a":"别对我用美男计。否则我将计就计"},{"a":"外头风大，有什么事咱进被窝里说"},{"a":"你稍微对我好一点，我就想把整个人都交给你"},{"a":"天气都对我冻手冻脚了，你啥时候对我动手动脚？"},{"a":"我不是撩你，我是真的，只想对你一个人浪"},{"a":"嘴甜是因为心甜，心甜是因为你在里面"},{"a":"我不想和你只做朋友，我想和你做尽浪漫的事"},{"a":"你不用太懂事，在我这里，你可以尽情放肆"},{"a":"别人都在等伞，而我在等你把我拐回家"},{"a":"晚上早点回来，外面女流氓很多。不是每个女人都像我一样，啥都不要，就图你这个人"},{"a":"我没有什么特长，就是喜欢你的时间会特别长"},{"a":"大哥想你了，但大哥不说，大哥希望你对号入座"},{"a":"不要轻易伤我的心，那里面住的可全是你"},{"a":"老牛在吗? 嫩草想你了"},{"a":"说爱我，让我听听鬼话"},{"a":"哟，你飘了，都不给我报备了~"},{"a":"我偏要无理取闹，除非先生抱抱"},{"a":"我想住进你心里，没有邻居的那种"},{"a":"给我发个定位，我看看我的心在哪"},{"a":"想我了就来找我，总让我一直打喷嚏算什么本事"},{"a":"我都先想你了，你也发句消息给我呗"},{"a":"他问:在干嘛。回: 在录口供，他们说我涉嫌喜欢你"},{"a":"他说:你真漂亮。回: 小心别走漏了风声"},{"a":"我想你了，我想抱抱你了，我都快有点忘了你身上那个味道了"},{"a":"不要跟我讲道理。我就是道理~错了是你惯的!对了是你教的!"},{"a":"哪来的好脾气，还不是因为喜欢你，我把所有的温柔都设置成了仅你可见"},{"a":"哎呦，我怎么这么幸福呀。肯定是我上辈子拯救了全世界，还碰到了这么好的你"},{"a":"你不仅可以给我分享快乐，也可以跟我抱怨不开心的事，因为我们本来就是一伙的"},{"a":"起床了先汇报一下。今天也很喜欢你。明天喜不喜欢，明天再汇报"},{"a":"没有照顾到你的情绪，是我的不对。我自私是想得到偏爱"},{"a":"我不闹不抢，你珍惜就相守，不珍惜就到此为止"},{"a":"我的温柔很贵，只给真心待我的人，概不赊账"},{"a":"我不会一直黏着你，你有空就认真爱我，没空我就好好爱自己"},{"a":"我很懂事，也很冷漠，你真心我就深情，你敷衍我就转身"},{"a":"不用猜我心思，你在乎我，我自然会给你满满的安全感"},{"a":"我要的从来不是讨好，是你心甘情愿的偏爱和主动"},{"a":"你对我好，我加倍温柔; 你若冷淡，我绝不纠缠"},{"a":"我不抓着谁不放，能走的都是过客，留下的才是值得"},{"a":"什么时候睡一觉翻身就能蹭到你怀里呀！"},{"a":"我们约个架吧床头到床尾的那种"},{"a":"花有什么好的我想和你种草莓"},{"a":"大胆点有什么不懂大胆吻我"},{"a":"该怎么得到你麻袋还是甜言蜜语"},{"a":"跟你在一起不是为了睡你而是为了睡醒有你"},{"a":"我是九你是三除了你还是你"},{"a":"像你这种人，除了恋爱我和你没有什么好谈的"},{"a":"我喜欢你这件事太直接了没有办法拐弯"},{"a":"和你捉迷藏，我一定会输的，因为喜欢一个人是藏也藏不住的"},{"a":"喜欢和你一起种花、种草、种宝宝"},{"a":"是不是非要我学电焊，才能让你对我眼前一亮"},{"a":"我觉得还是算了，你真的不是一个合格的男朋友，要不做我老公吧"},{"a":"你知道男生为什么比女生高吗，因为男生要向自己媳妇低头"},{"a":"今夜我不关心人类，我只想你"},{"a":"报告一下，我变心了，今天的心比昨天更喜欢你了"},{"a":"喜欢你是什么感觉呢?大抵是乍见心欢，小别思念，久处仍怦然"},{"a":"偷偷告诉你，幸亏我没有小尾巴，不然肯定看见你就摇不停"},{"a":"你肯定是偷偷作弊了，要不怎么会在我心里得满分呢"},{"a":"想用漂亮的话哄你，想来想去，最漂亮的却只有你"},{"a":"我喜欢的样子你都有，和你在一起的时候，我从来没有羡慕过任何人"},{"a":"曾经想征服全世界，到最后回首才发现，这世界点点滴滴全部都是你"},{"a":"遇到你之前我没想过要喜欢一个人，遇到你之后我没心思想喜欢其他人"},{"a":"如果全世界都背叛你，不要怕，我会站在你身后背叛全世界"},{"a":"我突然觉得我好花心啊，因为你的每个样子我都喜欢"},{"a":"我可以亲口对你说晚安吗? 先亲口，再说"},{"a":"第一次看到你，有个声音在我耳边悄悄的说了五个字，在劫难逃了"},{"a":"算命的说我旺夫，你要不验证一下"},{"a":"想我的时候摸摸心脏，我在里面哦"},{"a":"我有个秘密，需要嘴对嘴告诉你"},{"a":"跟你说了多少遍？抱怨没用，抱我！"},{"a":"生活归生活，理想归理想，你归我"},{"a":"想一直在你身边，直到你不需要我"},{"a":"请你认真向风学习，怎么往我怀里钻"},{"a":"你走路要小心哦，不止一次撞我心上了"},{"a":"我不仅可爱，还可爱你了呢"},{"a":"有什么问题，都可以吻我"},{"a":"我一点都不想你，一点半才想你"},{"a":"帮我叫辆车，我要去你心里"},{"a":"别装了，我知道你是故意吊着我，就是想让我更想你"},{"a":"上辈子可能是碳酸饮料，一见到你就开心得冒泡"},{"a":"别太嚣张，你这种姿色我见一次爱一次"},{"a":"心都碎成二维码了，扫出来显示的还是我想你"},{"a":"麻烦控制好你的魅力，我怕自己忍不住亲你"},{"a":"昨晚喝多了很想你，酒醒了发现跟喝多没有关系，"},{"a":"如果撩到你了，实在抱歉，我是故意的"},{"a":"我觉得你接近我是为了害我，害我那么那么喜欢你"},{"a":"如果想念有声音，恐怕早已震耳欲聋"},{"a":"爱你是我的专利，看谁敢做非法的勾当"},{"a":"心情不好一定要和我说，我可不想让别人哄你"},{"a":"外面风大，有事咱去被窝里说"},{"a":"叽里咕噜说啥呢?听不懂，想亲嘴"},{"a":"你是我光想想，就会偷着乐的人"},{"a":"我本来是个健忘的人，但却总是对你念念不忘"},{"a":"今晚睡觉别关窗，我要偷偷去你的梦里找你约会"},{"a":"其实我挺喜欢回你消息的，但你怎么总不主动发"},{"a":"我干什么都十拿九稳，就差你这一吻"},{"a":"古有老鼠爱大米，今后你是姐的小honey"},{"a":"明天再继续喜欢你吧，今天我太困了"},{"a":"我心里装的，怀里抱的，脑子里想的都是你"},{"a":"如果不能一夜暴富，夜夜抱你也行"},{"a":"这世上怎么会有“我想你”这种人间疾苦"},{"a":"最近风声很紧，我能去你怀里避避风头吗"},{"a":"想知道我的腰围多大吗？你抱一下就知道了"},{"a":"不想和你看同一个月亮了，只想在你身边和你一同看月亮"},{"a":"我得了相思病，医生给我开了你WeChat"},{"a":"吸烟有害身体，吸我吧，我超甜"},{"a":"你口口声声说爱我，洗澡为什么要躲着我"},{"a":"我在想你，表面不露痕迹，心里不留余地"},{"a":"告诉你个坏消息，我对你的思想不纯洁了"},{"a":"你主动点，我们不仅会有故事，还会有宝宝"},{"a":"有点饿有点想你，想上饿了么点个你"},{"a":"老天爷给你那张嘴，是让你用来哄我爱我的，不是让你跟我吵架、顶嘴、抬杠的"},{"a":"兰州有拉面，重庆有小面，我们什么时候见一面"},{"a":"最近头疼，去医院拍片，结果脑子里全都是你"},{"a":"不要抱怨，抱我"},{"a":"白天想你，晚上格外的想你"},{"a":"我这口干舌燥的，大概是欠吻了吧"},{"a":"你总说我嘴甜，你倒是过来亲自尝尝啊"},{"a":"我摊牌了，今天不馋可乐，不馋炸鸡，就馋你"},{"a":"吃饭了吗？今天的菜有没有我？"},{"a":"你好久都没找我聊天了，麻烦放下手头工作，敷衍我一下"},{"a":"只要能睡到你，什么姿势我都答应"},{"a":"我是一个单纯的人，如果你要对我耍流氓，那我就会让你如愿以偿"},{"a":"我觉得你很甜，想把你从头到尾尝一遍"},{"a":"世界上那么多的花，我只采你的蜜"},{"a":"喝腻了仙气，让我尝尝你是什么味道!"},{"a":"好烦呀自己都睡不好觉，还怎么睡你?"},{"a":"我总觉得，用一个脑袋想你，是不够的"},{"a":"我是个实际的人，我相信日久生情"},{"a":"面对你，我不仅善解人意，还善解人衣"},{"a":"聪明男人背后都有个漂亮小女人"},{"a":"今天头晕一整天，可能是想你想过头了"},{"a":"不装了好想你"},{"a":"纯爱没有名字如果有那一定是双鱼座"},{"a":"你的嘴唇是什么味道的，我可以试试吗"},{"a":"想你的话，你能出现吗"},{"a":"好不公平为什么每次都是我想你"},{"a":"只是想想不想见我吗"},{"a":"我觉得这个时候呢你该想我了"},{"a":"脑袋是用来想我的笨蛋🥚"},{"a":"有没有可能我就是发给你看的"},{"a":"喜欢吗专门给你拍的"},{"a":"想我就抱抱空气吧毕竟我的可爱无处不在"},{"a":"说句想我我就投降"},{"a":"如果是你的话凌晨三点我也陪你"},{"a":"我现在很想你一会可能会更想"},{"a":"原则上我是拒绝的但很难对哥哥说不"},{"a":"不要叫我宝宝你知道的我最吃这一套了"},{"a":"嘴巴再硬亲起来也是软的"},{"a":"你已经半天没理我了，天干物燥，小心我闹"},{"a":"宝，今天的群发消息没选我吗？"},{"a":"眼下这形势，我应该是失宠了呗"},{"a":"领导日理万机吗?麻烦给卑职一个明示"},{"a":"跟姐去喝奶茶呀，十四亿人就约了你，别不知好歹"},{"a":"你不回我消息的时候，我望着你头像发呆的样子，就像在守灵"},{"a":"是不是肾虚没力气打字呀，回个消息这么费劲"},{"a":"女孩子有点脾气怎么了，你见过不带刺的玫瑰吗？"},{"a":"情绪不挂在脸上，难道挂在墙上吗?我又不是蒙娜丽莎"},{"a":"我不是喜欢你，我是只喜欢你，区别很大，你记好"},{"a":"不用猜我心思，我所有心思，都在你身上"},{"a":"你不用太优秀，被我爱上，你就已经赢了"},{"a":"我可以很懂事，但只给你一个人任性的资格"},{"a":"别人问我喜欢谁，我心里又悄悄念了一遍你"},{"a":"我没什么出息，就想花你的钱，睡你的床，做你的人"},{"a":"见什么世面，见见你就好啦"},{"a":"我是个很懒的人，唯独想你这件事，我从不偷懒"},{"a":"我不想和你讲道理，我只想和你天天腻在一起"},{"a":"你不用回头，我永远在你身后"},{"a":"我不是粘人，是一闲下来，满脑子都是你"},{"a":"这辈子没什么野心，只想做你最爱的人"},{"a":"你不用多好，我喜欢就够了；我不用多好，你不嫌弃就够了"},{"a":"你又不和我睡你管我几点睡"},{"a":"别睡了，没我的觉你睡不明白"},{"a":"想做你怀里的猫，连睡觉都是在撒娇."},{"a":"这个男的有点小帅，可惜我是他女朋友耶."},{"a":"摊派啦，我就是没有男朋友不行的笨蛋宝宝."},{"a":"跟你说多少遍了抱怨没用你得抱我."},{"a":"半途而废可不好我建议你喜欢我到老."},{"a":"我想做你的小宝贝，就是那种生气了，你都舍不得骂的那种."},{"a":"亲你一口，记得礼尚往来哦."},{"a":"不讲道理的小丫头和害羞男人."},{"a":"不能把你的豆腐给我吃几天，现在我吃啥都没胃口."},{"a":"给我发个定位，我要闯进你心里"},{"a":"早点睡吧，别把身体熬坏了，我还要玩呢"},{"a":"我不是不理你，我只是在欲擒故纵"},{"a":"喜欢吗？我特地拍给你看的"},{"a":"不会骂人，一开口就是宝宝亲亲"},{"a":"只是不找你，又不是不要你"},{"a":"我对你的爱，就像拖拉机上山，轰轰烈烈"},{"a":"今天我是三好女人：好饿、好困、好想你"},{"a":"我不想祸害人间，我只想祸害你"},{"a":"自从喜欢上你，我就脱离了地心引力，因为我的重心变成了你"},{"a":"你摸摸我衣服，是不是做你女朋友的料"},{"a":"不用担心我们合不合适，我百搭"},{"a":"怎么不和我聊天啦，后宫又纳新妃了吗？"},{"a":"少爷这么晚才联系我，是给我排的夜班吗？"},{"a":"道理我都懂，可是我要的不是道理，是你"},{"a":"我不敢要求太多，怕连现在的温柔都没有"},{"a":"你一凶我，我就不敢说话了"},{"a":"你对我笑一下好不好，我快要撑不住了"},{"a":"早知道就不心动了，也不会这么难过"},{"a":"你那边要是回个消息的话，判几年？"},{"a":"我一个人睡觉好害怕，好想和你一起睡"},{"a":"回的这么慢，是有人枕着你胳膊吗？"},{"a":"你是把别人蒙在被子里，把我蒙在鼓里吧"},{"a":"早点睡，有空多想我，别总胡思乱想"},{"a":"吃了一颗好吃的糖，想和你的嘴巴分享"},{"a":"什么时候才能睡觉一翻身就蹭进你的怀里呀"},{"a":"最美莫过于有天睡前吻你，半夜抱你，醒来有你"},{"a":"希望有天，我们不是互道晚安而是陪伴在彼此的身边"},{"a":"有时候你就像安眠药，见你一眼我才能安稳入睡晚安"},{"a":"如果有天我做梦都能笑醒，那十成是梦见了你"},{"a":"我没有特意想你，只是在熬夜顺便想你"},{"a":"第一次遇见你，我就被你迷倒，文化人说这叫一见钟情"},{"a":"满脑子都是你，可是能怎么办呢？总不能把脑子丢掉吧"},{"a":"遇上你的感觉，大概是走了很久的路，终于到家了"},{"a":"我和你之间，有一股神秘的吸引力，就像磁铁一样，老是想和你贴贴"},{"a":"知道我为什么感冒吗？因为遇见了你，就没有了抵抗力"},{"a":"这个全世界怎么要求你，那是它的事，我最偏心你，我的糖都给你"},{"a":"表白是小孩子做的，成年人请直接勾引"},{"a":"我对你的思想不单纯了，你说应该怎么办呢？"},{"a":"早晨醒来总是口干舌燥，大概是欠吻"},{"a":"总说我嘴硬，你不试试怎么知道软不软，说不定还甜呢！"},{"a":"喝醉酒是一件很性感的事，因为满脑子都是你"},{"a":"说晚安有什么用，梦里梦外，思念成灾，一想到你，翻江倒海"}]}]},{"id":"撩人情话-对话版","name":"撩人对话","icon":"💬","desc":"撩人问答","groups":[{"name":"撩人对话","items":[{"q":"对象: 谢谢","a":"谢谢就不必了，都是江湖儿女要学会以身相许"},{"q":"对象: 好无聊","a":"那你过来玩弄一下我的感情"},{"q":"对象: 早安","a":"你早起，我早起，我俩迟早在一起"},{"q":"对象: 躺床上了","a":"我也躺床上了，咋没看见你"},{"q":"对象: 你一般几点睡？","a":"你又不和我睡，你管我几点"},{"q":"对象: 我要吃饭了","a":"多吃点，最好胖到没人要，那样你就属于我一个人了"},{"q":"对象: 感冒了，好难受","a":"来人呀，快传太医"},{"q":"对象: 你怎么那么逗？","a":"我只是不想我们的聊天乏味无趣，你若不喜欢我也可以成熟稳重"},{"q":"对象: 我想你了","a":"生理想，还是心里想？"},{"q":"对象: 在干嘛？","a":"在睡觉，二缺一，你来吗？"},{"q":"对象: 吃饭了没？","a":"吃了，主菜还差一个你"},{"q":"对象: 怎么不回我信息？","a":"爱你无需多言"},{"q":"对象: 你多大了？","a":"还不到退休年龄"},{"q":"对象: 你有女朋友吗？","a":"你点点头就有了"},{"q":"对象: 我去洗澡了","a":"慢慢洗，我不偷看，我脑补"},{"q":"对方：mua~","a":"这个 mua 这么甜只有一个嘛~"},{"q":"对方：在干嘛","a":"在睡觉，二缺一你来嘛"},{"q":"对方：对不起","a":"一句对不起就可以逃过一劫嘛"},{"q":"对方：乐乐","a":"乐乐是开心的意思嘛，你也要哦"},{"q":"对方：有毛病","a":"宝贝轻点骂，嘴疼不疼"},{"q":"对方：我生气了","a":"生吧，我养"},{"q":"对方：在忙","a":"那你忙完会第一个想我嘛"},{"q":"对方：晚安","a":"就一句晚安，没有额外福利吗"},{"q":"对象: 你好会撩","a":"只撩你一个，别人不配"},{"q":"对象: 累了","a":"累了就靠我怀里，免费的"},{"q":"对象: 你在干嘛呀？","a":"在思考，怎么把你骗到手"},{"q":"对象: 晚安","a":"你先睡，我再想你一会儿"},{"q":"对象: 真漂亮","a":"嘴这么甜，是会发大财的"},{"q":"对象: 你怎么这么会说话","a":"只对你会说话，对别人懒得说"},{"q":"对象: 忙完了","a":"那现在是不是该轮到想我了？"},{"q":"对象: 醒了","a":"在给我报备吗？好暧昧"},{"q":"对象: 你嘴甜","a":"想不想尝尝😘"},{"q":"对象: 饿了","a":"和我吃点爱情的苦"},{"q":"对象: 我很色","a":"那正好，我陪你"},{"q":"对象: 你是不是很有趣","a":"有趣的灵魂，只对你开放"},{"q":"对象: 你好主动","a":"不主动点，你就是别人的"},{"q":"对象: 我很胖","a":"杨玉环比你胖多了"},{"q":"对象: 我比你大","a":"那你可要好好照顾我哦(可爱)"},{"q":"对象: 在干嘛","a":"在算命，掐指一算有人想我了"},{"q":"对象: 我想你了","a":"克制一点，我容易当真"},{"q":"对象: 你嘴好甜","a":"那你尝尝，免费的"},{"q":"对象: 为什么不回消息","a":"再聊下去，我怕连孩子名字都想好了"},{"q":"对象: 你好会撩","a":"只有你有这个待遇，别人没有"},{"q":"对象: 你好可爱","a":"我可爱你"},{"q":"对象: 有空出来吗","a":"你约的话，随时有空"},{"q":"对象: 老是找我聊天干嘛","a":"还能干嘛，当然是对你有点想法"},{"q":"对象: 你体重多少?","a":"我只接受党和组织的调查"},{"q":"对象: 我去洗澡了","a":"不方便打字的话，可以视频"},{"q":"对象: 醒了","a":"梦到我没，没梦到重睡"},{"q":"对象: 最近咋样?","a":"最近总是睡不好，医生建议我睡你怀里"},{"q":"对象: 我躺床上了","a":"穿上衣服，你还小，我不碰你"},{"q":"对象: 我错了","a":"向恶势力低头"},{"q":"对象: 错哪了","a":"爱你不知所措"},{"q":"对象: 不聊了","a":"就到这吧，手机没油了"},{"q":"对象: 怎么不理我","a":"什么档次，敢冷落我"},{"q":"对象: 我才没想你","a":"你就是嘴硬欠亲"},{"q":"对象: 你咋这么粘人","a":"只粘你一个人"},{"q":"对象: 别喜欢我","a":"控制不住，心不听我的"},{"q":"对象: 你好直接","a":"对你不用拐弯抹角"},{"q":"对象: 今天好累","a":"累了就躺我心上休息"},{"q":"对象: 下班好晚","a":"晚了我接你，顺便拐回家"},{"q":"对象: 我想出去玩","a":"去哪？我陪你，包接送"},{"q":"把: 你怎么不理我?","a":"好大胆，半天不理我，仗着自己的帅气和纨绔，竟敢如此对我"},{"q":"把: 我想你了","a":"翻了翻手机，没有你的信息，心里空落落的"},{"q":"把: 别生气了","a":"你这么大度的人，怎么能跟小女子一般见识呢"},{"q":"把: 别难过了","a":"今天我请客，请你快乐"},{"q":"把: 你在干嘛","a":"我猜你不是在忙，就一定是在想我"},{"q":"把: 我喜欢你","a":"我一直不知道喜为何物，欢有何由，你的出现给了我答案"},{"q":"对象: 他和你作对","a":"送西班牙斗牛去"},{"q":"对象: 你好会撩","a":"只对你这样，别人没这待遇"},{"q":"对象: 睡不着","a":"是不是在偷偷想我"},{"q":"对象: 想你了","a":"才想?我都想你八百遍了"},{"q":"对象: 晚安","a":"晚安~不许在梦里偷偷想别人哦"},{"q":"对方：你是不是套路我","a":"是，专门套路你一辈子"},{"q":"对方：刚睡醒","a":"醒了第一件事是不是想我"},{"q":"对方：心情不好","a":"心情不好就亲一口，立马治愈"},{"q":"对方：你在哪","a":"在你心里迷路了"},{"q":"对方：别闹","a":"只跟你闹，别人我懒得理"},{"q":"对方：你真有意思","a":"那要不要跟我处一辈子"},{"q":"对方：你是不是很闲","a":"不闲，只是对你有空"},{"q":"别人问：你怎么这么优秀？","a":"还不是被你们的眼光养出来的~"},{"q":"朋友说：又变好看了啊","a":"托你的福，心情好颜值自然在线~"},{"q":"对方调侃：你嘴也太甜了吧？","a":"那得看对谁，对你才超标的~"},{"q":"同事说：这事多亏你了","a":"彼此彼此，少了你也成不了~"},{"q":"别人问：你怎么这么会生活？","a":"把普通的日子，认真过而已~"},{"q":"长辈夸：这孩子真懂事","a":"都是您教得好，耳濡目染啦~"},{"q":"对方说：跟你聊天真舒服","a":"那是因为，我们同频呀~"},{"q":"朋友吐槽：我是不是特笨？","a":"哪有，只是你还没找到顺手的方式"},{"q":"别人问：你咋这么乐观？","a":"毕竟开心是免费的，不赚白不赚~"},{"q":"有人说：你眼光真好","a":"那必须，看人的眼光更准~"},{"q":"对方问：你平时都喜欢干嘛？","a":"干点让自己开心的小事，比如跟你聊天"},{"q":"别人调侃：你是不是偷偷努力了？","a":"哪有偷偷，只是把时间用在了喜欢的事上"},{"q":"别人问：你怎么这么有气质？","a":"气质这东西，全靠身边人衬托~"},{"q":"朋友说：还是你活得通透","a":"不是通透，是懒得跟自己较劲~"},{"q":"对方调侃：你也太会说了吧","a":"主要是跟你聊天，灵感挡不住~"},{"q":"当女生说\"我胖了\"","a":"你这是美丽在膨胀"}]}]},{"id":"敬酒词","name":"敬酒词","icon":"🍻","desc":"酒桌敬酒话术","groups":[{"name":"敬酒词","items":[{"a":"头发往后倒，一看就是大领导！"},{"a":"头发一边扒，一看就是企业家！"},{"a":"看你一直不说话，喝酒肯定不害怕！"},{"a":"戴眼镜，学问高，喝酒肯定有绝招！"},{"a":"酒杯一拿，事业发达; 酒杯一抬，升官发财"},{"a":"喝了这杯顺心酒，祝您事业越做越长久!"},{"a":"三两美酒一下肚，保你潇洒有风度"},{"a":"只要感情有，喝啥都是酒"},{"a":"喝酒会脸红，一生一世不会穷"},{"a":"喝酒要喝好，才能招財又进宝"},{"a":"你不喝，我不喝，为谁摆的这一桌"},{"a":"房间不大，风景如画。美女不多，全在这桌"},{"a":"喝酒要喝好，才能招财又进宝"},{"a":"酒是天上水，越喝人越美"},{"a":"一杯干，二杯敬，三杯缘分已注定"},{"a":"天蓝蓝、海蓝蓝，喝完这杯往下传"},{"a":"白酒、红酒小啤酒，祝我们友谊地久"},{"a":"要想事业更辉煌,喝酒一定要比别人强"},{"a":"手中美酒不能放，喝完家庭事业更兴旺"},{"a":"人生难得几回醉，要喝一定喝到位!"},{"a":"你不喝，我不喝，中国好酒往哪搁"},{"a":"你不醉，我不醉，马路牙那谁来睡"},{"a":"酒酒酒好朋友，万事不过杯中酒"},{"a":"路见不平一声吼，你不喝酒谁喝酒"},{"a":"朝辞白帝彩云间，半斤八两只等闲"},{"a":"相聚都是知心友，我先喝杯舒心酒"},{"a":"天蓝蓝，海蓝蓝，一杯一杯往下传"},{"a":"一杯情，两杯意，三杯喝出好兄弟"},{"a":"酒逢知已千杯少，能喝多少是多少"},{"a":"一条大河波浪宽，这杯必须一口干"},{"a":"菜也香酒也香，喝酒咱们得喝双"},{"a":"一杯干，两杯敬，三杯喝了更高兴"},{"a":"一杯金，两杯银，三杯喝个聚宝盆"},{"a":"人在江湖走，不能离了酒，人在江湖飘，哪能不喝高"},{"a":"火车快不快，全靠车头带。领导一杯酒，全都跟着走"},{"a":"领导手下精英多，这杯美酒你得喝"},{"a":"领导领导喝杯酒，金钱财富都拥有"},{"a":"领导苦领导累，喝杯美酒不疲惫"},{"a":"山外青山楼外楼，领导喝酒要带头"},{"a":"夕阳无限好，您是家中宝，给您敬杯酒，祝您身体好"},{"a":"酒是福，酒是寿，喝了健康又长寿"},{"a":"给您倒上福寿酒，祝您活到九十九"},{"a":"给您添酒添福，添福添寿"},{"a":"手中烟，杯中酒，祝你好事天天有"},{"a":"人好脸蛋帅，喝酒不要赖"},{"a":"酒是长江水，越喝越貌美"},{"a":"这杯美酒下了肚，一年能挣8位数"},{"a":"喝杯茶水代替酒，生活越过越富有"},{"a":"人生得意须尽欢，端起酒杯咱就干"},{"a":"杯中酒来杯中情，杯杯都是真感情"},{"a":"酒水无情人有情，祝酒不喝哪能行"},{"a":"感情深，一口闷。感情浅，舔一舔"},{"a":"感情厚，喝不够。感情薄，喝不着"},{"a":"人生难得几回醉，喝酒一定要到位"},{"a":"万水千山总是情，这杯不喝可不行"},{"a":"你不喝，我不喝，酒中文化谁传播"},{"a":"你随意，我随意，你我感情有意义"},{"a":"天有情，地有情，喝了这杯行不行"},{"a":"一杯小酒不会醉，再来一杯暖暖胃"},{"a":"这杯美酒您喝完，祝您幸福万万年"},{"a":"俗话说握一百次手，不如喝一杯酒"},{"a":"多变的是天气，不变的是友情"},{"a":"一杯小酒不会醉，两杯小酒暖暖胃"},{"a":"敬情人: 杯中有酒，酒中有情，杯杯都见真感情!"},{"a":"敬男人: 今朝有酒今朝醉，越喝越富贵"},{"a":"敬女人: 万水千山总是情，做啥啥都行!"},{"a":"敬老人: 填满一杯福寿酒，祝长辈想活多久就活多久!"},{"a":"敬老板: 日出江花红胜火，祝咱们公司越做越红火!"},{"a":"敬客户: 酒逢知已千杯少，能喝多少是多少"},{"a":"敬领导: 我给老大端杯酒，老大不喝我不走"},{"a":"敬同事: 千树万树梨花开，工作顺意心不塞"},{"a":"喝了这杯酒，好运天天有!"},{"a":"喝了这杯酒，财源滚滚流!"},{"a":"喝了这杯酒，幸福到永久!"},{"a":"酒壮英雄胆，越喝越勇敢!"},{"a":"酒杯一举，鹏程万里!"},{"a":"酒杯一碰，黄金乱蹦!"},{"a":"酒杯一响，黄金万两!"},{"a":"酒满心诚，喝出水平!"},{"a":"酒香情意浓，杯杯见真情!"},{"a":"喝得满面红光，日子越过越旺!"},{"a":"喝得满面春风，事业马到成功!"},{"a":"兄弟情，比酒浓，一切尽在酒杯中!"},{"a":"酒是福，酒是寿，喝了吉祥又长寿"},{"a":"多吃菜，多喝酒，幸福才能跟着走"},{"a":"你是哥我是弟，你说咋地就咋地"},{"a":"你是弟我是哥，你说咋喝就咋喝"},{"a":"喝酒喝不到，未来一定能当大领导"},{"a":"喝酒要喝好，招财又进宝！"},{"a":"今朝有酒今朝醉，祝您越喝越富贵"},{"a":"你一瓶我一瓶，男人不能说不行"},{"a":"不服天不服地，就服大哥这实力"},{"a":"你不喝你不醉，让我怎么有机会"},{"a":"喝杯青春酒，永远十八九"},{"a":"美女坐一旁，白酒变蜜糖"},{"a":"美女眼睛亮晶晶，越看越像大明星"},{"a":"万水千山总是情，美女做啥，啥都行"},{"a":"喝杯福寿酒，幸福好运到永久"},{"a":"这杯敬领导，啥事都能搞"},{"a":"带着我们跑，年年收成好"}]}]},{"id":"甜妹背梗","name":"甜妹背梗","icon":"🍬","desc":"甜妹神回复","groups":[{"name":"甜妹背梗","items":[{"q":"他夸你","a":"算你有品"},{"q":"他发癫","a":"谁同意你出院的"},{"q":"他讲道理","a":"听不懂退朝"},{"q":"他缺德时","a":"你政治课考几分"},{"q":"他说:好饿","a":"吃我两拳"},{"q":"他生气时","a":"向恶势力低头，我错啦"},{"q":"他失落时","a":"不要垂头丧气啦，显矮"},{"q":"他抱怨了","a":"听话，乖咱不要活了"},{"q":"他发身材照","a":"超绝鸡肉面条"},{"q":"他说:哈哈哈","a":"哈巴狗"},{"q":"他说:你人机","a":"扣1转人妻"},{"q":"他没回你消息","a":"给你挂咸鱼200刀"},{"q":"他说:想你了","a":"有多想，800字描述下"},{"q":"他说:怎么不带男朋友回家?","a":"他自己有家"},{"q":"他说:如果我是狮子座你喜欢吗?","a":"你是插座我也喜欢"},{"q":"他说:想我没","a":"马上开始想"},{"q":"他说:上班了","a":"好的，尊贵的牛马人"},{"q":"他说:不舒服","a":"传太医，治不好让他们陪葬"},{"q":"他说:要睡了","a":"没我的觉，你睡得明白?"},{"q":"他说:怎么不回?","a":"你等下，给你排的晚班"},{"q":"他说:在干嘛","a":"不处"},{"q":"他说:我忘了","a":"确诊小年痴呆"},{"q":"他说:睡觉了","a":"没我觉你睡不明白"},{"q":"他说:我去洗澡了","a":"跟我聊天很脏吗"},{"q":"他说:你相信我吗?","a":"微信"},{"q":"他说:有男朋友了吗?","a":"有点"},{"q":"他说:想要什么礼物","a":"半斤老凤祥"},{"q":"他说:最近在做什么?","a":"在做人"},{"q":"他说:你怎么不理我","a":"爱你无需多言"},{"q":"他说:昨晚梦到你了","a":"麻烦出场费结一下"},{"q":"他发红包","a":"好喜欢钱辈，爱你么么哒"},{"q":"他生气时","a":"长得帅就可以肆无忌惮生气吗"},{"q":"他不回消息","a":"不理我请把推给你兄弟"},{"q":"他说:失眠了","a":"自己都睡不好怎么睡别"},{"q":"他说:到家了","a":"没我地方还能叫家?"},{"q":"他说:在干嘛呀?","a":"江湖上的事少打听"},{"q":"他说:你脾气大","a":"那你去找个漏气的"},{"q":"他说:我去洗澡了","a":"和我说话很脏吗?"},{"q":"他说:我梦到你了","a":"麻烦付下出场费"},{"q":"他说:今天接了个大单","a":"是我的孤单吗"},{"q":"他说:宝，想要什么礼物","a":"半斤老风祥"},{"q":"他说:你看看你说的什么话","a":"安徒生童话"},{"q":"他说:你心里除了我还有谁","a":"党和人民"},{"q":"他高冷，","a":"把本宫冻感冒了，刷你医保卡"},{"q":"他凶你，","a":"嘴是用来啵啵的，不是凶我的"},{"q":"他生日，","a":"吾皇一岁一岁又一岁，岁岁平安"},{"q":"他说好饿，","a":"要不要吃点爱情的苦"},{"q":"他说单身，","a":"谈恋爱吗，别人绿你我不放心"},{"q":"他说不舒服，","a":"快传太医，本宫不许你死"},{"q":"他问在干嘛，","a":"在等你翻牌子"},{"q":"他说想你了，","a":"我一般不轻易给别人想，你除外"},{"q":"他说累成狗，","a":"奶狗还是狼狗"},{"q":"他说想见你，","a":"祝你心想事成"},{"q":"他问你多大了，","a":"不大不小配你刚好"},{"q":"他说去洗澡了，","a":"一起吗，节约用水"},{"q":"他问喜欢什么宠物，","a":"男宠"},{"q":"他为什么不回消息，","a":"只顾着想你忘记回你了"},{"q":"他问有过几个男朋友，","a":"都是亲过嘴的好朋友"},{"q":"他吃醋，","a":"大馋小子醋也不放过"},{"q":"他高冷，","a":"这么高冷给朕冻感冒了刷你医保"},{"q":"他爆金币，","a":"霸道总裁请指示"},{"q":"他走反了，","a":"没事地球是圆的"},{"q":"他勤快时，","a":"好样的田螺小子"},{"q":"他送礼物，","a":"救命好喜欢"},{"q":"他说累死了，","a":"不许死 我看120s广告复活你"},{"q":"他刚加上你，","a":"还记得我吗，我们从小就不认识"},{"q":"他说去洗澡，","a":"洗吧，我帮你把风"},{"q":"他分享日落，","a":"已阅我也想你"},{"q":"他说梦里见，","a":"不必我自有人选"},{"q":"他说委屈想哭，","a":"你的眼泪是我的兴奋剂"},{"q":"他骂得很脏时，","a":"背着我偷偷学习了出口成脏"},{"q":"他说躺床上了，","a":"我也躺了 没看见你"},{"q":"他说怎么不回，","a":"只顾着想你忘记回你了"},{"q":"他说6，","a":"你还搁这说6呢 隔壁孩子都学到7了"},{"q":"他嘴毒，","a":"求刻薄教程"},{"q":"他催你，","a":"你别急让我先急"},{"q":"他说饿，","a":"果然帅不能当饭吃"},{"q":"他说笑死，","a":"好久没见少爷这么笑过了"},{"q":"他不回wx，","a":"怎么只找她聊，我家猫也会後空翻"},{"q":"他画饼时，","a":"不吃了谢谢我减肥"},{"q":"他说睡醒了，","a":"太好了 恭喜你又活一天"},{"q":"他说想你了，","a":"我也犯男人瘾了"},{"q":"他说天塌了，","a":"正好当棺材板用"},{"q":"他跟你作对，","a":"送去西班牙斗牛"},{"q":"他朋友圈没开，","a":"你在朋友圈贩du吗 这么机密"},{"q":"他 吐槽女生，","a":"女人总有她的道理"},{"q":"他问是不是背后骂他了，","a":"我现在就骂"},{"q":"他贩剑，","a":"死罪，下一位"},{"q":"他说要死了，","a":"看看遗照"},{"q":"他说在打球，","a":"怎么不通知下你的头号粉丝"},{"q":"他说话好听，","a":"肯为朕花心思就好"},{"q":"他不聪明时，","a":"好蠢想改嫁了"},{"q":"他得寸进尺，","a":"这是另外的价钱"},{"q":"他等你回信息，","a":"强子 妈来了"},{"q":"他地铁坐反了，","a":"没事地球是圆的"},{"q":"他说去洗澡了，","a":"咋了 跟我聊天很脏吗"},{"q":"他发恶心的话，","a":"有时候识字也挺无助的"},{"q":"他不小心睡着了，","a":"梦里到底有谁啊"},{"q":"他问你怎么知道，","a":"我们意念合一"},{"q":"他说这也能说吗，","a":"20岁正是藏不住话的年纪"},{"q":"他说要临时抱佛脚，","a":"你这该死的恋足癖"},{"q":"他说爱你","a":"再说告你诈骗"},{"q":"他说辛苦了","a":"不辛苦，命苦"},{"q":"他说早点睡","a":"睡不着，脑子里全是马赛克"},{"q":"他说想你了","a":"坏了，我心里的监控拍到你了"},{"q":"他问在干嘛?","a":"在你聊天框里站街"},{"q":"他说: 辛苦","a":"不辛苦，命苦"},{"q":"他问你在哪里？","a":"此时此刻，我就在你心里"},{"q":"他说你真可爱","a":"可爱是标配，爱你是顶配"},{"q":"他说外卖难选","a":"咋了?没有你喜欢的骑手"},{"q":"他问你哪里不舒服","a":"医生说我缺点维生素RMB."},{"q":"他说做梦梦到你了","a":"请把出场费结一下"},{"q":"他说为什么不回信息","a":"爱你无需多言"},{"q":"他问: 怎么不回消息","a":"稍等，给你排的晚班"},{"q":"他说：早安","a":"你早起，我早起，我们迟早在一起"},{"q":"他说：谢谢","a":"谢就免了，江湖儿女，讲究以身相许"},{"q":"他说：累了","a":"快来我怀里，免费充电"},{"q":"他说：睡不着","a":"是不是在偷偷想我"},{"q":"他说：在干嘛？","a":"在等一个会找我聊天的人"},{"q":"他夸：真漂亮","a":"嘴这么甜，是会发大财的"},{"q":"他说：好无聊","a":"那过来，玩弄一下我的感情"},{"q":"他说：吃了吗？","a":"没呢，就等你投喂"},{"q":"他说：想你了","a":"才想？我都想你八百遍了"},{"q":"当他说：晚安","a":"晚安～不许在梦里偷偷想别人哦"},{"q":"他说：你好会撩","a":"只对你这样，别人没这待遇"},{"q":"他说：躺床上了","a":"巧了，我也躺了，怎么没看见你？"},{"q":"他说：你真可爱","a":"只可爱给你一个人"},{"q":"他说：你干嘛呢","a":"在喂鸡，生活对我发起的人身公鸡"},{"q":"他问：你一般几点睡？","a":"你又不陪我睡，管我几点睡"},{"q":"他说：在干嘛","a":"在准备出轨"},{"q":"他说：好笑不","a":"笑得小女子一命呜呼"},{"q":"他说：好玩吧","a":"俺不中嘞"},{"q":"他说：快哉快哉","a":"太好了，是古风小生，我们有救了"},{"q":"他说：你来了吗","a":"如来"},{"q":"他说：我帅不帅","a":"五官俱在"},{"q":"他说：你是在吃饭","a":"一心干饭，没有撤退可言"},{"q":"他说：我表现怎么样？","a":"不错，允许你上桌吃饭"},{"q":"他说：你在朋友圈晒啥","a":"我晒干了沉默"},{"q":"他说：你小时候真可爱","a":"当时的老子还是小小的老子"},{"q":"他说：再气我就发你丑照","a":"你要毁了我吗？"},{"q":"他说：高情商回复知道吗","a":"我是高情商，我正在回复你"},{"q":"他说：我今天干了件大事","a":"没事找事？"},{"q":"他说：给你分享个搞笑博主，","a":"这个喷不了，这是真搞笑"},{"q":"他说：听说现在流行文言文","a":"我不用，不就是馕吗？我自己脸上有"},{"q":"他套路你，","a":"敢要老子 古他那！"},{"q":"他送礼物，","a":"好喜欢入土我也要带着"},{"q":"他发晚饭，","a":"镜头反转 对准我的菜"},{"q":"他说无聊，","a":"来玩弄一下我的感情"},{"q":"他问在干嘛，","a":"不处哈"},{"q":"他欺负我时，","a":"玻璃心受到攻击会变异"},{"q":"他说上班啦，","a":"死丫头这么上进"},{"q":"他没回你消息，","a":"给你挂咸鱼 200 全瑕可刀"},{"q":"他嘴毒，","a":"你舔舔嘴唇自沙吧"},{"q":"他艾特你，","a":"别艾特姐直接爱姐"},{"q":"他说不开心，","a":"说出来让我开心开心"},{"q":"他说想中奖，","a":"不行pdd 说我才是最幸运的人"},{"q":"他说去洗澡，","a":"今天不用给我看了 看腻了"},{"q":"他说雨好大，","a":"雨大还是你大"},{"q":"他说计划泡汤，","a":"泡汤很舒服吧"},{"q":"他问你喜欢什么类型，","a":"好奇型"},{"q":"他夸你，","a":"感谢榜一大哥的肯定，要是能刷个嘉年华就更好了"},{"q":"他抱怨，","a":"不要抱怨，抱我"},{"q":"他嘴硬，","a":"火化完嘴还在"},{"q":"他发烧，","a":"小沸物上线"},{"q":"他高冷，","a":"昨晚睡冰箱了？"},{"q":"他很色，","a":"欲黄大帝"},{"q":"他爹味浓，","a":"TD"},{"q":"他感冒了，","a":"疑似猪流感"},{"q":"他装可爱，","a":"奶瓶给你打掉"},{"q":"他倒反天罡，","a":"逆子，又欠调教了"},{"q":"他说来抱抱，","a":"终于轮到我了吗？我排队排得脚都站麻了"},{"q":"他说不想说话，","a":"那给我唱首歌"},{"q":"他说外卖难选，","a":"没有你喜欢的骑手吗？"},{"q":"他问怎么又困了，","a":"为情所困"},{"q":"他问有没有哪里不舒服，","a":"医生说缺点维生素RMB"},{"q":"他嘴硬，","a":"天塌下来有你的嘴顶着"},{"q":"他发照片，","a":"太开门了"},{"q":"他说偷了，","a":"骗我感情就算了，还偷我表情包"},{"q":"他没回消息，","a":"我家猫也会后空翻"},{"q":"他表情包丑，","a":"自拍请撤回"},{"q":"他讲大道理，","a":"听不懂，想亲嘴"},{"q":"他问为什么，","a":"可能和我的家教有关吧"},{"q":"他说要下厨，","a":"你不要害我"},{"q":"他说睡不着，","a":"真可怜，既睡不着人，还睡不着觉"},{"q":"他问你哪的，","a":"英雄不问出处，恋爱找我速度"},{"q":"他说多喝热水，","a":"少说废话"},{"q":"他说找你没事，","a":"天干物燥，kiss me now"},{"q":"他说话让人破防，","a":"成功拿下一套房，我的破防"},{"q":"他说话不知道咋回，","a":"你换一句，这句我不会"},{"q":"他犯剑，","a":"死罪 下一位"},{"q":"他很low，","a":"你个logo"},{"q":"他说你真狗，","a":"瞎说，我这叫犬系女孩"},{"q":"他说不舒服，","a":"传太医，朕不许你死"},{"q":"他问在干嘛，","a":"别管，取悦我"},{"q":"他说想我没，","a":"oi小鬼 有点火热啊"},{"q":"他说好冷啊，","a":"冷就对了，心里没我迟早得凉"},{"q":"他问你什么学历，","a":"研究生，研究男大学生"},{"q":"他说有女生追他，","a":"那你告诉他你肾虚"},{"q":"他说这外卖真难吃，","a":"加入仇人贡品名单"},{"q":"他说一个人睡害怕，","a":"那你半个人睡"},{"q":"他说怎么不回信息，","a":"爱你无需多言"},{"q":"他傲娇，","a":"你就是嘴硬欠亲"},{"q":"他发自拍，","a":"他喵的中国尤物！"},{"q":"他像素不好，","a":"條罗纪画质"},{"q":"他更新动态，","a":"索断更"},{"q":"他说你人机，","a":"扣1转人工"},{"q":"他让你无语时，","a":"活爹"},{"q":"他分享奇闻，","a":"人类好可怕"},{"q":"他分享美好，","a":"尸体暖暖的"},{"q":"他长篇大论，","a":"没见过这个文案拿了"},{"q":"他骂得很脏时，","a":"好音荡的嘴 好纯洁的私生活"},{"q":"说胃疼，","a":"转0.01说 你的痛苦我都想为你解决"},{"q":"他攻击你，","a":"我是尸体你让让我"},{"q":"他不聪明，","a":"蠢蠢的很安心"},{"q":"他表现好，","a":"撩牌子 赐香囊"},{"q":"他发自拍，","a":"发配到朕的后宫"},{"q":"他抱怨累了，","a":"听话乖咱不活了"},{"q":"他跟你报备，","a":"好嘟小报备员"},{"q":"他抱怨你时，","a":"那这边赔偿您五张0元券悠看可以吗？"},{"q":"他说想你时，","a":"你控制一下 姐喜欢暗恋的感觉"},{"q":"他难过/生气，","a":"扣1姐再哄哄你"},{"q":"他说游戏连跑，","a":"爱姐包赢"},{"q":"他脑子有病时，","a":"你这种的治好了也是流口水"},{"q":"他有小丑行为时，","a":"宝你鼻子掉地上了"},{"q":"他照片丑，","a":"偷感好重"},{"q":"他说好困，","a":"困还不睡？暗恋我？"},{"q":"他问你生气了，","a":"勃然小怒一下，绝交5分钟，容你打个草稿，5分钟后哄我"},{"q":"他说我喜欢软妹，","a":"我拉的屎软软的，你肯定喜欢"},{"q":"他问怎么还不睡，","a":"睡不着，想摸着你的良心睡觉"},{"q":"我说洗完澡回来了，","a":"口口声声说爱我，洗澡却要躲着我"},{"q":"他说怎么让我代付？，","a":"你帮我代付，我就从了你，这叫代付从君"},{"q":"他发你的东西看不懂，","a":"不识字我先走了"},{"q":"他说这么聊完就只剩微信团队了，","a":"别怕，还有文件传输助手"},{"q":"他说上学背书，现在背梗，好命苦，","a":"命苦也是一种天赋"},{"q":"他说我的梦想是环游世界，你的是啥，","a":"环游我的床"},{"q":"结婚了吗","a":"日结"},{"q":"准备多大结婚","a":"退休以后"},{"q":"谈过几个男朋友","a":"108个梁山好汉"},{"q":"你为什么不想结婚","a":"我怕我出轨"},{"q":"你不结婚老了咋办","a":"和你一样到处说"},{"q":"你和他怎么还不结婚","a":"他还没离婚"},{"q":"现在结婚都用户口本了","a":"门槛这么低的证能是什么好证"},{"q":"你身边的朋友都结婚了吧","a":"都离婚了"},{"q":"你不结婚我晚上都睡不着","a":"那你找个夜班上"},{"q":"不结婚我们走了你怎么办","a":"把我一起带走"},{"q":"你不结婚我们都抬不起头","a":"那就低着头走路"},{"q":"不结婚以后老了生病怎么办","a":"那咋了，老伴是药引吗"},{"q":"不结婚不生孩子以后都没人给你烧纸","a":"我有手有脚可以在下面打工"},{"q":"他问多大，","a":"比去年大一岁"},{"q":"他说你嘴甜，","a":"要不要尝尝"},{"q":"他爆金币，","a":"存下了，以后养你"},{"q":"他说梦到你，","a":"出场费麻烦付一下"},{"q":"他说醒了，","a":"梦到我没，没梦到重睡"},{"q":"他说晚安，","a":"对方向你发起共享床位"},{"q":"他说下班了，","a":"过来闻闻班味儿重不"},{"q":"他说去洗澡，","a":"画面太美，有点想看"},{"q":"他说忘回消息，","a":"我鞋拖了，你撅屁股"},{"q":"他查户口，","a":"泥奏凯没边界感的地球人"},{"q":"他说在干嘛，","a":"在想怎么贪你的财 好你的色"},{"q":"他问你在干嘛，","a":"在睡觉，二缺一，你来吗"},{"q":"他问你最近咋样，","a":"最近不太好混了，能不能进你怀里躲一躲"},{"q":"他说昨晚梦见你了，","a":"那你有没有趁机动手动脚呀"},{"q":"他说想你，","a":"是偶尔想还是夜不能寐的想~"},{"q":"他说正经事，","a":"听不懂，想亲嘴"},{"q":"他说不小心睡着，","a":"梦里有谁在啊"},{"q":"他问有过几个男朋友，","a":"都是签过手的好朋友"},{"q":"他涩涩，","a":"欲黄大帝"},{"q":"他说睡了，","a":"没我的觉，睡得明白吗?"},{"q":"他犯蠢时，","a":"人类进化咋没带上你"},{"q":"他发自拍，","a":"这不是我未来老公吗"},{"q":"他不聪明时，","a":"好笨想改嫁了"},{"q":"他说想你了，","a":"随便想，目前不收费"},{"q":"他说没吃早饭，","a":"不爱惜自己身体，罚款50"},{"q":"他夸你会说话，","a":"V我50，传授你说话的艺术"},{"q":"他说看看你素颜，","a":"看看你卡宴"},{"q":"他说一个人睡不着，","a":"那你半个人睡"},{"q":"他啰嗦，","a":"听不懂，退下吧朕乏了"},{"q":"他凶你，","a":"嘴长着是用来亲的，不是用来凶我的"},{"q":"他发自拍，","a":"老公别太帅，我打不住"},{"q":"他说：冷，","a":"冷就对了，心里没我不冷才怪"},{"q":"他查户口，","a":"走开啦，没边界感的地球人"},{"q":"他发腹肌照，","a":"礼仪廉耻先放放，地址发我"},{"q":"他讲大道理，","a":"听不进去，只想亲嘴"},{"q":"他说：饿了，","a":"要不要来尝尝爱情的苦"},{"q":"他说：晚安，","a":"对方向你共享一张床"},{"q":"他说：在干嘛，","a":"在琢磨怎么贪你财、谋你色"},{"q":"他问有喜欢的人嘛，","a":"喜欢的人可多了，你排第一"},{"q":"他勤快，","a":"可以啊，田螺小伙子"},{"q":"他抱怨，","a":"别抱怨了，来抱我"},{"q":"他高冷，","a":"哥哥昨晚是睡冰箱里了吗"},{"q":"他爆金币，","a":"存好了，以后拿来养你"},{"q":"他让你无语，","a":"真是个活爹"},{"q":"他说：醒了，","a":"梦到我没？没有就回去重睡"},{"q":"他说：下班了，","a":"快过来，让我闻闻班味儿"},{"q":"他问喜欢什么宠物，","a":"男宠啊，比如你这种"},{"q":"他问怎么不回消息，","a":"别急，给你排的是晚班"},{"q":"他问谈过几次恋爱，","a":"跟你啊，一次都还没谈过"},{"q":"他说：嘎嘎","a":"咋滴，养的鹅跑出来了"},{"q":"他说：知错没","a":"知道错了，要不你亲我一口消消气？"},{"q":"他说：想你了","a":"想我就抱抱空气，毕竟我的可爱无处不在"},{"q":"他说：想我没","a":"我只会想男人，麻烦你出示腹肌验个身"},{"q":"他说：想我了吗？","a":"想了，但只能想7秒，因为我是你的一条鱼"},{"q":"他说：外面下雨了","a":"那你听下雨声像不像在说我想你"},{"q":"他说：你把我置顶","a":"能让我置顶的只有发际线"},{"q":"他说：这笑话好玩吗","a":"不好玩，除非你说想我了"},{"q":"他说：你多大年纪了","a":"英雄不问出处，流氓不问岁数，美女不做答复"},{"q":"他说：我脑子卡壳了","a":"疑似预制人"},{"q":"他说：就要你，略略略","a":"杯壁小人，看拳"},{"q":"他说：你先自己玩会儿","a":"什么档次，敢冷淡我？"},{"q":"他说：我喜欢涩涩的女生","a":"我囊中羞涩，喜欢不？嗯？说话"},{"q":"他说：看我照片身材怎么样","a":"做"},{"q":"他说：再惹我生气我要翻脸了","a":"翻脸不如翻身，生气不如争气"},{"q":"在干嘛？","a":"在录口供，说我涉嫌喜欢你"},{"q":"想你了","a":"嘴想还是心想，心想就负责到底"},{"q":"在干嘛？","a":"在算命，掐指一算有人想我了"},{"q":"你在哪呢？","a":"在你心里迷路了，快来接我"},{"q":"你嘴真甜","a":"那你尝尝，免费的"},{"q":"你真漂亮","a":"小心，别走漏了风声"},{"q":"我好想你","a":"克制一点，我容易当真"},{"q":"吃饭了吗？","a":"没吃，就等你投喂呢"},{"q":"你好会撩","a":"只对你授权，别人没这待遇"},{"q":"今天累不累？","a":"累，一想到你就满血复活"},{"q":"你在干嘛呢？","a":"在等一个主动找我的人"},{"q":"你好会说话","a":"只对你，自动开美颜"},{"q":"有没有想我？","a":"你猜，猜对了我就是奖励"},{"q":"你忙完了吗？","a":"忙完了，现在开始忙你"},{"q":"你怎么这么可爱","a":"被你夸的，越夸越可爱"},{"q":"为什么不回信息？","a":"再聊下去我们会结婚的"}]}]}]};
 </script>
@@ -343,6 +612,666 @@ window.GAME_DATA = {"tabs":[{"id":"一句话话术高情商篇","name":"高情�
 (function(){
 'use strict';
 const DATA = window.GAME_DATA;
+/* ---- 表达公式卡：100 个可迁移的说话模型（按场景分组） ---- */
+const FORMULA_GROUPS=[
+ {name:'① 被夸奖 / 被调侃 / 被冒犯',icon:'🛡️',items:[
+  ['被夸奖时怎么接','接住夸奖 + 反夸回去 + 留余地','谢谢，你这么会夸人，情商肯定很高～我这点小本事，还得跟你多学学。'],
+  ['被当众调侃/冒犯','不接茬 + 轻轻化解 + 转移话题','哈哈你这嘴今天开过光了。来来来，先不说我，你刚那个事后来怎么样了？'],
+  ['被人说矮/胖/黑','自嘲化解 + 反夸对方 + 不较真','没办法，都是给颜值压的／我这是想让在你心里的分量重一点嘛。'],
+  ['被问隐私/敏感问题','微笑 + 模糊化 + 反弹回去','哈哈这个嘛，说来话长。倒是你，怎么突然关心起这个了？'],
+  ['被开过分的玩笑','稳住不翻脸 + 划界限 + 给台阶','哈哈这个玩笑有点狠啊，换个说你这人更有意思——你最近那个项目咋样了？'],
+  ['被人贴标签/下定义','不辩解 + 重新定义 + 反转','标签挺好玩的，不过我更想让你记住我做的那件事，改天给你看。'],
+  ['被人当众驳面子','不较劲 + 给对方面子 + 拉回正题','你说得有道理，这点我记下了。咱们先把眼前这事定了，回头单独聊。'],
+  ['被阴阳怪气','听懂不点破 + 平静回应 + 占据高位','嗯我听懂你的意思了，不过咱们有事说事，我更想解决问题。'],
+  ['被人质疑能力','先肯定问题 + 给依据 + 留空间','这个问题问得挺关键的。我的判断是基于XX，当然情况可能有变，你那边看到什么新信息没？'],
+  ['被比较/被贬低','不接比较 + 认自己节奏 + 反夸','各有各的路嘛，我挺羡慕你那方面的。我就按自己的节奏来，也挺踏实。'],
+  ['化解尴尬失误','自嘲 + 轻松带过 + 转移','哎呀我这脑子，刚才那句说得我自己都笑了。行了行了，说正事，咱接着来。'],
+  ['被拒绝后不尴尬','接受 + 大气 + 留后路','完全理解，没关系。等下次有机会再合作，我随时都在。'],
+  ['面对质疑不慌','先肯定问题 + 给依据 + 留空间','这个问题问得挺关键的。我的判断是基于XX，情况若有变，你那边看到什么新信息没？'],
+  ['被催婚/被催生','幽默转移 + 表达态度 + 反将','缘分这事儿急不来呀，来了我第一个通知您。倒是你家那位最近忙不忙？']
+ ]},
+ {name:'② 职场沟通 / 汇报 / 协作',icon:'💼',items:[
+  ['向上汇报进度','结论先行 + 关键点 + 下一步','老板，结果先说：项目按计划推进，偏差在可控范围。有三个点同步一下，最后是我需要的支持。'],
+  ['谈加薪/提诉求','摆事实 + 讲贡献 + 提具体数字','过去半年我扛了A、B两个项目，产出比预期高20%。想跟您聊聊薪资调整，目标是X，您看怎么安排合适？'],
+  ['催别人进度','给理由 + 给时限 + 给台阶','不好意思催一下，因为后面环节等着这份。方便今天下班前给我吗？有困难随时说，我帮你一起扛。'],
+  ['开会发表不同意见','先认同 + 再补充 + 给数据','我同意大方向。补充一个视角：从用户数据看，这里可能有风险。我这有份调研，会后发大家参考。'],
+  ['提反对意见不当刺头','先站队 + 用假设 + 让对方决定','我站在咱们团队这边想的。假如按B方案走，可能会XX，当然最终你拍板，我都支持。'],
+  ['被催促/施压','稳住节奏 + 给明确节点 + 给安全感','我记着呢，正在处理。预计X点前给你，中间有进展我随时同步，不会让你等。'],
+  ['夸孩子/夸下属','夸过程 + 夸方法 + 夸态度','你这次做得好，不是结果好，是你一开始就把步骤拆得很清楚，这种做事方式比成绩更值钱。'],
+  ['被甩锅时怎么回','先接事实 + 划清边界 + 给台阶','这件事我这边确实有参与，不过主要环节是XX负责的。要不要我们一起找他对一下，把问题说清楚？'],
+  ['给同事提意见','先肯定 + 说影响 + 给建议','你上次那个方案框架特别清楚。有个小地方想商量下，如果这里调一下，客户可能更容易接受。'],
+  ['拒绝额外加班/甩活','表态度 + 说现状 + 给方案','这活我理解重要，但今天手上A、B都卡着截止日期。要不我明天优先处理，或者咱们找XX分担一下？'],
+  ['汇报坏消息','先结论 + 担责任 + 给方案','老板，有个情况要同步：进度延了2天，主要卡在XX，责任在我没早点发现。我已经联系了备份方案，最晚周五补回。'],
+  ['争取资源/人手','摆目标 + 算缺口 + 给回报','这个季度目标是X，现在人手差1个，按现在的节奏会差20%。加一个人我能把产出拉到Y，投入产出比是划算的。'],
+  ['跨部门推不动','共情 + 找共同利益 + 给台阶','我理解你们那边也忙。这事做好了其实对你们KPI也有帮助，要不我们先把最小的一步跑通，让大家都看到效果？'],
+  ['领导临时加需求','确认 + 摆优先级 + 要资源','收到。目前手上有A、B两件在赶，您看这个新需求和哪个更优先？如果都要，我可能需要XX支持。']
+ ]},
+ {name:'③ 拒绝 / 划边界 / 谈判',icon:'🚧',items:[
+  ['拒绝别人的请求','肯定对方 + 说明难处 + 给替代方案','我特别想帮你，但今天手头这事实在赶不完。要不我帮你问问XX，或者明天我腾出时间来弄？'],
+  ['拒绝喝酒/劝酒','给身体理由 + 以茶代酒 + 祝对方','真不客气，我最近胃不行，医生下了禁令。我以茶代酒敬你，情分一点不少，你随意我干杯。'],
+  ['客户说太贵了','不辩解 + 拆价值 + 降门槛','理解您的顾虑。咱们不看价格看值不值——这套能帮您省掉XX，算下来其实是赚的。要不先从小包试起？'],
+  ['谈判压价','接住 + 拆成本 + 给让步条件','价格确实能聊。不过这个价是我们按XX标准做的，要是量能到X，我可以去申请一个更好的数。'],
+  ['拒绝借钱','共情 + 说原则 + 给替代','我懂你现在的难处，换我我也急。不过我给自己定了个规矩，不外借钱，怕伤了感情。要不我帮你看看别的办法？'],
+  ['拒绝推销/推销电话','明确拒绝 + 不尴尬 + 结束','谢谢你想着我，不过我确实不需要，别耽误你时间了，祝今天开单顺利～'],
+  ['拒绝不合理的安排','接住 + 讲困难 + 抛替代','这个安排我理解出发点。不过我这边确实承担不了，硬接怕耽误事。要不换成XX方式，我这边能到位。'],
+  ['被反复求同一件事','温和坚定 + 重复立场 + 不留缝','我知道你很想促成，但我这边确实定不了，也不想给你空欢喜。这个答案不会变，但咱们还能想别的路。'],
+  ['拒绝邀请又不想伤人','感谢 + 给理由 + 主动约下次','特别想去，可惜那天已经有安排了。你帮我留个位置，下次一定到，到时候我请客。'],
+  ['谈判中守住底线','表态 + 亮底线 + 给选择','这个条件我真的很想合作，但低于X我们确实做不了。要不我们在XX上调整，既守住质量也照顾你的预算。'],
+  ['拒绝替人背锅','接事实 + 明边界 + 提方案','这事我参与的环节我认，但整体责任不在我。我们可以一起捋一下流程，把问题定位清楚，这样对大家都公平。'],
+  ['拒绝透露薪资/Bottom line','轻松 + 转移 + 不接招','哈哈这个就不聊啦，说多了都是泪。咱们聊点开心的，你对这事儿怎么看？']
+ ]},
+ {name:'④ 赞美 / 感谢 / 拉近关系',icon:'🌟',items:[
+  ['饭局敬酒词','称呼 + 一句真心话 + 祝愿','王总，这杯敬您。上次那个项目多亏您点拨，我少走很多弯路。祝您顺风顺水，我干了您随意～'],
+  ['夸人不尴尬','夸具体细节 + 夸选择 + 夸努力','你今天这身搭配真有品，尤其这个配色，一看就是花了心思的。审美好的人，做事一般也靠谱。'],
+  ['赞美长辈','夸身体 + 夸精神 + 夸手艺','阿姨您这气色真好，一看就是心态年轻。这菜做得比饭店还地道，我得多吃两碗。'],
+  ['开场自我介绍','一句标签 + 一个记忆点 + 一个钩子','大家好，我是XX，平时最爱研究「怎么把话说明白」。等会儿有聊得来的，欢迎来找我。'],
+  ['表达感谢','具体化 + 说出对方的好处 + 回礼','特别感谢你昨天帮我改方案，那几处建议一下就点透了。改天请你吃饭，必须的一次。'],
+  ['化解冷场','抛简单问题 + 给选项 + 拉人进来','对了小李，你上次去的那个地方好玩吗？是适合一家人还是朋友去的？'],
+  ['结束一段对话','总结 + 感谢 + 留钩子','今天就聊到这，跟你聊特别舒服。回头那事有进展我告诉你，你也记得找我啊。'],
+  ['求人办事','先给价值 + 说清小事 + 给退路','有个小事想麻烦你，你在这方面最专业。要是不方便完全没事，我另想办法，绝不勉强。'],
+  ['夸伴侣/孩子的具体做法','夸细节 + 夸用心 + 夸成长','你今天主动把碗洗了，还收拾了灶台，这种眼里有活的样子，真让人踏实。'],
+  ['赞美陌生人的小举动','说具体行为 + 说带来的感受 + 真诚','刚才你帮我扶了一下门，特别暖。现在这么细心的人不多了，谢谢你呀。'],
+  ['给不在场的人说好话','背后夸 + 具体 + 会传到','上次XX那个方案收尾特漂亮，他做事真挺靠谱的，有机会真得跟他学学。'],
+  ['接住别人的感谢','大方 + 反夸 + 留温暖','别客气，能帮上忙我特开心。你也别客气，下次有事儿随时喊我。']
+ ]},
+ {name:'⑤ 安慰 / 情绪支持 / 共情',icon:'🤝',items:[
+  ['安慰情绪低落的人','先共情 + 不急着给建议 + 陪伴','听起来这事真的挺难受的，换我我也绷不住。你要是想说，我随时都在；不想说，我陪你待会儿也行。'],
+  ['安慰失恋的人','不评判 + 承认痛 + 陪着走','被抽走一个人的日子确实空落落的。你想哭就哭，我陪着你，慢慢来，不急着好起来。'],
+  ['安慰焦虑的人','接住情绪 + 具体化 + 给小动作','这事儿搁谁都会慌。要不我们先做件最小的——把最担心的那点写下来，我陪你一条条理。'],
+  ['别人向你倾诉抱怨','多听少评 + 复述 + 问需要','听着确实憋屈。你是想让我陪你骂两句，还是想一起想想怎么解决？我都行。'],
+  ['安慰生病/受伤的人','关心 + 给实际帮助 + 不煽情','听说你不舒服，特别挂念。药按时吃，需要我带点什么或者帮你跑个腿，随时说。'],
+  ['安慰失败/受挫的人','肯定努力 + 淡化结果 + 给希望','我知道你为这事付出了很多，没成真的不怪你。这次的经验攒着，下次一定能用上。'],
+  ['对方生气时降温','不辩解 + 认情绪 + 给空间','看得出来你挺生气的，换我可能也急。你先缓缓，我在这儿，等你想说了我们慢慢聊。'],
+  ['安慰被批评的人','共情 + 分离事与人 + 撑他','谁被那么说都会难受。他那句话不等于你的水平，别往心里去。在我这儿你一直挺好。'],
+  ['安慰犹豫不决的人','不替他决定 + 给视角 + 给底气','我说了我的倾向，但最后还得你舒服。不管选哪个，我都站你这边。'],
+  ['安慰想放弃的人','接住累 + 缩小目标 + 陪伴','真的累了吧。要不今天先放下，睡一觉，明天只做一点点就行，我陪着你。'],
+  ['安慰被父母指责的人','共情 + 不站队 + 给理解','被最亲的人那么说，最疼。我知道他们是为你好，但这不代表你得全盘接受，你的感受也是真的。'],
+  ['安慰丢了东西/错过机会的人','不追责 + 释怀 + 往前看','丢了就丢了，谁都有马失前蹄的时候。别一直怪自己，好东西总会再来的。']
+ ]},
+ {name:'⑥ 提要求 / 催促 / 施压应对',icon:'🎯',items:[
+  ['让对方快点决定','给理由 + 给期限 + 给后果','这个名额今天最后确认，因为明天要报上去。您要是想要，我下午前帮您留着，过了就真没了。'],
+  ['催还款/催答复','委婉 + 给台阶 + 明确时间','不好意思提一句，那笔款子您这边方便什么时候？我这边要跟账务对一下，麻烦给个准话哈。'],
+  ['要求对方守约','温和 + 摆事实 + 提希望','咱们之前说好的是X，这次出来的是Y，我有点被动。下次咱们提前对一下，避免再出差错。'],
+  ['让同事配合你的工作','给好处 + 说清小事 + 降低门槛','这事你顺手帮一下，对你那边也有数据。就一小步，两分钟就搞定，回头我请你喝奶茶。'],
+  ['向上争取机会','表意愿 + 亮能力 + 给承诺','这个项目我特别想接，之前类似的我做过两个，流程熟。给我机会，我保证按节点交付。'],
+  ['对方一直拖着不回复','不催逼 + 给紧迫感 + 留退路','怕你忙忘了，再跟你确认一下哈。如果最近不方便，我这边先按B方案走，你有消息随时说。'],
+  ['要求加人/加预算','算账 + 摆风险 + 给方案','按现在的资源，这个目标差20%。硬赶的话质量会掉，我建议加一个人，反而总成本更低。'],
+  ['让对方降价/让利','给理由 + 给长期 + 给台阶','这个价我真的很想合作，但预算卡在这儿。要是能优惠一点，我们后面长期合作，量会越来越大。'],
+  ['提醒对方守时','轻松 + 给原因 + 不指责','咱们约的X点哈，我这边都准备好了。你路上注意安全，到了喊我。'],
+  ['要求客户确认','明确 + 给便利 + 降低阻力','为了不影响进度，麻烦您今天帮忙确认一下这几个点。我整理成了清单，您勾一下发我就行。'],
+  ['追讨拖延的承诺','温和 + 摆时间 + 给选择','上个月说的那个事，我这边一直惦记着。你看是最近方便，还是需要我再等等？给个准话我心里有数。'],
+  ['要求对方保密','说清重要 + 给信任 + 明后果','这事咱们内部先别外传，关系到后面布局。我信你才说，你也帮我守住，谢啦。']
+ ]},
+ {name:'⑦ 高情商金句 / 日常万能',icon:'✨',items:[
+  ['别人问你意见','反问 + 给空间 + 显尊重','我个人的想法是一方面的，不过更想先听听你的，你肯定有你的考虑。'],
+  ['被问"你觉得呢"','给判断 + 给理由 + 留余地','我的判断是偏向A，主要因为XX。当然最终还得结合你的情况，你更看重哪头？'],
+  ['别人道谢/客气','接住 + 反夸 + 留温暖','跟你还客气啥，能帮上忙我开心还来不及。你万事顺遂就是最好的回礼。'],
+  ['第一次见面破冰','找共同点 + 轻松 + 开放式','听说你也喜欢XX？我最近刚入坑，正愁没人聊呢，你一般玩哪种？'],
+  ['别人分享好消息','真诚高兴 + 追问细节 + 捧场','哇这也太棒了吧！快说说怎么做到的，我听着都替你兴奋。'],
+  ['别人吐槽工作','共情 + 不比较 + 陪伴','天天这样确实熬人。你先歇会儿，我陪你缓缓，回头再想对策。'],
+  ['被问到不懂的问题','坦诚 + 不装 + 给方案','这个我还真不太懂，不想误导你。我帮你问问懂的人，回头给你准信。'],
+  ['想结束不喜欢的聊天','给理由 + 留面子 + 承诺','我先去忙个事，回头接着聊哈。跟你聊得挺開心的，待会儿见。'],
+  ['被追问不想说的','轻松 + 转移 + 反弹','哈哈这个就先不展开啦，说点别的——你最近那个事儿怎么样了？'],
+  ['别人夸你的东西','大方接 + 分享 + 反夸','眼光真好吧你，这个我也很喜欢。你喜欢的话我给你讲讲怎么挑的。'],
+  ['祝酒/敬酒通用','称呼 + 一句情分 + 祝愿','这杯敬咱们今天相聚，缘分难得。祝你我都顺顺当当，想啥成啥，干杯！'],
+  ['表达不同生活选择','不比较 + 说感受 + 尊重对方','我自己的话更想过慢一点的生活，当然这只是我的选择，你怎么舒服怎么来，我都挺你。'],
+  ['别人夸你的能力','大方接 + 归功环境 + 反夸','哪里哪里，主要是平台好、遇到的人也靠谱。不过被你这么一说我还挺有信心的，谢啦。'],
+  ['被问工资/收入','轻松 + 模糊 + 反弹','哈哈够花够花，比上不足比下有余。你呢，最近是不是发财了，说说呗。'],
+  ['别人道歉时怎么回','接住 + 示弱 + 拉近','没事儿，谁还没个疏忽。你能专门说一声，我心里就挺舒服的了。'],
+  ['被感谢时的高情商回复','接住 + 分享功劳 + 温暖','这事儿能成，也有你一半功劳。咱俩这配合，下次还接着一起。'],
+  ['别人问你忙不忙','不直接答 + 表达关心 + 留口','还行，你找我有事？你说，我听着呢。'],
+  ['被夸奖孩子聪明','夸努力 + 夸方法 + 不飘','谢谢，其实他更多是肯下功夫。聪明孩子多了，能坚持的才少见。'],
+  ['拒绝别人的好意但不想伤','领情 + 说原因 + 给台阶','你的心意我收到了，特别暖。不过这回真不方便，下回我一定不客气。'],
+  ['初次拜访/见长辈','礼貌 + 夸具体 + 不空泛','叔叔阿姨好，久仰您二位，今天一见气色真好，比照片还精神。'],
+  ['别人分享烦恼时','不急着解决 + 陪伴 + 站队','这事儿搁谁都闹心。你先说我听着，需要我帮腔还是就想找人说说？'],
+  ['被说"你变了"','不慌 + 认成长 + 温和','人总会往前走嘛，不过本质没变，对朋友的那份心一直都在。'],
+  ['结束通话/聊天','总结 + 感谢 + 留暖','那今天就到这儿，跟你聊特开心。有事随时找我，别忘了啊。'],
+  ['被夸奖时接住不尴尬','大方收 + 归功对方 + 回礼','谢谢你的眼光，被你夸我特有底气。改天请你吃饭，必须的那次。']
+ ]}
+];
+const FORMULAS=[
+  ['被夸奖时怎么接','接住夸奖 + 反夸回去 + 留余地','谢谢，你这么会夸人，情商肯定很高～我这点小本事，还得跟你多学学。'],
+  ['被甩锅时怎么回','先接事实 + 划清边界 + 给台阶','这件事我这边确实有参与，不过主要环节是XX负责的。要不要我们一起找他对一下，把问题说清楚？'],
+  ['拒绝别人的请求','肯定对方 + 说明难处 + 给替代方案','我特别想帮你，但今天手头这事实在赶不完。要不我帮你问问XX，或者明天我腾出时间来弄？'],
+  ['被当众调侃/冒犯','不接茬 + 轻轻化解 + 转移话题','哈哈你这嘴今天开过光了。来来来，先不说我，你刚那个事后来怎么样了？'],
+  ['向上汇报进度','结论先行 + 关键点 + 下一步','老板，结果先说：项目按计划推进，偏差在可控范围。有三个点同步一下，最后是我需要的支持。'],
+  ['谈加薪/提诉求','摆事实 + 讲贡献 + 提具体数字','过去半年我扛了A、B两个项目，产出比预期高20%。想跟您聊聊薪资调整，目标是X，您看怎么安排合适？'],
+  ['安慰情绪低落的人','先共情 + 不急着给建议 + 陪伴','听起来这事真的挺难受的，换我我也绷不住。你要是想说，我随时都在；不想说，我陪你待会儿也行。'],
+  ['饭局敬酒词','称呼 + 一句真心话 + 祝愿','王总，这杯敬您。上次那个项目多亏您点拨，我少走很多弯路。祝您顺风顺水，我干了您随意～'],
+  ['夸人不尴尬','夸具体细节 + 夸选择 + 夸努力','你今天这身搭配真有品，尤其这个配色，一看就是花了心思的。审美好的人，做事一般也靠谱。'],
+  ['客户说太贵了','不辩解 + 拆价值 + 降门槛','理解您的顾虑。咱们不看价格看值不值——这套能帮您省掉XX，算下来其实是赚的。要不先从小包试起？'],
+  ['被问隐私/敏感问题','微笑 + 模糊化 + 反弹回去','哈哈这个嘛，说来话长。倒是你，怎么突然关心起这个了？'],
+  ['催别人进度','给理由 + 给时限 + 给台阶','不好意思催一下，因为后面环节等着这份。方便今天下班前给我吗？有困难随时说，我帮你一起扛。'],
+  ['开会发表不同意见','先认同 + 再补充 + 给数据','我同意大方向。补充一个视角：从用户数据看，这里可能有风险。我这有份调研，会后发大家参考。'],
+  ['化解冷场','抛简单问题 + 给选项 + 拉人进来','对了小李，你上次去的那个地方好玩吗？是适合一家人还是朋友去的？'],
+  ['道歉','认错 + 不找借口 + 给补救','这事是我没考虑周全，跟你说声抱歉。我已经想了补救办法，你看这样行不行？'],
+  ['被拒绝后不尴尬','接受 + 大气 + 留后路','完全理解，没关系。等下次有机会再合作，我随时都在。'],
+  ['开场自我介绍','一句标签 + 一个记忆点 + 一个钩子','大家好，我是XX，平时最爱研究「怎么把话说明白」。等会儿有聊得来的，欢迎来找我。'],
+  ['表达感谢','具体化 + 说出对方的好处 + 回礼','特别感谢你昨天帮我改方案，那几处建议一下就点透了。改天请你吃饭，必须的一次。'],
+  ['提反对意见不当刺头','先站队 + 用假设 + 让对方决定','我站在咱们团队这边想的。假如按B方案走，可能会XX，当然最终你拍板，我都支持。'],
+  ['被催促/施压','稳住节奏 + 给明确节点 + 给安全感','我记着呢，正在处理。预计X点前给你，中间有进展我随时同步，不会让你等。'],
+  ['夸孩子/夸下属','夸过程 + 夸方法 + 夸态度','你这次做得好，不是结果好，是你一开始就把步骤拆得很清楚，这种做事方式比成绩更值钱。'],
+  ['拒绝喝酒/劝酒','给身体理由 + 以茶代酒 + 祝对方','真不客气，我最近胃不行，医生下了禁令。我以茶代酒敬你，情分一点不少，你随意我干杯。'],
+  ['被人误解/澄清','不急辩 + 摆事实 + 给台阶','可能有误会，我说下当时的情况：其实是这样……不过也怪我没说清楚，咱俩扯平哈。'],
+  ['谈判压价','接住 + 拆成本 + 给让步条件','价格确实能聊。不过这个价是我们按XX标准做的，要是量能到X，我可以去申请一个更好的数。'],
+  ['赞美长辈','夸身体 + 夸精神 + 夸手艺','阿姨您这气色真好，一看就是心态年轻。这菜做得比饭店还地道，我得多吃两碗。'],
+  ['结束一段对话','总结 + 感谢 + 留钩子','今天就聊到这，跟你聊特别舒服。回头那事有进展我告诉你，你也记得找我啊。'],
+  ['面对质疑不慌','先肯定问题 + 给依据 + 留空间','这个问题问得挺关键的。我的判断是基于XX，当然情况可能有变，你那边看到什么新信息没？'],
+  ['求人办事','先给价值 + 说清小事 + 给退路','有个小事想麻烦你，你在这方面最专业。要是不方便完全没事，我另想办法，绝不勉强。'],
+  ['化解尴尬失误','自嘲 + 轻松带过 + 转移','哎呀我这脑子，刚才祖国那句说得我自己都笑了。行了行了，说正事，咱接着来。'],
+  ['表达不同生活选择','不比较 + 说感受 + 尊重对方','我自己的话更想过慢一点的生活，当然这只是我的选择，你怎么舒服怎么来，我都挺你。']
+];
+DATA.tabs.push({id:'表达公式卡',name:'公式卡',icon:'🧩',desc:'100 个可迁移的说话模型，按场景分类',groups:
+  FORMULA_GROUPS.map(g=>({
+    name:g.name+'（'+g.items.length+'）',
+    icon:g.icon,
+    items:g.items.map(f=>({q:f[0]+'　·　公式：'+f[1],a:f[2],cat:g.name.replace(/^[①②③④⑤⑥⑦]\s*/,'').split(' / ')[0]}))
+  }))
+});
+/* ---- 情景判断题库：真实两难场景 + 4 选项 + 逐项解析 ---- */
+/* 结构：{q:场景, cat:类别, opts:[[选项文本, 是否为高情商1/0, 解析]...], tip:总评} */
+const QUIZ_BANK=[
+ {q:'领导在会上当众表扬你，但你知道这个方案主要是同事小李熬了两个通宵做的。此时你会？',cat:'职场',tip:'真正的情商，是把功劳让出去，把关系留下来。',opts:[
+  ['闷声不响，假装与自己无关，低头看手机',0,'沉默不会让功劳回到小李手里，反而让领导觉得你不懂感恩、团队也看不到你的格局。'],
+  ['顺势全盘接受，微笑说"应该的应该的"',0,'照单全收短期得面子，长期会被同事孤立，一旦被戳破，口碑彻底崩塌。'],
+  ['当场打断领导："其实主要是小李做的"',0,'本意是实话，但当众驳领导面子、让场面尴尬，小李也会觉得你是在施舍而非真心。'],
+  ['先谢领导认可，再补一句"这个方案小李下了大功夫，我主要是配合他落地"，会后私下跟小李道谢',1,'既接住了领导的表扬，又把功劳还给真正的人，还给了小李私下被尊重的感觉——三方都舒服。']]},
+ {q:'同事把自己的活推给你，说"你比较擅长，帮帮忙呗"，但你手上也一堆事。你怎么回？',cat:'职场',tip:'拒绝的关键不是"不"，而是让对方知道你已经看见了难处。',opts:[
+  ['不好意思直接说"我没空"，转身就走',0,'生硬的拒绝会让同事觉得你不近人情，下次协作他也会袖手旁观。'],
+  ['勉强答应，自己加班硬扛，心里憋一肚子火',0,'讨好式接受只会惯坏对方，长期把自己累垮，还落不到好。'],
+  ['"我擅长不代表我该干啊，你自己的事自己做"',0,'话虽没错，但带刺的表达把一次求助升级成了对立，关系直接降温。'],
+  ['"这块我确实熟，不过我这周手上A、B都赶着。要不我教你个方法，你先试着做，实在卡住我来兜底？"',1,'既认可了对方、守住了边界，又给了实际帮助，把"甩锅"变成了"带教"，主动权在你手里。']]},
+ {q:'朋友聚餐迟到了半小时，一进门有人半开玩笑说"你这也太不准时了吧"。你怎么接？',cat:'社交',tip:'化解尴尬的最好方式，是比别人更先笑自己。',opts:[
+  ['解释一大堆路上堵车、打车慢的理由',0,'越解释越像找借口，还显得你不认错，气氛会更僵。'],
+  ['当场黑脸："堵车没办法，你要求这么高下次别叫我"',0,'把一句玩笑升级成冲突，整桌人都下不来台。'],
+  ['自嘲一句"我这迟到基因是刻在骨子里的，罚我自罚三杯，认罚认罚！"',1,'先大方认了，用自嘲化解尴尬，再主动给补偿，气氛瞬间回来，还显得你大方。'],
+  ['默不作声坐下，装作没听见',0,'沉默会让那句话悬在空中，大家反而更尴尬，也会觉得你不好相处。']]},
+ {q:'客户说"你们这个价格太贵了，别家便宜不少"，你该怎么回应？',cat:'谈判',tip:'价格从来不是问题，"值不值"才是。',opts:[
+  ['"便宜没好货，我们贵是因为质量好"',0,'贬低对手、暗示客户不懂行，容易激起反感，把客户推走。'],
+  ['"那你去别家吧，我们这儿就这个价"',0,'赌气式回应直接把生意赶走，情绪上赢了，单子丢了。'],
+  ['"价格确实能聊，我们先看值不值——这套能帮您省掉XX，算下来其实是赚的。要不先从小包试起？"',1,'不辩解、拆价值、降门槛，把"贵不贵"转成"值不值"，再给低风险试用，最容易成交。'],
+  ['"那我私下给你打个折，别告诉别人啊"',0,'随意破价既损害品牌，也让客户觉得你的报价水分大，以后更难谈。']]},
+ {q:'亲戚在饭桌上问你"现在工资多少啊"，你不想说。怎么回？',cat:'社交',tip:'守住隐私，又不让长辈觉得被冒犯，靠的是轻松转移。',opts:[
+  ['"不告诉你，这是我的隐私"',0,'话没错，但太硬，长辈会觉得你见外、不懂事，场面难看。'],
+  ['如实报出具体数字',0,'说多了惹嫉妒，说少了被看轻，还可能被借钱、被比较，后患无穷。'],
+  ['"够花够花，比上不足比下有余。倒是表哥你家那小店最近生意怎样？"',1,'模糊化解 + 把话题抛回去，长辈被关注了也开心，你的隐私也守住了。'],
+  ['沉默不语，低头猛吃',0,'回避会让气氛突然冷掉，对方还可能追着问，反而更尴尬。']]},
+ {q:'你是刚入职的新人，会上领导突然点名问"你怎么看"。你怎么说？',cat:'职场',tip:'新人的表态，重点不在多深刻，而在稳和谦。',opts:[
+  ['"我刚来不太懂，没什么看法"',0,'直接放弃展示机会，领导会觉得你没想法、不上心。'],
+  ['长篇大论讲一通自己的"创新想法"，否定现有方案',0,'新人一上来就否定团队成果，容易被贴上"眼高手低"的标签。'],
+  ['"我补充一个观察：从用户反馈看，这里可能有优化空间。我经验浅，仅供参考，会后我把数据整理出来。"',1,'给观察而非下结论、用数据说话、态度谦逊，既展示了思考又不越界。'],
+  ['把话筒推给旁边同事："让XX说吧，他更懂"',0,'完全退缩，等于告诉领导你不想承担，机会白白溜走。']]},
+ {q:'朋友开口跟你借钱，数额不小，你并不想借。怎么回？',cat:'社交',tip:'拒绝借钱，要拒绝事，不否定人。',opts:[
+  ['"没钱"——尽管你明明有钱',0,'一句谎话一旦被识破，信任全没了，还可能被记恨。'],
+  ['"咱俩这么熟，我借你吧"——虽然你心里一百个不愿意',0,'违心借钱，钱可能回不来，还憋出一肚子气，朋友也没当成。'],
+  ['"我懂你现在肯定难，换我我也急。不过我给自己定了规矩不外借，怕伤感情。要不我帮你看看别的办法？"',1,'先共情、再说原则（不是针对他）、最后给替代帮助，拒绝了事也保住了人。'],
+  ['"你怎么老是借钱啊"',0,'翻旧账式指责，把一次求助变成对人品的否定，关系直接破裂。']]},
+ {q:'开会时同事当众指出你方案里的一个漏洞，语气还挺冲。你怎么应对？',cat:'职场',tip:'面对挑刺，稳住的人赢的是全场印象。',opts:[
+  ['当场反驳："你懂什么，这里早考虑过了"',0,'情绪化对抗，把专业讨论变成人身较量，围观者只会觉得你输不起。'],
+  ['脸涨通红，一句话也说不出来',0,'沉默慌乱会让人觉得你没准备、扛不住事。'],
+  ['"这个点提得好，我当时确实做了取舍。你的顾虑是怕XX对吧？我会后补一版把这块说清楚。"',1,'先肯定、再理解对方意图、给出后续动作，既专业又大气，反而赢得尊重。'],
+  ['"那你来做个更好的方案试试？"',0,'赌气反击，把会议变成吵架，格局尽失。']]},
+ {q:'下属这次任务出了问题，情绪很低落，怕被你批评。你怎么开口？',cat:'职场',tip:'带人的高手，先处理情绪，再处理事情。',opts:[
+  ['"这么简单都能错？你到底怎么想的"',0,'先劈头盖脸一顿骂，人直接崩了，问题也解决不了。'],
+  ['"算了，下次注意"——轻描淡写带过',0,'不带教的问题会一犯再犯，团队标准也会松掉。'],
+  ['"我知道你这段时间扛了不少，先别太自责。我们一起看看卡在哪，把这次当成交学费，下次我陪你过一遍。"',1,'先接情绪、再一起复盘、给陪伴，人稳住了，问题也解决了，忠心还多了几分。'],
+  ['"你自己写份检讨，明天给我"',0,'惩罚式管理只会让人想着怎么应付，而不是怎么改进。']]},
+ {q:'饭局上领导端着酒杯到你面前，说"这杯你必须喝"。但你确实不能喝。怎么回？',cat:'职场',tip:'拒酒不拒人，情分到位，比喝下去更重要。',opts:[
+  ['"真不能喝，喝了会出人命"——夸张推脱',0,'夸张借口显得敷衍，领导可能觉得你不给面子。'],
+  ['硬着头皮喝，喝到胃疼',0,'伤身体事小，开了"什么都喝"的头，以后更难拒绝。'],
+  ['"王总我特别想陪您喝，最近胃在吃药真不敢。我以茶代酒敬您，情分一点不少，您随意我干杯！"',1,'给身体理由、以茶代酒、姿态放低又热情，领导要的是被尊重，不是那口酒。'],
+  ['"我开车来的，不方便"——即便你没开车',0,'容易被当场戳穿，一旦撒谎被发现，比不喝更尴尬。']]},
+ {q:'对方讲了个笑话，其实一点都不好笑，但他在等着你的反应。你怎么接？',cat:'社交',tip:'高情商不是硬挤笑，而是让对方舒服地下来。',opts:[
+  ['干笑两声"哈哈哈哈好搞笑"',0,'夸张的假笑其实很容易被识破，反而显得敷衍。'],
+  ['"这个笑话我听过了，一点不好笑"',0,'直接戳破，对方当场社死，你也没落下好。'],
+  ['笑着接一句"你这个讲法挺有画面感的，怎么想到这个的？"',1,'不硬夸好笑，而是夸讲法、把话题抛回去，对方有台阶，气氛也暖。'],
+  ['面无表情，直接转移话题',0,'冷场会让对方非常尴尬，也显得你不好相处。']]},
+ {q:'同事总在快下班时把活甩给你，你已经忍了很久。怎么让他收敛？',cat:'职场',tip:'立边界要趁早，用"规则"代替"情绪"。',opts:[
+  ['继续默默接，直到某天突然爆发',0,'一直忍到爆发，会让对方觉得你莫名其妙，之前的好脾气全白费。'],
+  ['"你又来了？我凭什么天天给你擦屁股"',0,'情绪化指责，把协作关系彻底撕破。'],
+  ['"我理解你赶，但我下班后真有事。咱们试着提前排一下，谁手上的活谁先推进，实在卡住我白天帮你看看？"',1,'明确边界、给替代方案、把讨论拉到白天，既守住了自己也不伤关系。'],
+  ['找领导告状',0,'动不动告状会让你被贴上"爱打小报告"的标签，除非原则问题，否则先自己沟通。']]},
+ {q:'你开会迟到了五分钟，推门进去时领导已经在讲。你怎么处理？',cat:'职场',tip:'迟到不可怕，可怕的是处理方式让人记住。',opts:[
+  ['大摇大摆进门，坐到最前排',0,'无视迟到，会让领导觉得你不把会议当回事。'],
+  ['在门口站半天，反复道歉打断会议',0,'过度道歉反而打断节奏，大家都尴尬。'],
+  ['轻声快步进来，点头示意致歉，会后私下跟领导说明原因并表示抱歉',1,'低调进场不打断会议，会后单独说明，既负责又不扰乱秩序。'],
+  ['进门时大声解释"外面堵车堵死了"',0,'当众解释理由像找借口，还会打断领导讲话。']]},
+ {q:'你听说有人在背后说你闲话，话传到了你耳朵里。你怎么应对？',cat:'社交',tip:'高手处理闲话，靠的是格局，不是对线。',opts:[
+  ['当场找那人当面对质："你是不是说我坏话了？"',0,'一对质，围观的人更多，闲话反而坐实了。'],
+  ['也开始到处说对方的坏话，以牙还牙',0,'互相抹黑只会拉低自己，让别人看笑话。'],
+  ['"他说的那点我确实还在改，谢谢提醒。至于其他的，我更愿意把精力放在做事上。"',1,'不接茬、不敌人化，能改的认、不能改的淡然，格局一摆，闲话自然断了。'],
+  ['装上没听见，但从此处处针对对方',0,'暗地里较劲最耗心力，也会让你的状态越来越拧巴。']]},
+ {q:'客户看了方案很不满意，语气很冲地说"这根本不是我们要的"。你怎么回？',cat:'谈判',tip:'客户发火时，先灭火，再灭火源。',opts:[
+  ['"这已经是按您之前说的做的了"',0,'急着撇清责任，等于说客户自己没讲清楚，火上浇油。'],
+  ['"您别激动，咱们慢慢说"',0,'居高临下地让人"别激动"，只会让对方更火，觉得你不重视他的情绪。'],
+  ['"我明白这版没达到您的预期，您先消消气。能不能具体说说最不满意的是哪块？我马上调。"',1,'先接情绪、再要具体反馈、给行动承诺，把对抗转成一起解决问题。'],
+  ['沉默听着，等客户骂完再说',0,'完全不回应会让客户觉得你无所谓，火气更大。']]},
+ {q:'朋友向你吐槽工作，但很明显问题出在他自己身上。你怎么回应？',cat:'社交',tip:'朋友吐槽时，他要的是队友，不是裁判。',opts:[
+  ['"这明显是你自己的问题啊，还好意思抱怨"',0,'一上来就当裁判，朋友会被噎住，以后再也不跟你说了。'],
+  ['"你就是太懒/太拖延，改改就好了"',0,'贴标签式建议，没人爱听，反而伤感情。'],
+  ['"听着确实憋屈。要我说说我的看法，还是就想找人骂两句？我都行。"',1,'先当队友、再问需不需要建议，把选择权给他，既真诚又不越界。'],
+  ['"这算什么，我上次比你惨多了"',0,'比惨会让人觉得你在抢话筒、忽视他的感受。']]},
+ {q:'你被邀请在活动上即兴发言，非常紧张，怕讲砸。怎么办？',cat:'社交',tip:'紧张不是问题，怎么把紧张变成真诚才是。',opts:[
+  ['硬撑着讲一堆空话套话，越长越心虚',0,'没内容的长篇大论最容易被看穿，也最容易讲砸。'],
+  ['"我很紧张，怕讲不好，见笑了"——反复强调',0,'过度自贬会把观众注意力引向你的紧张，反而更放不开。'],
+  ['"说实话有点紧张，因为这事对我挺重要。我就讲三点真实感受，讲完谢谢大家。"',1,'坦诚紧张反而真诚、给内容定框架、给自己设终点——稳住了全场。'],
+  ['"我不太会说话，还是让别人来吧"',0,'直接放弃，错过了展示，也让邀请你的人尴尬。']]},
+ {q:'你提的方案被对方一口回绝，还很不客气。你怎么继续？',cat:'谈判',tip:'被拒绝不是终点，而是新一轮沟通的起点。',opts:[
+  ['"那算了，不合作了"——摔门而去',0,'情绪化处理，把一次正常拒绝变成永久决裂。'],
+  ['反复纠缠，一遍遍解释自己的方案有多好',0,'过度推销只会让人更烦，加速把你请出去。'],
+  ['"理解您现在的顾虑。方便说说最卡在哪一点吗？我看看能不能调整，成不成都不耽误您时间。"',1,'不纠缠、要原因、给调整空间，把拒绝变成获取真实信息的机会。'],
+  ['"你会后悔的"',0,'威胁式收尾，彻底断掉后路，也暴露了情绪化。']]},
+ {q:'你发现同事在领导面前抢了你的功劳。你怎么处理？',cat:'职场',tip:'被抢功时，最有力的回应是让事实说话。',opts:[
+  ['当场在领导面前揭穿他',0,'当众撕破脸，领导只会觉得你们闹矛盾，反而影响对你的印象。'],
+  ['忍气吞声，以后再也不跟他合作',0,'回避只会让对方得寸进尺，你自己也憋屈。'],
+  ['下次汇报时自然带出自己的贡献细节（数据来源、过程记录），让领导自己看清；私下跟对方点一句"下次记得带上我"',1,'用事实和痕迹说话，不撕破脸又守住了边界，还堵住了下次被抢的路。'],
+  ['到处跟其他同事抱怨他',0,'抱怨传一圈，最后很可能传回领导耳朵里，显得你格局小。']]},
+ {q:'你在群里发了个工作通知，有人直接在群里回"这么简单的事还说这么复杂"，你怎么处理？',cat:'职场',tip:'公开场合的挑衅，回的是态度，赢的是围观者的观感。',opts:[
+  ['在群里怼回去："你行你上"',0,'当众对撕，围观的人记住的是你俩吵架，而不是通知本身。'],
+  ['不回应，默默删除通知',0,'回避会让你显得心虚，也让其他人不知道该不该执行。'],
+  ['"说得对，我尽量精简。核心就三点：①时间②地点③要求，大家照这个来就行。"',1,'不接挑衅、大方认了、顺势把重点讲清，既体面又让通知更有效。'],
+  ['私聊骂他一顿',0,'私下发泄解决不了公开场合的尴尬，还可能被截图传出去。']]},
+ {q:'朋友升职了，你心里有点不是滋味，但还是要祝福。怎么说才真诚？',cat:'社交',tip:'真诚不是假装没有嫉妒，而是承认它、然后真心祝福。',opts:[
+  ['"恭喜啊，不过你这岗位压力也挺大的"',0,'表面祝福，实则泼冷水，对方一听就觉得你酸。'],
+  ['"哎呀你运气真好"',0,'把人家的努力归为运气，是最隐蔽的贬低。'],
+  ['"恭喜恭喜！这位置你早就配得上了，你是真下过功夫的。改天请客，我必须到。"',1,'夸实力、认付出、给捧场，把那点酸涩化成真心祝福，关系反而更近。'],
+  ['"哦，挺好的"——敷衍带过',0,'敷衍比不说还伤人，对方能感觉到你的冷淡。']]},
+ {q:'你发现自己说错话冒犯了对方，对方脸色变了。你怎么补救？',cat:'社交',tip:'补救的黄金时间是当场，越拖越难圆。',opts:[
+  ['"我开玩笑的，你别当真"',0,'用"开玩笑"当挡箭牌，等于说对方小题大做，二次伤害。'],
+  ['假装没发生，赶紧转移话题',0,'对方会记住你的冒犯，还外加一份"他根本不在乎"。'],
+  ['"哎我刚才那句话说得不对，不是那个意思，跟你说声抱歉。你这人我一直挺尊重的。"',1,'当场认错、澄清本意、给足尊重，速度快、姿态低，多半能当场化解。'],
+  ['"你怎么这么敏感啊"',0,'反咬对方敏感，直接把小摩擦升级成冲突。']]},
+ {q:'合作方迟迟不回消息，你担心这事要黄。怎么跟进才不显得催？',cat:'谈判',tip:'跟进不是催，是给对方一个"必须回"的理由。',opts:[
+  ['连发好几条"在吗？""看到了吗？"',0,'连环追问只会让人更想躲，显得你很慌。'],
+  ['"你们是不是不想合作了？"',0,'情绪化质问把关系推到对立面，本来能谈也谈崩了。'],
+  ['"怕你忙忘了，同步一下：我们这边流程走到X了，需要您这边确认才能推进。方便的话今天给个方向，我好安排。"',1,'用"流程需要"当理由、给出明确动作、降低对方回复成本，专业又不卑微。'],
+  ['"再不回我就找别家了"',0,'威胁式收尾，把最后的余地也堵死了。']]},
+ {q:'你在新公司第一天，同事都各自忙，没人带你。你怎么融入？',cat:'职场',tip:'新人的破冰，靠的是主动给出小价值，而不是等别人来带。',opts:[
+  ['坐着等HR或同事来找你',0,'被动等待会让人觉得你不够主动，第一印象就打了折扣。'],
+  ['挨个座位去自我介绍，长篇大论',0,'过度热情会打扰别人，反而让人有压力。'],
+  ['先把手头小事做好，找个自然时机跟邻座搭话："我刚来，这块流程能请教你两句吗？"',1,'先做事、再请教、给对方被尊重的感觉，最自然的破冰方式。'],
+  ['"你们这也没人管我啊"',0,'抱怨环境会立刻被贴上"难相处"的标签。']]},
+ {q:'亲戚群里有人转发谣言，还@你让你"转发保平安"。你怎么回应？',cat:'社交',tip:'不扫兴、不较真，还能守住自己的判断。',opts:[
+  ['直接在群里辟谣，列证据打脸',0,'当众打脸长辈，赢了道理输了关系，群里气氛也僵。'],
+  ['默默转发，图个省事',0,'助长谣言不说，还会被当成"好骗"的那个人。'],
+  ['"谢谢姨关心！我记下了，这种事我还是习惯先看看官方消息，咱都平安就好～"',1,'不较真、不跟随、给出自己的态度，还留了面子，长辈也不会不高兴。'],
+  ['"这是假的，别信"——甩一句就走',0,'生硬否定让人下不来台，还可能被当成不懂事。']]},
+ {q:'你带的新人做错了一个数据，导致你被领导一起批评。你怎么跟新人说？',cat:'职场',tip:'带人的格局，是替他扛一半，再教他一辈子。',opts:[
+  ['"都怪你，害我一起挨骂"',0,'把锅全甩给新人，他以后不敢汇报，你也带不出人。'],
+  ['"没事没事，不用管"',0,'轻描淡写放过一个真实错误，下次还会犯，标准也松了。'],
+  ['"这次数据出错，我也有复核不到位的责任。我们一起看看问题出在哪，下次我教你核对的方法，咱把它变成流程。"',1,'先共担责任、再一起复盘、最后沉淀成方法，新人会服你也会成长。'],
+  ['"以后你自己做的自己检查，别找我"',0,'撂挑子式甩责，团队关系冷掉，你的管理口碑也坏了。']]},
+ {q:'对方送你一份礼物，你没准备回礼，当场有点尴尬。怎么说？',cat:'社交',tip:'收礼的体面，在于把心意接住并记在心里。',opts:[
+  ['"哎呀不用破费，下次别这样了"',0,'反复推拒会让对方觉得自己的心意不被领情。'],
+  ['"就这？我还以为多贵重"',0,'调侃礼物贬低心意，非常伤人。'],
+  ['"这太用心了，我很喜欢，谢谢你！我这会儿没准备，改天我一定回你一份，你等着。"',1,'大方收下、夸用心、主动许下回礼，对方被重视，你也不失礼。'],
+  ['收下后一句话不说',0,'沉默会让送礼的人很不安，不知道你到底喜不喜欢。']]},
+ {q:'你负责的活动临时出状况，领导在群里@你"怎么回事"。你怎么回？',cat:'职场',tip:'危机时刻的回复，要稳住军心、给出掌控感。',opts:[
+  ['"我也不知道，可能是技术问题"',0,'甩锅给"技术"、显得毫无掌控，领导会更慌。'],
+  ['"之前不是说好了吗？怎么又出问题"',0,'翻旧账、推责任，群里所有人都看着，格局尽失。'],
+  ['"收到，我正在处理。目前情况是X，我已经做了A、B两步，预计X点恢复，有进展我随时同步。"',1,'先接住、说现状、给动作、给时点，一条消息就让所有人安心，专业感拉满。'],
+  ['"我在忙，等下再说"',0,'危机时刻推脱，会被认为扛不住事。']]},
+ {q:'朋友当着别人面说你"太小气"，你其实对他一直很大方。怎么回？',cat:'社交',tip:'被贴负面标签时，最有力的是轻描淡写的事实。',opts:[
+  ['"我小气？上次那顿谁付的钱？"',0,'当场翻账对质，把朋友情分算成账，围观者都尴尬。'],
+  ['"对，我就是小气，行了吧"',0,'赌气认下，反而坐实了标签，还显得情绪化。'],
+  ['"哈哈你这标签贴得，上回那事儿我都忘了，你记得倒挺清楚——你这是夸我记性好吧。"',1,'不较真、用事实轻轻一挡、幽默带过，既没认下标签也没撕破脸。'],
+  ['"你再说一遍？"',0,'挑衅式回击，气氛瞬间剑拔弩张。']]},
+ {q:'客户说"你们同行都比我便宜，你们凭什么贵"。怎么回？',cat:'谈判',tip:'被比价时，你要的不是辩解，而是把比较的维度换掉。',opts:[
+  ['"我们贵是因为品质好"',0,'空泛自夸，谁都会说，没有说服力。'],
+  ['"那您去买便宜的吧"',0,'赌气赶客，把谈判直接终结。'],
+  ['"您对比得很对，价格确实有差。我们贵在XX（具体差异），很多客户一开始也这么问，后来算总账反而选了我们。要不我给您算笔账？"',1,'先认同、给出具体差异、用"别人也这么想"降低防备、提议算账，把价格战拉回价值战。'],
+  ['"我们成本就高，没办法"',0,'诉苦式解释跟客户无关，反而显得你不专业。']]},
+ {q:'你向领导提加薪，领导说"公司今年预算紧张，再等等"。怎么接？',cat:'职场',tip:'被"等等"搪塞时，要的是具体，而不是空等。',opts:[
+  ['"好的，那我再等等"——然后没有下文',0,'含糊接受，这个"等等"可能永远没有下文。'],
+  ['"预算紧张还招人？"',0,'当场拆穿领导，把沟通变成对抗。'],
+  ['"理解公司有预算考虑。那我想确认下大概什么时间点能再聊？也方便我知道要达成什么目标，心里有个数。"',1,'接受现状但锁定时间、把话题转成"我怎么达标"，把模糊承诺变成清晰路径。'],
+  ['"那我先考虑要不要离职"',0,'隐含威胁，容易被记恨，也把自己逼到被动。']]},
+ {q:'你在会议上提了个想法，被一位资深同事直接否定"这想法太幼稚"。怎么回？',cat:'职场',tip:'面对前辈的否定，稳住的人反而赢得尊重。',opts:[
+  ['"你凭什么说我幼稚？"',0,'当众对抗前辈，即便你有理也会被视为不懂事。'],
+  ['"那我不说了"——脸涨通红坐下',0,'直接退缩，坐实了"幼稚"的评价。'],
+  ['"您经验比我丰富，我这个想法确实还不成熟。具体是哪块您觉得不靠谱？我回去补补，也想真弄明白。"',1,'给足前辈面子、把否定变成请教、拿到具体反馈，既谦虚又显示了上进心。'],
+  ['"幼稚才有空间嘛，总比不提强"',0,'抬杠式回击，把讨论变成意气之争。']]},
+ {q:'家里人催你考编/考公，你并不想，又不想伤感情。怎么说？',cat:'情感',tip:'坚持自己的选择，靠的是态度温和、立场清晰。',opts:[
+  ['"你们不懂，别管我"',0,'一句话把关心怼回去，家人会觉得你嫌他们烦。'],
+  ['"好好好，我考虑"——其实根本不想',0,'敷衍答应只会换来更频繁的催，最后还要爆发。'],
+  ['"我知道你们是为我稳定着想，这份心我特别感激。我自己的话更想在这条路上走一走，你们别担心，我会对自己负责。"',1,'先接住关心、再讲清选择、最后给保证，家人被尊重了，你的边界也立住了。'],
+  ['"你们再催我就不回家了"',0,'拿亲情要挟，伤透家人的心。']]},
+ {q:'你和伴侣吵架，对方翻旧账说"你上次也是这样"。怎么接？',cat:'情感',tip:'吵架时最忌讳接旧账，你要把话题拉回当下。',opts:[
+  ['"上次那事你还没完没了是吧"',0,'接着翻旧账互相算，架就越吵越大。'],
+  ['"那我们把所有账都算一遍"',0,'把吵架变成清算大会，问题一个没解决。'],
+  ['"我知道你不是真想翻旧账，是这次又让你失望了对吧？我们先说这一件，我听你说。"',1,'看穿旧账背后的真实情绪、把焦点拉回当下、给倾听，架就吵不下去了。'],
+  ['"随便你怎么说"',0,'冷暴力式回应，最伤感情。']]},
+ {q:'面试时面试官问"你最大的缺点是什么"。怎么答？',cat:'职场',tip:'这道题考的不是坦诚，是你如何看待和改进自己。',opts:[
+  ['"我太追求完美了"',0,'老套的伪缺点，面试官一听就知道你在敷衍。'],
+  ['"我脾气不好、爱拖延"',0,'把真缺点赤裸裸说出来又不给改进，等于自曝短板。'],
+  ['"我以前不太擅长当众表达，这两年我刻意每次会议都主动发言，现在好多了，但还在练。我觉得缺点是能改的，关键是肯正视。"',1,'给真实缺点、给出改进动作、展示成长心态，既真诚又让面试官看到你的行动力。'],
+  ['"我没有缺点"',0,'过度自负的回答，直接出局。']]},
+ {q:'同事请你帮忙，但这明显是他该做的本职工作。怎么拒绝又不伤和气？',cat:'职场',tip:'拒绝的职责，是帮对方成长，不是替对方偷懒。',opts:[
+  ['"这本来就该你做"',0,'话说得没错，但太冲，同事会觉得你摆架子。'],
+  ['"行吧，我帮你做"——心里不情愿',0,'一次次代劳，既惯坏了对方，也拖累了自己。'],
+  ['"这块你自己做其实很快，我把方法教你，你上手试试。真卡住了我再帮你看，这样你以后也不用求人。"',1,'拒绝代劳、给方法、给支持，既守住边界又真的帮了他，格局也立住了。'],
+  ['"找别人去"',0,'直接推给别人，把关系也推远了。']]},
+ {q:'你发朋友圈被同事点赞，评论里有人阴阳怪气。怎么处理？',cat:'社交',tip:'网络上的挑衅，最好的回应是不给它舞台。',opts:[
+  ['在评论区跟他逐条对线',0,'公开对线会让所有共同好友围观，越描越黑。'],
+  ['"你是不是嫉妒我"',0,'直接扣帽子，显得你心虚又小气。'],
+  ['不回应，或轻轻一句"哈哈谢谢关注"，然后该发发',1,'不给挑衅热度，大方的态度本身就是最好的回应，围观者自然站你这边。'],
+  ['默默删掉那条朋友圈',0,'删帖反而像被戳中了，显得你心虚。']]},
+ {q:'你发现朋友在背后跟别人说了你的隐私，你很难过。怎么说？',cat:'情感',tip:'朋友间的边界，靠的是把"我很难过"说出口。',opts:[
+  ['"你怎么什么都往外说！"',0,'劈头盖脸指责，对方会防御，聊不下去。'],
+  ['"我们绝交吧"',0,'情绪化切断关系，事后往往后悔。'],
+  ['"有件事我想跟你说，那天你说的那个事其实是我的隐私，我知道你可能没多想，但我知道后确实不太舒服。以后我的事你帮我兜着点，好吗？"',1,'陈述事实、表达感受、给出具体请求，不指责但对边界说清楚了，关系反而能更牢。'],
+  ['装不知道，从此疏远',0,'冷处理会让误会越积越深，友谊慢慢没了。']]},
+ {q:'项目出了问题，领导在会上说"这主要是你负责的"，但其实是流程卡在别的环节。你怎么回应？',cat:'职场',tip:'当众背锅，硬顶会输，硬扛会憋屈——先把事实摆上台面，把情绪降到最低。',opts:[
+  ['当场大声反驳："这不是我的问题！"',0,'当众顶撞领导，即使你有理，也输了态度分，还会让会议失控。'],
+  ['低头认错，全盘接受',0,'无原则背锅会让你以后不断被推责任，也很难翻身。'],
+  ['沉默不语，会后越想越气',0,'沉默等于默认，别人不会替你澄清，委屈只会自己吞。'],
+  ['"这个环节我确实有跟进责任，我复盘时发现卡点在XX那边，我这里也有没盯紧的地方。会后我把完整时间线整理给您，咱们一起把流程补上。"',1,'先认自己的部分显得担当，再摆事实澄清，最后落到解决问题——既保住领导面子，也还原了真相。']]},
+ {q:'同事在领导面前把你们一起做的成果说成"我一个人搞定的"，你当场听到了。怎么做？',cat:'职场',tip:'抢功最怕的不是当场翻脸，是长期被默认。',opts:[
+  ['当场打断："明明是我做的！"',0,'当众撕破脸，领导只会觉得你们内斗，反而谁都不讨好。'],
+  ['不当回事，反正领导心里有数',0,'领导没你想得那么清楚，功劳被默认一次，就很难要回来。'],
+  ['"对，这个项目是我们一起做的，我负责XX部分，他负责XX部分，配合得挺顺。"',1,'用"我们"把功劳自然分回来，具体说出各自分工，既没撕破脸，又把事实讲清楚了。'],
+  ['事后找领导告状',0,'背后告状显得格局小，还容易被当成挑事的人。']]},
+ {q:'领导当众批评你，但批评的内容明显是记错了人。你怎么处理？',cat:'职场',tip:'领导的错，你要给台阶下，不能让他当众挂不住。',opts:[
+  ['当场纠正："您搞错了，那是小王干的"',0,'当众指出领导出错，让他下不来台，梁子就此结下。'],
+  ['默默承受，觉得领导都不对也正常',0,'默认错误的批评会让你背负不该有的评价，影响绩效。'],
+  ['"您说的这个点我记下了。有个细节我想会后单独跟您确认一下，可能当时情况有点出入，我怕耽误您判断。"',1,'当场不驳、会后单独澄清，既给了领导台阶，也纠正了事实，还显得你顾全大局。'],
+  ['当场小声嘀咕"明明不是我"',0,'小声抱怨最尴尬——既没解决问题，还容易被听见。']]},
+ {q:'你是团队负责人，一个下属在会上当众顶撞你，气氛僵住。你怎么接？',cat:'职场',tip:'管理者的情商，是在被冒犯时先稳住场子，再处理事情。',opts:[
+  ['当场压回去："你什么态度？"',0,'以势压人只会让团队噤声，真实问题被掩盖。'],
+  ['当场辞退或给脸色',0,'情绪化处置代价太大，团队会人人自危。'],
+  ['"你敢说出来说明你在乎这件事。这个问题我们会后单独聊，现在先把会议走完，散会你留一下。"',1,'先接住情绪、再控制场面、最后私下深聊——既保住会议效率，也给下属留了面子。'],
+  ['假装没听见，继续讲',0,'假装没发生，问题还在，团队也都在看你怎么处理。']]},
+ {q:'跨部门会议上，两个同事因为责任问题吵得面红耳赤，你是主持人。怎么办？',cat:'职场',tip:'调解的关键不是评理，是把焦点从"谁错"拉回"怎么解决"。',opts:[
+  ['等他们吵完，让胜负自然分明',0,'放任争吵会让会议失控，也显得你无力控场。'],
+  ['直接点名批评其中一个',0,'未查清就定性，会让人不服，也伤了协作关系。'],
+  ['"两位先停一下，我都听明白了——核心是这块职责没划清。咱们先不争谁的责任，先把这次的问题解决了，职责边界会后我拉个表格定死，行吗？"',1,'先叫停、再复述共识、最后落到解决方案和责任划分，把对抗变成协作。'],
+  ['"大家别吵了，散会再说"',0,'简单回避，问题没解决，下次还会吵。']]},
+ {q:'领导临时加派一个急活，但你手头已有两个截止日期在压。你怎么回应？',cat:'职场',tip:'直接说"忙"没用，要让领导自己看到取舍。',opts:[
+  ['直接拒绝："我实在没时间"',0,'生硬拒绝会被认为抗压差、不配合。'],
+  ['硬接下来，默默加班到崩溃',0,'不会示弱的人最后往往质量崩盘，还落不到好。'],
+  ['"收到。我手上A明天要交、B后天要，这个新活我评估需要一天。您看哪个可以往后挪，或者有没有人能帮我分担一部分？"',1,'摆出真实负荷、给出选项、让领导做选择题——既没拒绝，又守住了边界。'],
+  ['先答应，回头再找借口推掉',0,'先答应后反悔最伤信任，领导会认为你不靠谱。']]},
+ {q:'你听说自己被同事私下评为"最难合作的人"。你会怎么做？',cat:'职场',tip:'负面评价传到你耳朵里，处理方式是自我升级的机会。',opts:[
+  ['当场找那个同事对质',0,'对质会把私下评价变成公开冲突，也会暴露消息来源。'],
+  ['装作不知道，心里记恨',0,'记恨解决不了问题，还会影响你后续协作。'],
+  ['对照反思：我在哪些环节让别人难受了？找个信得过的同事私下请教"我哪里可以改进"，下次主动调整',1,'把评价当镜子，主动求证、具体改进——这才是真正的高情商。'],
+  ['也开始给别人打分报复',0,'以牙还牙只会让团队氛围更差，也坐实了评价。']]},
+ {q:'有个同事总在领导面前"无意"透露你的小失误。你怎么处理？',cat:'职场',tip:'对付小报告，堵嘴不如设防。',opts:[
+  ['当众揭穿他打小报告',0,'揭穿会激化矛盾，也可能让领导觉得你小题大做。'],
+  ['以牙还牙，也去打他的小报告',0,'互相告状会让整个团队互相猜忌。'],
+  ['重要工作多留书面记录、关键节点主动同步领导，让他"没料可爆"；私下跟这位同事保持礼貌但不交心',1,'把信息透明度做到位，让小报告失效——这是最稳的防守。'],
+  ['从此彻底不跟他说话',0,'冷战会让工作协作处处受阻，反而给了对方口实。']]},
+ {q:'朋友聚会冷场，话题聊死，气氛尴尬。你怎么破冰？',cat:'社交',tip:'破冰的秘诀是抛出别人有话说的问题，而不是自己硬撑。',opts:[
+  ['拼命讲笑话，试图逗大家',0,'硬撑的人最尴尬，冷场会更明显。'],
+  ['低头刷手机，等别人救场',0,'你也放弃，场面只会更冷。'],
+  ['抛一个开放话题："最近有没有什么让你特别上头的事？我先说——我前几天……"',1,'用开放问题+自己先示范，给别人接话的台阶，气氛自然就活了。'],
+  ['直接说"今天是不是有点无聊"',0,'点破尴尬会让所有人更不自在。']]},
+ {q:'第一次见面的人直接问你"工资多少、房子买了没、存款多少"。你怎么接？',cat:'社交',tip:'隐私问题的应对，是挡回去又不伤和气。',opts:[
+  ['直接说"关你什么事"',0,'太硬，场面会僵。'],
+  ['老实回答具体数字',0,'对不熟的人交代隐私，后患无穷。'],
+  ['"哈哈，够活够活～对了，你最近在忙什么呀？"',1,'模糊化解+转移话题，既不透露隐私，也不让对方难堪。'],
+  ['反问"你先说你的"',0,'虽然常见，但对不太熟的人会显得对抗。']]},
+ {q:'朋友当着你的面炫耀新工作、新对象，你心里有点不是滋味。你怎么反应？',cat:'社交',tip:'别人的高光时刻，不必拿来照自己的短板。',opts:[
+  ['泼冷水："有什么好得意的"',0,'扫兴会伤人，也暴露了你的不平衡。'],
+  ['勉强附和，心里更难受',0,'压抑情绪只会让你更难受，关系也没变亲近。'],
+  ['"哇，听起来真不错！你是怎么做到的？"——真心请教，把对方的炫耀变成一次学习',1,'把比较转成好奇和请教，既给了对方认可，自己也拿到了有用的信息。'],
+  ['立刻转移话题聊自己的事',0,'生硬转移会让对方觉得你不感兴趣。']]},
+ {q:'你一句话说错，全场突然安静，你知道自己说错话了。怎么补救？',cat:'社交',tip:'说错话后，补得越快越自然，越拖越尴尬。',opts:[
+  ['假装没说过，硬撑着继续聊',0,'假装没发生，别人心里都记着，气氛只会更僵。'],
+  ['当场自嘲化解："我这嘴今天又没把门，当我没说哈"',1,'自己先笑自己，给别人台阶，气氛很快就能缓回来。'],
+  ['当场深刻道歉，反复解释',0,'过度道歉会把小失误放大成大事，反而更尴尬。'],
+  ['起身离开现场',0,'逃避会让场面更难收场，也显得你情绪化。']]},
+ {q:'长辈给你介绍对象，你完全没兴趣，但不好驳面子。怎么回？',cat:'社交',tip:'拒绝安排，要让对方觉得你领了情，只是时机不对。',opts:[
+  ['直接说"我不需要，别管我"',0,'伤了长辈的好意，关系会紧张。'],
+  ['敷衍答应，然后一直拖着不见',0,'拖延会让长辈反复催，反而更累。'],
+  ['"谢谢您惦记我！我这阵子先把手上这事忙完，状态好点再见，到时候我主动找您，行吗？"',1,'先谢好意、再给理由、最后把主动权拿回自己手里——长辈被尊重，你也没被安排。'],
+  ['当场把对方贬一顿',0,'贬低被介绍的人，等于打了介绍人的脸。']]},
+ {q:'饭桌上长辈当众教育你"该怎样怎样"，你其实不认同。怎么接？',cat:'社交',tip:'长辈的教导，争对错没意义，接住面子就好。',opts:[
+  ['当场反驳："时代不一样了"',0,'当众驳长辈，容易被扣"不懂事"的帽子。'],
+  ['全程沉默，脸越来越沉',0,'沉默会被解读成不服气，气氛更差。'],
+  ['"您说得对，我记着呢。这种事我还得多跟您学。"——先接住，具体做法自己心里有数就行',1,'嘴上给足面子，行动上保留自己的判断——这是最省力的相处方式。'],
+  ['直接怼"您管好自己吧"',0,'正面冲突会让整桌人尴尬，关系也伤了。']]},
+ {q:'伴侣总干涉你怎么花钱，你觉得被控制。怎么说？',cat:'情感',tip:'花钱的争执，表面是钱，本质是自主权。',opts:[
+  ['"你凭什么管我的钱！"',0,'情绪化对抗会让矛盾升级成权力斗争。'],
+  ['嘴上答应，背地里偷偷花',0,'隐瞒一旦被发现，信任就崩了。'],
+  ['"我知道你是为我们好。不过我希望在我们共同的开支之外，各自有一笔可以自由支配的钱，这样我会舒服很多。我们一起定个数？"',1,'先认可对方出发点，再提出具体可行的方案——既守住了自主权，也把对方纳入了决策。'],
+  ['冷战，几天不说话',0,'冷处理不解决问题，还会积累怨气。']]},
+ {q:'你和朋友闹矛盾，伴侣却站到了朋友那边。你怎么跟伴侣说？',cat:'情感',tip:'要的不是站队，是被理解。',opts:[
+  ['"你到底是我对象还是他朋友？"',0,'逼对方站队，会把伴侣推得更远。'],
+  ['不说了，自己生闷气',0,'闷气会变成冷战，关系越隔越远。'],
+  ['"我知道你跟他关系也好，我不是要你选边。我只是希望这件事上，你能先听我说说我的感受，哪怕你不认同我。"',1,'降低要求——不要站队，只要被倾听——对方更容易做到，你的情绪也有了出口。'],
+  ['"那你去找他好了"',0,'赌气的话最伤人，也最容易说出口就后悔。']]},
+ {q:'你兴冲冲跟朋友分享一个好消息，对方反应很冷淡。你怎么想怎么做？',cat:'情感',tip:'别人的冷淡未必针对你，先给对方一个解释的空间。',opts:[
+  ['当场质问"你什么意思"',0,'把猜测当事实，容易引发不必要的冲突。'],
+  ['心里记一笔，以后不再分享',0,'一次冷淡就关门，会慢慢失去亲密。'],
+  ['"感觉你今天有点累？没关系，我就是想跟你说说，你不想聊也没事。"',1,'给对方台阶，也表达了自己的需要——既体贴又不委屈自己。'],
+  ['立刻炫耀得更夸张，刺激对方',0,'较劲只会让关系变成比拼。']]},
+ {q:'异地恋伴侣总说"你也不主动找我"，但你其实很忙。怎么说？',cat:'情感',tip:'异地的不安全感，靠的是可预期的节奏，不是随机的热情。',opts:[
+  ['"我忙得要死，你能不能体谅我"',0,'强调自己的忙，会让对方觉得被敷衍。'],
+  ['口头答应"好好好"，之后照旧',0,'空头承诺叠加失望，信任会一点点流失。'],
+  ['"我确实忙，但我知道你缺的是确定感。这样吧，我每天睡前固定给你发条消息，忙的时候哪怕就一句话，让你知道我在。"',1,'看见对方的真实需求（确定感），给出可执行的承诺——比空泛的"我爱你"有用得多。'],
+  ['"那你去找别人聊"',0,'赌气回应会直接引爆矛盾。']]},
+ {q:'你被父母催婚，说了无数次"不急"都没用。这次怎么回应？',cat:'家庭',tip:'催婚背后是父母的焦虑，硬顶不如给个"确定性"。',opts:[
+  ['"你们别管我，烦不烦"',0,'嫌弃的语气会伤父母的心，也解决不了问题。'],
+  ['敷衍"知道了知道了"',0,'敷衍会让父母觉得你不当回事，催得更凶。'],
+  ['"爸妈我知道你们是担心我。我给自己定了计划，今年先专注把事业稳住，明年我开始认真看，有进展第一时间告诉你们，行吗？"',1,'先理解、再给具体计划、最后承诺同步——父母要的是"你有在推进"，不是"你立刻结婚"。'],
+  ['拿别人家的例子反驳父母',0,'比较会激化对立，父母更觉得你不听话。']]},
+ {q:'过年回家，亲戚当众问你"工资多少、对象找了没、什么时候买房"。怎么接？',cat:'家庭',tip:'亲戚的盘问，笑着挡回去比认真回答更体面。',opts:[
+  ['当场翻脸："你们管太多了"',0,'当众翻脸会让你和父母都难堪。'],
+  ['一一如实回答，任人评判',0,'把隐私摊开，会成为整个饭桌的谈资。'],
+  ['"哈哈，都还行都还行，正在努力呢～对了姑姑，你家那个表弟最近怎么样了？"',1,'模糊回答+把话题抛回去，既不失礼，也挡住了追问。'],
+  ['沉默不语，全程黑脸',0,'沉默会被解读为"混得不好"，反而坐实了猜测。']]},
+ {q:'婆媳之间因为带孩子的方式起了冲突，伴侣让你"站队"。你怎么办？',cat:'家庭',tip:'家庭里的三角关系，最忌讳选边。',opts:[
+  ['明确站自己妈这边',0,'站队会让伴侣寒心，矛盾升级成夫妻问题。'],
+  ['明确站伴侣这边，指责自己妈',0,'否定亲妈会让你自己心里也难受，婆媳关系更僵。'],
+  ['"这事我理解你俩都是为孩子好。带孩子的具体方式，我们小两口先商量好，我来跟我妈沟通，你别夹在中间。"',1,'先肯定双方出发点，再把责任揽到自己身上——用"夫妻统一战线"化解"婆媳对立"。'],
+  ['装没看见，让她们自己解决',0,'回避只会让矛盾越积越深。']]},
+ {q:'朋友找你借钱，你判断他大概率还不上，但又不想伤感情。怎么回？',cat:'朋友',tip:'借钱的拒绝，核心是"给个能下台的理由"。',opts:[
+  ['直接说"我不借，你找别人"',0,'生硬拒绝会伤感情，朋友可能就此疏远。'],
+  ['借了，但心里做好"要不回来"的准备',0,'明知还不上还借，等于花钱买堵，还可能因催还伤感情。'],
+  ['"我最近也不宽裕，真帮不上大忙。不过你要是临时周转，我这边有个几百的应急你先拿着，不用急还。"',1,'用"我也紧"给出台阶，再给一个能承受的小额，既保住了关系也守住了底线。'],
+  ['先答应，到时候再找借口推',0,'答应了又反悔，比直接拒绝更伤信任。']]},
+ {q:'朋友放你鸽子，说好的事临时取消，你已经准备半天了。你怎么说？',cat:'朋友',tip:'表达不满不等于发火，说清"我的感受"就好。',opts:[
+  ['"你每次都这样，再也不跟你约了"',0,'上纲上线+赌气，会把小事先变成大矛盾。'],
+  ['说"没事没事"，心里憋着',0,'压抑不满，下次还会重演，你也会越来越不想约。'],
+  ['"有点小失落，我准备了半天呢。下次要取消早点跟我说哈，我好安排。"',1,'说出具体感受+给出明确请求，对方下次就知道怎么做，关系反而更顺。'],
+  ['反过来也放他一次鸽子',0,'以牙还牙只会让默契变成互相消耗。']]},
+ {q:'客户说"你们这个价格太高了，别家便宜一半"。你怎么回应？',cat:'谈判',tip:'价格异议的本质是价值没被看见，别急着降价。',opts:[
+  ['立刻降价挽留',0,'一压就降，客户会觉得还有水分，也会贬低自己的价值。'],
+  ['"便宜没好货，我们这个贵有道理"',0,'贬低对手+说教，容易激起客户反感。'],
+  ['"理解您比价，这是应该的。我们贵在XX（具体的点），帮您省掉的是XX。要不这样，我先按您的场景做个方案，您对比一下值不值，再决定？"',1,'不降价、不贬低，把焦点从价格转到价值，用方案让客户自己判断。'],
+  ['"那您去别家吧"',0,'赌气送客，把到手的客户推走了。']]},
+ {q:'客户发火投诉，语气很冲，说你们"太不专业"。你怎么接？',cat:'谈判',tip:'客户发火时，先处理情绪，再处理事情。',opts:[
+  ['"请您冷静一下，我们按流程来"',0,'让客户"冷静"只会让他更火，流程在情绪面前没用。'],
+  ['立刻反驳"我们哪里不专业了"',0,'争辩对错，会把投诉升级成对抗。'],
+  ['"这版确实没达到您的预期，换我我也会急。您先消消气，能不能说说最不满意的是哪块？我马上跟进。"',1,'先共情、再引导具体化——把情绪化的"不专业"变成能解决的问题。'],
+  ['把责任推给别的部门',0,'甩锅会让客户觉得没人负责，信任彻底没了。']]},
+ {q:'谈判陷入僵局，对方咬死一个条件不让步。你怎么打破？',cat:'谈判',tip:'僵局不是没有出路，是双方都只盯着一个点。',opts:[
+  ['继续在这一点上拉锯',0,'死磕一个点只会把谈判拖死。'],
+  ['直接让步，先促成合作',0,'无原则让步会让你后面处处被动。'],
+  ['"这个条件我们确实很难。不过我想咱们的目标是一致的——先把合作推起来。要不这个点我们先放一放，聊聊其他方面有没有能互换的？"',1,'跳出单一焦点，用"换位讨论+利益互换"创造新空间，僵局就松动了。'],
+  ['"那今天先这样吧"',0,'直接中止，谈判很可能就此黄掉。']]},
+ {q:'你在餐厅被服务员上错菜，且态度不好。你怎么处理？',cat:'生活',tip:'对服务人员发火最容易，但真正见功力的是不卑不亢。',opts:[
+  ['当场大声训斥服务员',0,'对着弱势方发火，不仅解决不了问题，还显得你素质低。'],
+  ['忍着吃完，心里不爽',0,'默默忍受会让问题延续，你也不舒服。'],
+  ['"你好，这道菜好像不是我点的，麻烦帮忙确认一下。另外我有点着急，麻烦快一点，谢谢。"',1,'就事论事、语气平和但明确——既解决了问题，也守住了自己的分寸。'],
+  ['拍照发上网曝光',0,'小事上网曝光，容易显得你小题大做。']]},
+ {q:'你在排队，有人直接插到你前面。你怎么处理？',cat:'生活',tip:'维护自己的权益，语气坚定就够了，不必上升到人品。',opts:[
+  ['大声喊"你怎么插队！"',0,'当众高声指责会引来围观，容易升级成冲突。'],
+  ['忍气吞声，算了',0,'纵容插队，既委屈自己，也让规则失效。'],
+  ['平静但清晰地说："不好意思，队伍在这里，您排我后面吧。"',1,'语气平和、立场明确——大多数插队者被这样点一下就会退回。'],
+  ['故意撞回去',0,'肢体冲突会让事情失控。']]},
+ {q:'朋友聚会，有个人一直在贬低你的工作，你不想撕破脸。怎么回？',cat:'社交',tip:'面对贬低，反击不如四两拨千斤。',opts:[
+  ['当场翻脸："你什么意思？"',0,'在聚会场合翻脸，会让所有人尴尬。'],
+  ['默默忍受，越听越难受',0,'忍气吞声会让对方觉得你好欺负。'],
+  ['"哈哈，你说的也有道理，不过我自己干得还挺开心的，这就够了。"',1,'不接茬、不防御，用"我开心就好"轻轻挡回去——既不失态，也守住了自己。'],
+  ['立刻反过来贬低他的工作',0,'互相贬低会让聚会变成战场。']]},
+ {q:'你被当面夸"你真厉害"，但你觉得自己只是运气好。怎么接？',cat:'社交',tip:'接住夸奖，不必过度谦虚，也不必照单全收。',opts:[
+  ['"哪里哪里，全靠运气"',0,'过度否认夸奖，会让对方觉得自己的判断被否定。'],
+  ['"那当然，我本来就厉害"',0,'自夸过头会招人反感。'],
+  ['"谢谢，运气占一部分，也确实花了不少心思，被你这么一说我还挺开心的。"',1,'大方接住+客观归因+表达开心——夸你的人舒服，你也不违心。'],
+  ['当场转移话题，装没听见',0,'回避夸奖会让场面有点冷。']]},
+ {q:'同事升职了，你心里有点酸，但还要当面祝贺。怎么说？',cat:'职场',tip:'真诚祝贺别人，是一种格局，也是一种自我修炼。',opts:[
+  ['"恭喜啊，你运气真好"',0,'把别人的成绩归结为运气，酸味藏不住。'],
+  ['敷衍一句"哦，恭喜"',0,'冷淡的祝贺，对方感受得到。'],
+  ['"恭喜！你这块确实做得扎实，这个位置实至名归。以后多带带我呀。"',1,'具体说出对方的努力+表达祝贺+放低姿态请教——真诚又得体，也给自己留了学习的口子。'],
+  ['"有什么好恭喜的，还不是那样"',0,'贬低对方，只会暴露自己的心态。']]},
+ {q:'你发了条朋友圈，有人评论说"装什么装"。你怎么处理？',cat:'社交',tip:'网络上的恶意，不回应就是最好的回应。',opts:[
+  ['立刻回怼，逐条讲道理',0,'公开对线会让所有好友围观，越描越黑。'],
+  ['"你是不是嫉妒我"',0,'扣帽子显得你心虚又小气。'],
+  ['不回应，或轻轻一句"哈哈"，然后该发发',1,'不给恶意热度，大方的态度就是最好的回应，围观者自然站你这边。'],
+  ['默默删掉那条朋友圈',0,'删帖反而像被戳中，显得心虚。']]},
+ {q:'你发现朋友在背后跟别人说了你的隐私，你很难过。怎么说？',cat:'情感',tip:'朋友间的边界，靠的是把"我很难过"说出口。',opts:[
+  ['"你怎么什么都往外说！"',0,'劈头盖脸指责，对方会防御，聊不下去。'],
+  ['"我们绝交吧"',0,'情绪化切断关系，事后往往后悔。'],
+  ['"有件事我想跟你说，那天你说的那个事其实是我的隐私，我知道你可能没多想，但我知道后确实不太舒服。以后我的事你帮我兜着点，好吗？"',1,'陈述事实、表达感受、给出具体请求，不指责但对边界说清楚了，关系反而能更牢。'],
+  ['装不知道，从此疏远',0,'冷处理会让误会越积越深，友谊慢慢没了。']]},
+ {q:'领导让你做一件你明确觉得是错的事。你怎么办？',cat:'职场',tip:'服从不是盲从，关键是给出专业判断和替代方案。',opts:[
+  ['照做，反正领导负责',0,'明知有问题还照做，出了事你也有责任。'],
+  ['直接拒绝，当面说"这不对"',0,'生硬顶撞会让领导觉得你不服管。'],
+  ['"这个方向我有点顾虑，主要是XX（具体风险）。要不我先做个小范围验证，或者您看有没有别的方式能达到同样目标？"',1,'用专业数据支撑异议，给出更低风险的替代方案——既尽了提醒义务，也没正面抗命。'],
+  ['表面答应，私下不执行',0,'阳奉阴违一旦被发现，信任彻底崩塌。']]},
+ {q:'你带的新人犯了错，导致整个组被批评。领导问你"怎么回事"。你怎么说？',cat:'职场',tip:'带人的责任，是替下属扛住压力，再私下教他。',opts:[
+  ['"是他自己搞错的，我已经说过他了"',0,'把责任推给新人，领导会觉得你不会带人、没担当。'],
+  ['"都是我的错，我全权负责"',0,'完全揽责会掩盖问题，也不利于新人成长。'],
+  ['"这个环节是我把关不到位，我来负责。回头我会跟他一起复盘，把流程补上，避免下次再犯。"',1,'主动承担领导责任+给出改进动作——有担当又不回避问题，领导反而放心。'],
+  ['"他刚来，大家多担待"',0,'拿"新人"当挡箭牌，显得你在袒护。']]},
+ {q:'同事总在下班点找你聊闲天，耽误你回家。怎么委婉结束？',cat:'职场',tip:'结束对话，给个明确的时间点比暗示更礼貌。',opts:[
+  ['突然不回消息',0,'已读不回会让人觉得你冷漠。'],
+  ['一直陪聊到很晚，心里烦躁',0,'委屈自己换不来好人缘，只会越来越累。'],
+  ['"哈哈今天先聊到这，我得赶回去处理点事，明天接着说～"',1,'明确给出结束点+留下"明天继续"的余地——既不伤感情，也守住了自己的时间。'],
+  ['"你没看见我很忙吗"',0,'带情绪的回应会让同事尴尬。']]},
+ {q:'你在会议上提了个想法，被同事当场否定"这行不通"。你怎么接？',cat:'职场',tip:'想法被否，先看是冲事还是冲人，再决定怎么回应。',opts:[
+  ['"你凭什么说行不通"',0,'把讨论变对立，会议气氛立刻僵。'],
+  ['尴尬地收回，不再说话',0,'一次否定就退缩，以后你的声音会越来越弱。'],
+  ['"你说的这点我没想到，具体是哪块你觉得会卡住？我看看能不能调整，或者我们会后单独碰一下。"',1,'先接住质疑、追问具体原因、留出会后空间——既显得开放，也保住了自己的表达权。'],
+  ['"行不通你就别说了"',0,'赌气回应，会让整个会议对你印象打折。']]},
+ {q:'伴侣忘记了你们的纪念日，你很在意。怎么说？',cat:'情感',tip:'表达期待，比指责"你忘了"更容易被接住。',opts:[
+  ['"你根本不在乎我，连纪念日都记不住"',0,'上升到"不在乎"，会让对方觉得被冤枉。'],
+  ['不提，自己生闷气',0,'期待不说出口，对方永远猜不到。'],
+  ['"今天是我们纪念日哦，我其实有点期待能一起过。下次我在日历上标一下，到时候提醒你，我们一起安排？"',1,'把"你忘了"变成"我们一起记住"，既表达了在意，也给对方留了台阶。'],
+  ['"别人家老公都记得"',0,'比较是最伤感情的表达方式。']]},
+ {q:'你跟伴侣吵架，对方翻旧账，把过去的事全抖出来。你怎么拉回来？',cat:'情感',tip:'吵架翻旧账，谁先拉回当下谁就赢了。',opts:[
+  ['跟着一起翻，比谁记仇多',0,'旧账越翻越多，架就吵不完了。'],
+  ['"你总是翻旧账，没法跟你聊了"',0,'指责对方的方式，只会让争吵升级。'],
+  ['"那些事我们之前聊过。我现在想先解决眼前这件——刚才到底哪里让你不舒服了？我们一件一件来。"',1,'先承认旧账已处理过，再把焦点拉回当下具体问题——把无限争吵变成一次有效沟通。'],
+  ['摔门而出，冷战',0,'逃避会让问题积压，下次吵得更凶。']]},
+ {q:'朋友总找你倾诉负能量，你也有自己的烦心事，快被掏空了。怎么办？',cat:'朋友',tip:'帮别人的前提，是先照顾好自己。',opts:[
+  ['每次都硬撑着听，自己越来越累',0,'长期当情绪垃圾桶，你会先垮掉。'],
+  ['直接拉黑，不再回应',0,'一刀切会伤朋友，也会让你愧疚。'],
+  ['"我今天状态也不太好，可能没法好好听你说。要不我们改天，等我都缓过来再聊，好吗？"',1,'诚实说出自己的状态+给出改天的方案——既守住了自己的边界，也没抛弃朋友。'],
+  ['敷衍应付，心不在焉',0,'敷衍对方感受得到，反而伤关系。']]},
+ {q:'你帮了朋友一个大忙，对方连句谢谢都没有。你心里不平衡。怎么说？',cat:'朋友',tip:'不是所有付出都要讨回，但长期不平衡需要说出来。',opts:[
+  ['"我帮了你那么多，你连谢都不谢"',0,'翻旧账式讨好，会让对方觉得你在邀功。'],
+  ['憋着，以后再也不帮',0,'积累的委屈会慢慢毁掉这段关系。'],
+  ['"上次那事我花了不少精力，其实我不图你回报，就是希望你能说一声，我会更有动力。"',1,'说出真实感受+明确表达期待+不给压力——对方通常会恍然大悟并补上感谢。'],
+  ['当场阴阳怪气',0,'阴阳怪气比直说更伤人，也更解决不了问题。']]},
+ {q:'客户提了个很离谱的改稿要求，改了八版还要改。你怎么应对？',cat:'谈判',tip:'无限改稿的根子，是一开始没设边界。',opts:[
+  ['每次都照改，忍到崩溃',0,'无限让步会让客户觉得你的时间不值钱。'],
+  ['"改不了，爱要不要"',0,'直接翻脸会丢单。'],
+  ['"这版已经是第八稿了。我想先对齐一下：您最不满意的是哪一点？我们把这个核心点定下来，我集中改一版，后面如果还有大方向调整，可能需要重新评估费用和周期。"',1,'把无限修改变成聚焦核心+设定边界——既专业，也保护了自己的时间。'],
+  ['"您到底要什么样子，您说清楚"',0,'把球踢回去，会显得你不耐烦。']]},
+ {q:'你被当众开了个过分的玩笑，大家都笑了，你很不舒服。怎么回应？',cat:'社交',tip:'不舒服就表达，笑着忍下不等于大度。',opts:[
+  ['跟着一起笑，假装不介意',0,'强笑会让你更憋屈，对方也会以为你不介意。'],
+  ['当场翻脸走人',0,'反应过激会让你成为焦点，更尴尬。'],
+  ['"哈哈，这个玩笑有点狠啊——换个说法你其实更有意思。"',1,'用轻松的方式划出边界，既没撕破脸，也明确表达了"这个玩笑过头了"。'],
+  ['私下找人吐槽，当面不说',0,'当面不说，对方永远不会知道你的边界。']]},
+ {q:'你在新环境里谁也不认识，想融入又不知从何下手。怎么做？',cat:'社交',tip:'融入新圈子的捷径，是做一个"会给回应的人"。',opts:[
+  ['等着别人主动来认识你',0,'被动等待，很可能一直融不进去。'],
+  ['强行插话，表现自己',0,'用力过猛会让人反感。'],
+  ['先当好听众，别人说话时给真诚回应，找机会从小事帮忙入手',1,'好的倾听+小帮忙，是最低风险的融入方式——先被看见，再被接纳。'],
+  ['只跟一个人绑定，不理其他人',0,'过早绑定一个小圈子，会限制你的融入范围。']]},
+ {q:'领导让你"周末加个班"，但你已经有安排了。怎么回？',cat:'职场',tip:'拒绝加班的关键，是给出替代方案，而不是硬碰硬。',opts:[
+  ['"周末我有事，去不了"',0,'干巴巴拒绝，容易被认为不敬业。'],
+  ['"好的"然后牺牲自己的安排',0,'总是牺牲，会被默认你随叫随到。'],
+  ['"周末我这边确实有安排。这个任务如果周一前必须交，我今天下班前先赶一部分出来，剩下的周一早上我早点来补齐，您看行吗？"',1,'说明情况+给出替代方案——既不违背安排，也让领导看到你的责任心。'],
+  ['"加班费怎么算"',0,'还没谈工作就先谈钱，容易让领导反感。']]},
+ {q:'你发现好朋友最近疏远你，也不说原因。你怎么处理？',cat:'朋友',tip:'关系变淡，主动沟通一次胜过无数猜测。',opts:[
+  ['也疏远他，冷处理',0,'互相冷淡，友谊就这么没了。'],
+  ['"你是不是不把我当朋友了"',0,'质问会让人防御，说不出真实原因。'],
+  ['"感觉我们最近联系少了，是不是我哪里让你不舒服了？你直接跟我说，我扛得住。"',1,'主动、真诚、给对方安全感——很多疏远，其实就是一次没说出口的小误会。'],
+  ['找别人打听他的情况',0,'背后打听不如当面沟通，还容易越传越偏。']]},
+ {q:'你被临时通知参加一个不擅长的公开演讲。你怎么准备心态？',cat:'职场',tip:'把"我要表现完美"换成"我要讲清楚一件事"。',opts:[
+  ['"我肯定要出丑了"',0,'自我暗示失败，上台一定更紧张。'],
+  ['硬撑，假装自己很擅长',0,'硬撑的压力会在台上崩掉。'],
+  ['承认紧张，但把目标定成"讲清楚一个观点、给大家一点有用的东西"，而不是完美',1,'把注意力从"别人怎么看我"转到"我能给什么"——紧张还在，但你会讲得稳。'],
+  ['找借口推掉',0,'每次退缩，机会就越来越少。']]},
+ {q:'同事当着客户的面说了你一句"他经验还浅"。你怎么接？',cat:'职场',tip:'被同事拆台，先维护团队形象，再私下沟通。',opts:[
+  ['"你才浅呢"',0,'当着客户互相拆台，最伤公司形象。'],
+  ['当场沉默，脸涨红',0,'沉默会让你在客户面前失去专业感。'],
+  ['"嗯，我确实还在持续学习，不过这个项目从头到尾我都有跟进，数据我这边最熟，咱们接着看。"',1,'坦然承认+用专业事实站稳——既没拆同事的台，也让客户看到你的可靠。'],
+  ['"他今天状态不好，别听他的"',0,'当众评价同事状态，两败俱伤。']]},
+ {q:'你提的请假申请被领导以"这个时候大家都很忙"为由拒绝。怎么说？',cat:'职场',tip:'请假被拒，关键是把"我的需求"和"团队的安排"对齐。',opts:[
+  ['"我不管，这天我必须休"',0,'强硬态度会让领导反感。'],
+  ['"好的"然后偷偷旷工',0,'旷工是严重职业问题，代价太大。'],
+  ['"理解最近忙。我这件事是提前定好的，没法改期。您看我这周把A、B提前赶完，交接给小李，只占用这一天，行吗？"',1,'理解团队+说明不可改+给出交接方案——让领导看到"你休了也不会出问题"。'],
+  ['"别人都能休为什么我不行"',0,'横向比较会让领导觉得你在挑事。']]},
+ {q:'朋友升职加薪，请你吃饭，你却刚被裁员，心情很复杂。你去吗？',cat:'朋友',tip:'为别人的好事高兴，和自己的低谷并不冲突。',opts:[
+  ['找借口不去',0,'回避会让朋友觉得你不够意思。'],
+  ['去了但全程阴沉，说自己的糟心事',0,'把别人的喜庆场变成诉苦会，会扫兴。'],
+  ['去，真诚祝贺他，情绪自己消化；等合适的时机再跟朋友说自己的情况',1,'为朋友高兴是格局，照顾自己的情绪是成熟——两者可以分开处理。'],
+  ['去了当场阴阳怪气"你倒是混得好"',0,'酸话会伤朋友，也会让别人尴尬。']]},
+ {q:'你真诚夸了别人一句，对方却说"你是不是有事求我"。怎么接？',cat:'社交',tip:'被误解的善意，解释一句就够了，不必较真。',opts:[
+  ['"我夸你还得有目的？你这人真多疑"',0,'反驳会让对方更怀疑，气氛也僵。'],
+  ['尴尬地沉默',0,'沉默会让场面更冷。'],
+  ['"哈哈，就是觉得你今天这身真好看，没别的意思～"',1,'轻松重申善意，不给对方压力——大多数人听到这句就释然了。'],
+  ['"算了，不夸了"',0,'赌气收场，反而显得你真的另有目的。']]},
+ {q:'你在群里发了观点，被人怼"你这想法太天真了"。怎么回？',cat:'社交',tip:'群聊里的争论，赢了道理往往输了人。',opts:[
+  ['"你才天真，你懂什么"',0,'群聊互怼，围观者只会觉得你俩都幼稚。'],
+  ['"好吧，是我天真"',0,'过度退让会显得你没主见。'],
+  ['"可能我想得简单了，你说说你的看法？我也想听听不同角度。"',1,'坦然接受+邀请对方展开——既显得开放，也把对抗变成讨论。'],
+  ['直接退群',0,'被怼就退群，反应过度了。']]},
+ {q:'你被误会偷拿了同事的东西，其实不是你。你怎么自证？',cat:'职场',tip:'被冤枉时，情绪越平，事实越有力。',opts:[
+  ['"你凭什么怀疑我！"',0,'情绪激动反而显得心虚。'],
+  ['"行，我是小偷，你满意了吧"',0,'赌气认下，会坐实误会。'],
+  ['"这事我理解你会急。我这里当时的情况是XX（具体事实），要不我们一起调下监控/问问在场的人，把事情弄清楚？"',1,'冷静陈述事实+主动提议查证——坦荡的态度本身就是最好的自证。'],
+  ['"你搜我桌子吧"然后翻脸',0,'翻脸会让事情更说不清。']]},
+ {q:'领导让你评价一个表现很差但关系很近的同事。你怎么说？',cat:'职场',tip:'评价他人，对事不对人，留余地但不说假话。',opts:[
+  ['"挺好的，没什么问题"',0,'一味说好话，领导会觉得你不客观。'],
+  ['"他不行，大家都觉得"',0,'"大家都觉得"是推卸，也显得你刻薄。'],
+  ['"他态度一直不错，主要卡在XX环节（具体事实）。如果能在这块补一下，应该能跟上。"',1,'肯定态度+点出具体短板+给出改进方向——客观、厚道，也不违背事实。'],
+  ['"这个我不方便评价"',0,'完全回避，领导会觉得你不配合。']]},
+ {q:'你在电梯里遇到领导，只说了句"领导好"就冷场了。怎么办？',cat:'职场',tip:'电梯社交，一句具体的关心胜过尬聊。',opts:[
+  ['低头看手机，假装没看见',0,'回避会被认为没礼貌。'],
+  ['硬找话题，尬聊到电梯开门',0,'硬聊反而更尴尬。'],
+  ['"领导好～最近看您好像挺忙的，注意身体啊。"',1,'一句具体又得体的关心，恰到好处——不谄媚，也不冷场。'],
+  ['"领导，那个项目到底什么时候给我们结果"',0,'电梯里谈工作施压，场合不对。']]},
+ {q:'你答应帮朋友的事，临时发现自己做不到了。怎么说？',cat:'朋友',tip:'失信不可怕，可怕的是拖到最后才说。',opts:[
+  ['拖到最后一刻才说"做不了"',0,'临时变卦会让朋友措手不及，比早说伤害大得多。'],
+  ['硬撑着做，结果做砸',0,'硬撑砸了，比坦白更伤信任。'],
+  ['"跟你说个事，我这边出了点状况，那件事我可能没法按原计划帮你了。我很抱歉，我帮你问问还有谁能接，或者我换个方式补上。"',1,'尽早坦白+诚恳道歉+给出补救方案——把失信的伤害降到最低。'],
+  ['"哎呀我忘了"',0,'轻描淡写的态度会让朋友觉得你不重视。']]},
+ {q:'伴侣总拿你跟别人比较，说"你看人家老公/老婆"。你怎么回应？',cat:'情感',tip:'比较带来的伤害，要用"我的感受"来挡，而不是反击。',opts:[
+  ['"那你去找人家好了"',0,'赌气回应，会直接引爆争吵。'],
+  ['"我哪里不好，你说清楚"',0,'被激将后自我辩护，会陷入自证陷阱。'],
+  ['"你这么说我挺难受的。我愿意做得更好，但拿我跟别人比，只会让我更想躲。你直接告诉我希望我改什么，我会听。"',1,'说出感受+划出边界+给出沟通入口——把比较转化成具体的改进请求。'],
+  ['也开始拿对方跟别人比',0,'互相比较，关系就变成了比赛。']]},
+ {q:'你去医院看病，医生态度冷淡、说话很快，你没听懂。怎么办？',cat:'生活',tip:'信息不对称时，礼貌地追问是自我保护。',opts:[
+  ['"你说太快了我听不懂"然后不了了之',0,'没听懂医嘱，耽误的是自己。'],
+  ['"你什么态度啊"',0,'指责医生态度，于事无补。'],
+  ['"医生不好意思，我刚才没记全，麻烦您再说一遍重点，我拿手机记一下。"',1,'客气地请对方重复+表明在认真记录——医生通常会放慢速度，你也能拿到准确信息。'],
+  ['出门百度症状自己瞎判断',0,'自行诊断的风险，远比追问一句大。']]},
+ {q:'你发现孩子（或晚辈）撒谎了，第一反应怎么处理？',cat:'家庭',tip:'撒谎背后是恐惧，先让对方敢说真话。',opts:[
+  ['"你居然撒谎！"当场严惩',0,'第一反应是惩罚，孩子下次只会藏得更深。'],
+  ['"算了，小孩撒谎正常"',0,'完全不管，会让撒谎变成习惯。'],
+  ['"我跟你说个事，其实我小时候也撒过谎。你这次为什么没跟我说实话？你告诉我，咱们一起想办法，我不怪你。"',1,'先降低恐惧、再探寻原因、最后承诺不责怪——敢说真话的关系，才有教育的前提。'],
+  ['"你是不是跟谁学的坏毛病"',0,'贴标签会让孩子自我认同"坏孩子"。']]},
+ {q:'你向领导提加薪，领导说"公司有统一标准，暂时做不到"。你怎么接？',cat:'职场',tip:'加薪谈判被拒，先问清标准，再创造下次机会。',opts:[
+  ['"那算了，当我没提"',0,'轻易放弃，以后更难开口。'],
+  ['"别人都涨就我不涨，太不公平"',0,'情绪化比较，会让领导觉得你在闹。'],
+  ['"理解公司有标准。能不能麻烦您告诉我，达到什么条件、什么时间点可以重新评估？我照着这个目标努力，心里也有底。"',1,'被拒后追问"标准和时机"，把一次拒绝变成清晰的努力方向——既专业又留了下次的机会。'],
+  ['"那我现在就辞职"',0,'赌气辞职，代价太大。']]},
+ {q:'你在朋友面前吹了个牛，事后有点后悔。怎么处理？',cat:'朋友',tip:'说过的话收不回，但可以用行动圆回来。',opts:[
+  ['假装没说过，希望别人忘了',0,'说过的话大家都记得，回避只会更尴尬。'],
+  ['继续吹，圆下去',0,'越圆越大，早晚穿帮。'],
+  ['找个机会轻描淡写地补一句"上次我说得有点夸张了，其实没那么神"，坦然一点反而没人计较',1,'主动降调、坦然承认——朋友之间，真实比面子更让人舒服。'],
+  ['再吹一个更大的盖过去',0,'只会让你越陷越深。']]},
+ {q:'你跟伴侣吵架后，谁都不肯先低头，冷战两天了。怎么办？',cat:'情感',tip:'先低头不是认输，是更珍惜这段关系。',opts:[
+  ['等对方先道歉，绝不妥协',0,'都在等，关系就一直僵着。'],
+  ['"行行行都是我的错，行了吧"',0,'敷衍式认错，对方一听就知道你不服。'],
+  ['"这两天我一直在想，其实我当时说话太冲了。我不想跟你僵着，我们好好聊聊？"',1,'先迈一步、说出自己的问题、发出沟通邀请——破冰的人不是输家，是更成熟的人。'],
+  ['找朋友吐槽对方，就是不说',0,'越吐槽越生气，离和解更远。']]}
+];
 const VOICES = [
   {id:'wenrou',name:'陕西',em:'🍜',voice:'zh-CN-shaanxi-XiaoniNeural',real:'晓妮',pitch:1,rate:0.94,desc:'陕西话女声·默认',match:['xiaoni','shaanxi','tingting','ting-ting','yaoyao'],g:'f'},
   {id:'dongbei',name:'东北',em:'🎭',voice:'zh-CN-liaoning-XiaobeiNeural',real:'晓北',pitch:1.07,rate:1.04,desc:'幽默东北腔',match:['xiaobei','liaoning'],g:'f'},
@@ -387,7 +1316,49 @@ try{
   }
 }catch(e){}
 const FAVKEY='eq_lab_favs_v1';
+const MASTERYKEY='eq_lab_mastery_v1';   // 掌握度：{key: 0待复习/1模糊/2已掌握}
+const STATSKEY='eq_lab_stats_v1';       // 学习统计
+const WRONGKEY='eq_lab_wrong_v1';       // 错题本：{题库索引: {t:时间, n:错误次数}}
 let toastTimer,ALL_ITEMS=[],favSeq=0;
+let mastery={};
+let wrongBook={};                       // 错题本
+function loadWrong(){try{wrongBook=JSON.parse(localStorage.getItem(WRONGKEY))||{};}catch(e){wrongBook={};}}
+function saveWrong(){try{localStorage.setItem(WRONGKEY,JSON.stringify(wrongBook));}catch(e){}}
+function addWrong(qi){
+  if(!wrongBook[qi])wrongBook[qi]={t:Date.now(),n:0};
+  wrongBook[qi].n=(wrongBook[qi].n||0)+1;
+  wrongBook[qi].t=Date.now();
+  saveWrong();
+}
+function removeWrong(qi){if(wrongBook[qi]){delete wrongBook[qi];saveWrong();}}
+function wrongCount(){return Object.keys(wrongBook).length;}
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const defaultStats=()=>({read:0,practice:0,days:{},streak:0,lastActive:'',quizDone:{},quizTotal:0,quizRight:0});
+let stats=defaultStats();
+function loadMastery(){
+  try{mastery=JSON.parse(localStorage.getItem(MASTERYKEY))||{};}catch(e){mastery={};}
+  // 清理历史脏值（如早期 bug 写入的 NaN→null）：只保留 0/1/2
+  let dirty=false;
+  for(const k in mastery){if(mastery[k]!==0&&mastery[k]!==1&&mastery[k]!==2){delete mastery[k];dirty=true;}}
+  if(dirty)saveMastery();
+}
+function saveMastery(){try{localStorage.setItem(MASTERYKEY,JSON.stringify(mastery));}catch(e){}}
+function loadStats(){try{stats=Object.assign(defaultStats(),JSON.parse(localStorage.getItem(STATSKEY))||{});if(!stats.days)stats.days={};if(!stats.quizDone)stats.quizDone={};}catch(e){stats=defaultStats();}}
+function saveStats(){try{localStorage.setItem(STATSKEY,JSON.stringify(stats));}catch(e){}}
+function markActive(){
+  const t=todayStr();
+  if(!stats.days[t]){stats.days[t]=(stats.days[t]||0)+1;}
+  else stats.days[t]++;
+  // 连续天数
+  if(stats.lastActive!==t){
+    const y=new Date();y.setDate(y.getDate()-1);
+    const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+    stats.streak=(stats.lastActive===ys)?(stats.streak+1):1;
+    stats.lastActive=t;
+  }
+  saveStats();
+}
+function setMastery(key,lv){mastery[key]=lv;saveMastery();}
 
 function saveCfg(){try{localStorage.setItem(SAVE,JSON.stringify({voice:state.voice,pitch:state.pitch,rate:state.rate,voiceURI:state.voiceURI,loop:state.loop,gap:state.gap,auto:state.auto}));}catch(e){}}
 function loadCfg(){try{const c=JSON.parse(localStorage.getItem(SAVE));if(c)Object.assign(state,c);}catch(e){}if(!VOICES.find(v=>v.id===state.voice))state.voice='wenrou';}
@@ -398,6 +1369,12 @@ function loadFavs(){
   let seq=0;
   for(const k in state.favs){if(state.favs[k]===true)state.favs[k]=++seq;}
   favSeq=Math.max(0,...Object.values(state.favs).map(v=>typeof v==='number'?v:0));
+}
+let searchQuery='';
+function matchSearch(it,q){
+  if(!q)return true;
+  const hay=((it.q||'')+' '+(it.a||'')+' '+(it.g||'')).toLowerCase();
+  return q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w));
 }
 function itemKey(it){return (it.q||'')+'||'+(it.a||'');}
 function validFavCount(){return ALL_ITEMS.filter(it=>state.favs[itemKey(it)]).length;}
@@ -412,6 +1389,10 @@ function shuffleAll(){
   }));
   ALL_ITEMS=[];
   DATA.tabs.forEach((t,ti)=>t.groups.forEach(g=>g.items.forEach(it=>ALL_ITEMS.push({q:it.q,a:it.a,g:g.name,tab:ti}))));
+  // 急救卡话术也纳入 ALL_ITEMS，让收藏能进复习本、跟读能复用（带 sosCat 分类标记）
+  Object.keys(SOS_DATA).forEach(cat=>SOS_DATA[cat].forEach(pair=>{
+    ALL_ITEMS.push({q:pair[0],a:pair[1],g:'🆘 急救卡',tab:0,sosCat:cat});
+  }));
 }
 
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800);}
@@ -657,6 +1638,7 @@ function updateStatus(){
 function renderTabs(){
   const defs=DATA.tabs.map((t,i)=>({i:i,name:t.name,icon:t.icon,n:t.groups.reduce((s,g)=>s+g.items.length,0)}));
   defs.push({i:DATA.tabs.length,name:'收藏',icon:'⭐',n:validFavCount()});
+  defs.push({i:DATA.tabs.length+1,name:'错题本',icon:'📕',n:wrongCount()});
   $('#tabs').innerHTML=defs.map(d=>'<button class="tab'+(d.i===state.tab?' active':'')+'" data-tab="'+d.i+'">'+d.icon+' '+d.name+'<span class="badge">'+d.n+'</span></button>').join('');
   $('#tabs').querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.tab;
@@ -703,12 +1685,39 @@ function copyText(it){
 }
 function render(){
   const favTab=state.tab===DATA.tabs.length;
-  const groups=favTab?[{name:'我的收藏',items:ALL_ITEMS.filter(it=>state.favs[itemKey(it)]).sort((a,b)=>(state.favs[itemKey(b)]||0)-(state.favs[itemKey(a)]||0))}]:DATA.tabs[state.tab].groups;
+  const wrongTab=state.tab===DATA.tabs.length+1;
+  let groups;
+  if(wrongTab){
+    // 错题本：按最近错误时间倒序，每项携带题库索引与整题数据
+    const idxs=Object.keys(wrongBook).map(Number).filter(i=>QUIZ_BANK[i]).sort((a,b)=>(wrongBook[b].t||0)-(wrongBook[a].t||0));
+    groups=[{name:'我的错题本',items:idxs.map(qi=>{
+      const it=QUIZ_BANK[qi];
+      const right=it.opts.find(o=>o[1]===1);
+      return {q:it.q,a:'✓ '+right[0],wrongQi:qi,wrongCat:it.cat,wrongTip:it.tip,wrongN:wrongBook[qi].n||1};
+    })}];
+  }else if(favTab){
+    groups=[{name:'我的复习本',items:ALL_ITEMS.filter(it=>state.favs[itemKey(it)])
+        .sort((a,b)=>{
+          const la=mastery[itemKey(a)];const lb=mastery[itemKey(b)];
+          const oa=la===undefined?0:la,ob=lb===undefined?0:lb;
+          if(oa!==ob)return oa-ob; // 待复习(0)→模糊(1)→掌握(2)
+          return (state.favs[itemKey(b)]||0)-(state.favs[itemKey(a)]||0);
+        })}];
+  }else{
+    groups=DATA.tabs[state.tab].groups;
+  }
+  // 搜索过滤
+  if(searchQuery){
+    groups=groups.map(g=>({name:g.name,items:g.items.filter(it=>matchSearch(it,searchQuery))})).filter(g=>g.items.length);
+  }
   state.list=[];
   groups.forEach(g=>g.items.forEach(it=>{
     const tabIdx=(it.tab!==undefined?it.tab:state.tab);
-    const tabId=DATA.tabs[tabIdx].id;
-    state.list.push({q:stripSpeaker(tabId,it.q),a:it.a,g:g.name,key:itemKey(it),tabId:tabId,cat:DATA.tabs[tabIdx].name,catIcon:DATA.tabs[tabIdx].icon});
+    const tabId=DATA.tabs[Math.min(tabIdx,DATA.tabs.length-1)].id;
+    state.list.push({q:stripSpeaker(tabId,it.q),a:it.a,g:g.name,key:itemKey(it),tabId:tabId,
+      cat:it.sosCat?('🆘 '+it.sosCat):(it.wrongCat||DATA.tabs[Math.min(tabIdx,DATA.tabs.length-1)].name),
+      catIcon:it.sosCat?'🆘':(it.wrongCat?'📕':DATA.tabs[Math.min(tabIdx,DATA.tabs.length-1)].icon),
+      wrongQi:it.wrongQi,wrongTip:it.wrongTip,wrongN:it.wrongN});
   }));
   const total=state.list.length;
   const pages=Math.max(1,Math.ceil(total/PAGE_SIZE));
@@ -722,18 +1731,36 @@ function render(){
     const fav=!!state.favs[it.key];
     const isRt=!it.q;
     const hl=!!YOUHUI_TABS[it.tabId];
+    const lv=(mastery[it.key]===0||mastery[it.key]===1||mastery[it.key]===2)?mastery[it.key]:undefined;
     // 「撩人对话」是双方聊天，场景行是对方发来的话，前面标一下「对象发：」（普通色，不抢你回的高亮）
     const objLabel=it.tabId==='撩人情话-对话版';
     const sceneHtml=objLabel?'对象发：'+it.q:it.q;
     const ansHtml=hl?'<div class="answer hl"><span class="you">你回：</span>'+it.a+'</div>':'<div class="answer">'+it.a+'</div>';
-    html+='<div class="card'+(isRt?' rt':'')+'" data-idx="'+i+'" style="animation-delay:'+Math.min(k*35,450)+'ms">'
-      +'<span class="num">'+String(i+1).padStart(2,'0')+'</span>'
-      +(favTab&&it.cat?'<span class="cat-tag">'+(it.catIcon?it.catIcon+' ':'')+it.cat+'</span>':'')
+    const wrongCard=wrongTab&&it.wrongQi!==undefined;
+    const mtag=(favTab&&lv!==undefined)?'<span class="mtag" data-l="'+lv+'">'+['待复习','模糊','已掌握'][lv]+'</span>':'';
+    let cardTop;
+    if(wrongCard){
+      cardTop='<div class="card-top"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="cat-tag">📕 '+it.cat+'</span><span class="wrong-badge">错 '+it.wrongN+' 次</span></span></div>';
+    }else if(favTab&&it.cat){
+      cardTop='<div class="card-top"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="cat-tag">'+(it.catIcon?it.catIcon+' ':'')+it.cat+'</span>'+mtag+'</span></div>';
+    }else{
+      cardTop='<span class="num">'+String(i+1).padStart(2,'0')+'</span>'+(mtag?'<div style="margin:-4px 0 10px">'+mtag+'</div>':'');
+    }
+    const lvBtns=''; // 掌握度按钮已移除
+    const tipHtml=wrongCard?'<div class="wrong-tip">💡 '+(it.wrongTip||'')+'</div>':'';
+    const actions=wrongCard
+      ?'<div class="card-actions"><button class="mini" data-act="wrongRedo">🔄 重练</button><button class="mini play" data-act="play">▶ 朗读</button><button class="mini" data-act="wrongRemove">🗑 移除</button></div>'
+      :'<div class="card-actions"><button class="mini play" data-act="play">▶ 朗读</button><button class="mini" data-act="copy">📋 复制</button>'
+      +'<button class="mini rec" data-act="rec">🎤 跟读</button>'
+      +'<button class="mini'+(fav?' fav':'')+'" data-act="fav" title="'+(fav?'取消收藏':'收藏')+'">'+(fav?'★ 已收藏':'☆ 收藏')+'</button>'
+      +'<div class="wavebars"><i></i><i></i><i></i><i></i><i></i></div></div>';
+    html+='<div class="card'+(isRt?' rt':'')+(wrongCard?' wrong-card':'')+'" data-idx="'+i+'" style="animation-delay:'+Math.min(k*35,450)+'ms">'
+      +cardTop
       +(isRt?'':'<div class="scene">'+sceneHtml+'</div>')
       +ansHtml
-      +'<div class="card-actions"><button class="mini play" data-act="play">▶ 朗读</button><button class="mini" data-act="copy">📋 复制</button>'
-      +'<button class="mini'+(fav?' fav':'')+'" data-act="fav" title="'+(fav?'取消收藏':'收藏')+'">'+(fav?'★ 已收藏':'☆ 收藏')+'</button>'
-      +'<div class="wavebars"><i></i><i></i><i></i><i></i><i></i></div></div></div>';
+      +tipHtml
+      +actions
+      +lvBtns+'</div>';
   });
   html+='</div>';
   if(total>PAGE_SIZE){
@@ -747,13 +1774,24 @@ function render(){
     html+='<button data-page="'+(state.page+1)+'"'+(state.page===pages?' disabled':'')+'>下一页 ›</button>';
     html+='<span class="pinfo2">第 '+state.page+' / '+pages+' 页 · 共 '+total+' 条</span></div>';
   }
-  if(favTab&&!total){
-    html='<div class="empty">还没有收藏任何话术<br><span>点卡片上的 ☆ 收藏，随时回来复习</span></div>';
+  if(!total){
+    html=searchQuery
+      ?'<div class="empty">没有找到相关话术<br><span>换个关键词试试，或清空搜索框</span></div>'
+      :(wrongTab?'<div class="empty">错题本还是空的<br><span>做情景判断 / 盲盒练习时答错的题，会自动收进来</span></div>'
+      :(favTab?'<div class="empty">复习本还是空的<br><span>点任意话术卡片的 ☆ 收藏，就会出现在这里</span></div>':''));
   }
   $('#content').innerHTML=html;
-  $('#hint').innerHTML=favTab
-    ?'收藏夹共 <b>'+total+'</b> 条 · 点卡片朗读，点 ★ 取消收藏'
-    :'当前共 <b>'+total+'</b> 条话术 · 点任意卡片朗读，或用右上角「依次朗读」连续播放'+(favTab?'':((DATA.tabs[state.tab].groups.some(g=>g.items.some(it=>it.q)))?'（含场景与回答）':'（纯金句）'))+' · 每次刷新随机排序';
+  if(searchQuery){
+    $('#searchStat').style.display='block';
+    $('#searchStat').innerHTML='🔍 在「'+(favTab?'复习本':DATA.tabs[state.tab].name)+'」中找到 <span class="srchit">'+total+'</span> 条与「'+searchQuery+'」相关的话术';
+  }else{
+    $('#searchStat').style.display='none';
+  }
+  $('#hint').innerHTML=wrongTab
+    ?'错题本共 <b>'+total+'</b> 道 · 都是答错的题，点「重练」再练一次，答对后可手动移除'
+    :(favTab
+    ?''
+    :'当前共 <b>'+total+'</b> 条话术 · 点任意卡片朗读，或用右上角「依次朗读」连续播放'+(favTab?'':((DATA.tabs[state.tab].groups.some(g=>g.items.some(it=>it.q)))?'（含场景与回答）':'（纯金句）'))+' · 每次刷新随机排序');
   $('#content').querySelectorAll('.card').forEach(c=>{
     c.onmouseenter=()=>{
       if(!state.cloud)return;
@@ -773,15 +1811,37 @@ function render(){
         if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>toast('已复制 ✓')).catch(()=>toast('复制失败'));
         else{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('已复制 ✓');}
         e.stopPropagation();
+      }else if(act==='rec'){
+        openRec(it);
+        e.stopPropagation();
       }else if(act==='fav'){
         const key=it.key||itemKey(it);
         const was=!!state.favs[key];
-        if(was)delete state.favs[key];else state.favs[key]=favSeq=Math.max(Date.now(),favSeq+1);
+        if(was){delete state.favs[key];delete mastery[key];saveMastery();}
+        else state.favs[key]=favSeq=Math.max(Date.now(),favSeq+1);
         saveFavs();
         if(was&&favTab){speechSynthesis.cancel();stopAudioOnly();state.playing=false;state.idx=-1;}
         renderTabs();render();updatePlayer();
         if(state.idx>=0)highlight();
-        toast(was?'已取消收藏':'已收藏 ★');
+        toast(was?'已移出复习本':'已加入复习本 ★');
+        e.stopPropagation();
+      }else if(act==='lv'){
+        const key=it.key||itemKey(it);
+        const lv=+e.target.dataset.lv;
+        if(lv!==0&&lv!==1&&lv!==2){e.stopPropagation();return;}
+        setMastery(key,lv);
+        markActive();
+        toast('已标记：'+['待复习','模糊','已掌握'][lv]);
+        render();
+        e.stopPropagation();
+      }else if(act==='wrongRedo'){
+        stop(true);
+        openQuiz('single',[it.wrongQi]);
+        e.stopPropagation();
+      }else if(act==='wrongRemove'){
+        removeWrong(it.wrongQi);
+        renderTabs();render();
+        toast('已从错题本移除 ✓');
         e.stopPropagation();
       }else speakAt(i,false);
     };
@@ -987,6 +2047,7 @@ function playSystemVoice(text,token,onEnd){
 function speakAt(i,cont){
   if(i<0||i>=state.list.length)return;
   state.idx=i;state.cont=!!cont;state.playing=true;
+  stats.read=(stats.read||0)+1;markActive();
   highlight();updatePlayer();
   const it=state.list[i];
   const text=audioText(it);
@@ -1066,6 +2127,610 @@ function startSeq(){
   speakAt(state.idx>=0?state.idx:0,true);
 }
 
+/* ================= 新增功能：搜索 / 盲盒练习 / 学习数据 ================= */
+let searchTimer;
+function doSearch(q){
+  searchQuery=(q||'').trim();
+  $('#searchBox').classList.toggle('has',!!searchQuery);
+  state.page=1;state.idx=-1;
+  render();updatePlayer();
+}
+
+// ---------- 盲盒练习 ----------
+let pracItem=null,pracShown=false;
+function openPractice(){
+  $('#practiceModal').classList.add('open');
+  document.body.classList.add('lock');
+  nextPractice();
+}
+function closePractice(){
+  $('#practiceModal').classList.remove('open');
+  if(!$('#dashModal').classList.contains('open'))document.body.classList.remove('lock');
+  stop(true);
+}
+function nextPractice(){
+  // 只从「有场景 + 回答」的对话类话术里抽题，纯金句（无 q）不参与
+  const dialogPool=ALL_ITEMS.filter(it=>it.q&&String(it.q).trim());
+  if(!dialogPool.length)return;
+  // 优先抽「待复习 / 模糊」的收藏，其次全部随机
+  let pool=dialogPool;
+  const reviewPool=dialogPool.filter(it=>{
+    const k=itemKey(it);return state.favs[k]&&(mastery[k]===undefined||mastery[k]<2);
+  });
+  if(reviewPool.length&&Math.random()<0.5)pool=reviewPool;
+  pracItem=pool[Math.floor(Math.random()*pool.length)];
+  pracShown=false;
+  const tabId=pracItem.tabId||DATA.tabs[pracItem.tab].id;
+  const cat=DATA.tabs[pracItem.tab]?DATA.tabs[pracItem.tab].name:'';
+  $('#pracScene').innerHTML='<div class="prac-cat">✨ '+(cat||'随机场景')+' · 盲盒抽题</div>'+(pracItem.q||'（情境自选）');
+  $('#pracAnswer').innerHTML='<div style="font-size:12px;color:var(--muted);margin-bottom:8px;letter-spacing:.5px">参考话术</div>'+pracItem.a;
+  $('#pracAnswer').classList.remove('show');
+  $('#pracProgress').textContent='累计练习 '+stats.practice+' 次 · 看完参考话术，点「换一题」继续';
+}
+function showPracticeAnswer(){
+  if(!pracItem)return;
+  if(!pracShown){
+    stats.practice=(stats.practice||0)+1;markActive();saveStats();
+    $('#pracProgress').textContent='累计练习 '+stats.practice+' 次 · 看完参考话术，点「换一题」继续';
+  }
+  $('#pracAnswer').classList.add('show');
+  $('#pracShow').textContent='🔊 朗读这句';
+}
+
+// ---------- 情景判断 / 盲盒练习 / 错题重练（共用答题引擎） ----------
+let quizQueue=[],quizIdx=0,quizRight=0,quizAnswered=false,quizWrong=[];
+let lastQuizQueue=[];
+let quizMode='judge';   // judge=情景判断(8题评级) / blind=盲盒(8题闯关) / wrong=错题重练(全部错题) / single=单题重练
+function openQuiz(mode,fixedQs){
+  quizMode=mode||'judge';
+  const done=stats.quizDone||{};
+  if(quizMode==='single'&&fixedQs&&fixedQs.length){
+    quizQueue=fixedQs.slice();
+  }else if(quizMode==='blind'){
+    // 盲盒：从题库纯随机抽 8 题成一局，连续作答（和正常答题一样逐题推进）
+    let pool=QUIZ_BANK.map((q,i)=>i);
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    quizQueue=pool.slice(0,8);
+  }else if(quizMode==='wrong'){
+    // 错题重练：全部错题
+    const wis=Object.keys(wrongBook).map(Number).filter(i=>QUIZ_BANK[i]);
+    quizQueue=wis.slice();
+    if(!quizQueue.length){toast('错题本是空的，先去练几题吧');return;}
+  }else{
+    // 情景判断：每局 8 题，优先没做过的，避开上一局
+    let pool=QUIZ_BANK.map((q,i)=>({i,score:(done[i]||0)+(lastQuizQueue.includes(i)?5:0)+Math.random()}));
+    pool.sort((a,b)=>a.score-b.score);
+    quizQueue=pool.slice(0,8).map(x=>x.i);
+    lastQuizQueue=quizQueue.slice();
+  }
+  // 打乱顺序
+  for(let i=quizQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[quizQueue[i],quizQueue[j]]=[quizQueue[j],quizQueue[i]];}
+  quizIdx=0;quizRight=0;quizWrong=[];
+  // 按模式改标题文案
+  const titles={judge:['⚖️ 情景判断','真实两难场景，4 个回复只有 1 个是高情商。选完看逐项解析，练的是"判断力"——这才是从"看懂"到"会用"的关键。'],
+    blind:['🎯 盲盒练习','随机抽 8 道题，4 选 1。先自己判断，再看逐项解析，答错自动进错题本。一题一题往下闯，做完看成绩。'],
+    wrong:['📕 错题重练','这些都是你答错的题。再练一次，答对就稳了——真正拉开差距的，就是把错题变成自己的。'],
+    single:['📕 错题重练','这道你之前答错了，再练一次。答对后可以在错题本里移除它。']};
+  const t=titles[quizMode]||titles.judge;
+  $('#quizTitle').textContent=t[0];
+  $('#quizDesc').textContent=t[1];
+  $('#quizModal').classList.add('open');document.body.classList.add('lock');
+  renderQuiz();
+}
+function closeQuiz(){
+  $('#quizModal').classList.remove('open');
+  document.body.classList.remove('lock');stop(true);
+}
+function renderQuiz(){
+  if(quizIdx>=quizQueue.length){renderQuizDone();return;}
+  const qi=quizQueue[quizIdx],item=QUIZ_BANK[qi];
+  quizAnswered=false;
+  // 打乱选项顺序
+  const order=item.opts.map((o,i)=>i);
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  item._order=order;
+  let headInfo;
+  if(quizMode==='blind')headInfo='盲盒闯关：<b>'+(quizIdx+1)+'</b>/'+quizQueue.length;
+  else if(quizMode==='single')headInfo='单题重练';
+  else if(quizMode==='wrong')headInfo='第 <b>'+(quizIdx+1)+'</b> / '+quizQueue.length+' 题 · 错题重练';
+  else headInfo='第 <b>'+(quizIdx+1)+'</b> / '+quizQueue.length+' 题';
+  const refreshBtn=quizMode==='judge'?'<button class="qz-refresh" id="qzRefresh" title="换一批新题">🔄 换一批</button>':'';
+  const scoreTxt=(quizMode==='blind'||quizMode==='single')
+    ? '本局答对 '+quizRight
+    : '答对 '+quizRight;
+  let h='<div class="qz-head"><span>'+headInfo+'</span><span class="qz-score">'+refreshBtn+' ✓ <span id="qzScoreNum">'+scoreTxt+'</span></span></div>'
+    +'<div class="qz-prog"><i style="width:'+((quizIdx)/quizQueue.length*100)+'%"></i></div>'
+    +'<div class="qz-scene"><span class="qz-cat">'+item.cat+'</span><span class="qz-qtext">'+item.q+'</span></div>'
+    +'<div class="qz-opts" id="qzOpts">';
+  order.forEach((oi,k)=>{
+    h+='<button class="qz-opt" data-k="'+k+'"><span class="k">'+'ABCD'[k]+'</span><span>'+item.opts[oi][0]+'</span></button>';
+  });
+  h+='</div><div id="qzExp"></div>';
+  $('#quizBody').innerHTML=h;
+  $('#qzOpts').querySelectorAll('.qz-opt').forEach(btn=>{
+    btn.onclick=()=>answerQuiz(+btn.dataset.k);
+  });
+  if($('#qzRefresh'))$('#qzRefresh').onclick=()=>{
+    if(quizMode==='blind'){openQuiz('blind');}
+    else{toast('已换一批新题');openQuiz('judge');}
+  };
+}
+function answerQuiz(k){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  const qi=quizQueue[quizIdx],item=QUIZ_BANK[qi];
+  const chosenOptIdx=item._order[k];
+  const chosen=item.opts[chosenOptIdx];
+  const isRight=chosen[1]===1;
+  if(isRight)quizRight++;else quizWrong.push(qi);
+  // 错题本：答错写入，并立即刷新 tab 上的错题数
+  if(!isRight){addWrong(qi);renderTabs();}
+  // 记录该题库做过
+  if(!stats.quizDone)stats.quizDone={};
+  stats.quizDone[qi]=(stats.quizDone[qi]||0)+1;
+  stats.quizTotal=(stats.quizTotal||0)+1;
+  if(isRight)stats.quizRight=(stats.quizRight||0)+1;
+  stats.practice++;markActive();saveStats();
+  // 顶部"本局答对"实时刷新（盲盒/单题/情景判断通用）
+  const scoreEl=$('#qzScoreNum');
+  if(scoreEl)scoreEl.textContent='本局答对 '+quizRight;
+  // 标色
+  const btns=$('#qzOpts').querySelectorAll('.qz-opt');
+  btns.forEach((b,kk)=>{
+    b.classList.add('locked');
+    const oi=item._order[kk];
+    if(item.opts[oi][1]===1)b.classList.add('right');
+    else if(kk===k)b.classList.add('wrong');
+  });
+  // 解析
+  let exp='<div class="qz-exp"><div class="verdict '+(isRight?'good':'bad')+'">'+(isRight?'✓ 判断正确！':'✗ 再看一眼，正确答案已标绿')+'</div>'
+    +(!isRight?'<div class="qz-wrong-note">📕 已加入错题本，可在「错题本」里重练</div>':'');
+  item.opts.forEach((o,oi)=>{
+    exp+='<div class="qz-explain'+(o[1]===1?' ok':'')+'"><b>'+(o[1]===1?'✓':'✗')+'</b><span>'+o[2]+'</span></div>';
+  });
+  exp+='<div class="qz-tip"><b>💡 一句话记住：</b>'+item.tip+'</div></div>';
+  let nextLabel,nextFn;
+  if(quizMode==='single'){
+    nextLabel='← 返回错题本';nextFn=()=>{closeQuiz();};
+  }else{
+    // 盲盒与情景判断共用逐题推进流程
+    nextLabel=(quizIdx+1>=quizQueue.length?'查看本局成绩 →':'下一题 →');
+    nextFn=()=>{quizIdx++;renderQuiz();};
+  }
+  exp+='<button class="btn primary qz-next" id="qzNext">'+nextLabel+'</button>';
+  $('#qzExp').innerHTML=exp;
+  $('#qzNext').onclick=nextFn;
+  $('#qzExp').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function renderQuizDone(){
+  const total=quizQueue.length,pct=Math.round(quizRight/total*100);
+  let grade,msg;
+  if(pct>=88){grade='S';msg='判断力相当稳。你不光知道怎么说，更懂为什么这么说——这已经超过大多数人。';}
+  else if(pct>=75){grade='A';msg='很不错的判断力。再留意那些"看着客气其实没守住边界"的选项，你就能更准。';}
+  else if(pct>=60){grade='B';msg='方向对了，但有些"好心办坏事"的选项容易迷惑你。多看解析里的边界感。';}
+  else if(pct>=40){grade='C';msg='别急，很多高情商选项反而是"最不爽快"的那个。重点看解析里"为什么其他三个错"。';}
+  else{grade='D';msg='这局有点难，但正好说明提升空间大。建议先把错题里的边界感和共情顺序记下来。';}
+  let h='<div class="qz-done"><div class="big">'+grade+'</div><div class="lbl">本局判断力评级 · 答对 '+quizRight+'/'+total+'（'+pct+'%）</div>'
+    +'<div class="msg">'+msg+'</div>';
+  if(quizWrong.length){
+    h+='<div style="text-align:left;font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.7">📌 错题已自动收录，共 '+quizWrong.length+' 道。建议过两天再练一次，看看能不能选对。</div>';
+  }
+  const againLabel=quizMode==='wrong'?'🔄 再练一轮错题':'🔄 再来一局';
+  h+='<button class="btn primary qz-next" id="qzAgain">'+againLabel+'</button></div>';
+  $('#quizBody').innerHTML=h;
+  $('#qzAgain').onclick=()=>openQuiz(quizMode==='wrong'?'wrong':(quizMode==='blind'?'blind':'judge'));
+}
+
+// ---------- 急救卡速查 ----------
+const SOS_DATA={
+ '被冒犯/被怼':[
+  ['被当众调侃','哈哈你这嘴今天开过光了。来，先不说我，你刚那个事后来怎么样了？'],
+  ['被阴阳怪气','嗯我听懂你的意思了，不过咱们有事说事，我更想解决问题。'],
+  ['被说矮/胖/黑','没办法，都是给颜值压的／我就是想让你心里的分量重一点嘛。'],
+  ['被开过分玩笑','哈哈这个玩笑有点狠啊，换个说法你这人更有意思——你最近项目咋样？'],
+  ['被贴标签/下定义','标签挺好玩的，不过我更想让你记住我做的那件事，改天给你看。'],
+  ['被当众驳面子','你说得有道理，这点我记下了。咱们先把眼前这事定了，回头单独聊。'],
+  ['被质疑能力','这个问题问得挺关键的。我的判断是基于XX，情况若有变，你那边看到什么新信息没？'],
+  ['被比较/被贬低','各有各的路嘛，我挺羡慕你那方面的。我就按自己的节奏来，也挺踏实。'],
+  ['被人抢话打断','你说得对，我补充一句就一句——好，接着你刚才的聊。'],
+  ['被说"你变了"','人总会往前走嘛，不过本质没变，对朋友那份心一直都在。'],
+  ['被造谣/闲话','他说的那点我确实还在改，谢谢提醒。至于其他的，我更愿意把精力放在做事上。'],
+  ['被翻旧账','那事我记着呢，也确实长了教训。咱们看现在怎么把眼前这事办好。']
+ ],
+ '被催/被施压':[
+  ['被催进度','我记着呢，正在处理。预计X点前给你，中间有进展随时同步，不会让你等。'],
+  ['被催婚催生','缘分急不来呀，来了我第一个通知您。倒是你家那位最近忙不忙？'],
+  ['领导临时加需求','收到。手上A、B在赶，您看这个新需求和哪个更优先？如果都要，我可能需要支持。'],
+  ['被反复催答复','怕你忙忘了，再确认一下哈。不方便的话我先按B方案走，你有消息随时说。'],
+  ['被催还款','不好意思提一句，那笔款子您这边方便什么时候？我这边要跟账务对一下，麻烦给个准话哈。'],
+  ['被催做决定','这个名额今天最后确认，因为明天要报上去。您要是想要，我下午前帮您留着，过了就真没了。'],
+  ['被催加班/甩活','这活我理解重要，但今天手上A、B都卡着截止日期。要不我明天优先处理，或者咱们找XX分担？'],
+  ['被催交作业/方案','在收尾了，预计X点前发你。中间有初步版本我先给你过目，确保方向对。'],
+  ['被催付款','理解您这边流程，要是方便的话麻烦今天先付个定金，我这边好安排后续，剩下的不急。']
+ ],
+ '被拒绝/拒绝人':[
+  ['拒绝借钱','我懂你现在难，换我我也急。不过我给自己定了规矩不外借，怕伤感情。要不我帮你想别的办法？'],
+  ['拒绝请求','我特别想帮你，但今天手头实在赶不完。要不我帮你问问XX，或明天腾时间弄？'],
+  ['被拒绝后不尴尬','完全理解，没关系。下次有机会再合作，我随时都在。'],
+  ['拒绝推销','谢谢你想着我，不过我确实不需要，别耽误你时间了，祝今天开单顺利～'],
+  ['拒绝不合理安排','这个安排我理解出发点。不过我这边确实承担不了，硬接怕耽误事。要不换成XX方式？'],
+  ['拒绝反复求同一件事','我知道你很想促成，但我这边确实定不了，也不想给你空欢喜。这个答案不会变，但还能想别的路。'],
+  ['拒绝邀请又不想伤人','特别想去，可惜那天已经有安排了。你帮我留个位置，下次一定到，到时候我请客。'],
+  ['被拒绝提方案','理解您现在的顾虑。方便说说最卡在哪一点吗？我看看能不能调整，成不成都不耽误您时间。'],
+  ['拒绝透露隐私','哈哈这个就先不展开啦，说点别的——你最近那个事儿怎么样了？'],
+  ['拒绝透露薪资','哈哈这个就不聊啦，说多了都是泪。咱们聊点开心的。']
+ ],
+ '饭局/酒桌':[
+  ['拒绝劝酒','真不客气，我最近胃不行，医生下了禁令。我以茶代酒敬你，情分一点不少，你随意我干杯。'],
+  ['饭局敬酒','王总，这杯敬您。上次项目多亏您点拨，我少走很多弯路。祝您顺风顺水，我干了您随意～'],
+  ['化解冷场','对了小李，你上次去那地方好玩吗？是适合一家人还是朋友去的？'],
+  ['被问工资','哈哈够花够花，比上不足比下有余。你呢，最近是不是发财了，说说呗。'],
+  ['被问对象/婚恋','缘分在路上呢，到了我第一个通知您。倒是你家那位最近忙不忙？'],
+  ['被劝烟','谢谢，我戒烟了，医生盯着呢。你抽你的，咱聊得开心比啥都强。'],
+  ['敬酒不会说','这杯敬咱们今天相聚，缘分难得。祝你我都顺顺当当，想啥成啥，干杯！'],
+  ['初见长辈','叔叔阿姨好，久仰您二位，今天一见这气色真好，比照片还精神。'],
+  ['被问买房买车','还在攒劲儿呢，等攒够了一定向您汇报。您这方面有经验，回头得跟您取取经。'],
+  ['临走道别','今天就聊到这，跟您聊特别受用。回头那事有进展我告诉您，您也记得找我啊。']
+ ],
+ '职场沟通':[
+  ['向上汇报','老板，结果先说：项目按计划推进，偏差可控。有三个点同步，最后是我需要的支持。'],
+  ['被甩锅','这事我确实有参与，不过主要环节是XX负责。要不要一起找他对一下，把问题说清楚？'],
+  ['提反对意见','我同意大方向。补充一个视角：从用户数据看这里可能有风险。我这有份调研，会后发大家。'],
+  ['汇报坏消息','老板，有个情况：进度延了2天，主要卡在XX，责任在我没早点发现。已有备份方案，最晚周五补回。'],
+  ['给同事提意见','你上次那个方案框架特别清楚。有个小地方想商量下，如果这里调一下，客户可能更容易接受。'],
+  ['新人被点名发言','我补充一个观察：从用户反馈看这里可能有优化空间。我经验浅，仅供参考，会后把数据整理出来。'],
+  ['下属出错情绪低','我知道你这段时间扛了不少，先别太自责。我们一起看看卡在哪，这次当交学费，下次我陪你过一遍。'],
+  ['争取资源/人手','按现在的资源，这个目标差20%。硬赶质量会掉，我建议加一个人，反而总成本更低。'],
+  ['跨部门推不动','我理解你们那边也忙。这事做好了其实对你们KPI也有帮助，要不先跑通最小一步，让大家都看到效果？'],
+  ['被抢功','下次汇报时自然带出自己的贡献细节，让领导自己看清；私下跟对方点一句"下次记得带上我"。'],
+  ['开会迟到','轻声快步进来，点头示意致歉，会后私下跟领导说明原因并表示抱歉。']
+ ],
+ '安慰/共情':[
+  ['安慰低落的人','听起来这事真挺难受的，换我我也绷不住。想说我随时在，不想说我陪你待会儿也行。'],
+  ['对方生气降温','看得出来你挺生气的，换我可能也急。你先缓缓，我在这儿，等你想说了慢慢聊。'],
+  ['朋友吐槽工作','听着确实憋屈。你是想让我陪你骂两句，还是一起想想办法？我都行。'],
+  ['安慰失败的人','我知道你付出了很多，没成真不怪你。这次的经验攒着，下次一定用得上。'],
+  ['安慰失恋的人','被抽走一个人的日子确实空落落的。你想哭就哭，我陪着你，慢慢来，不急着好起来。'],
+  ['安慰焦虑的人','这事儿搁谁都会慌。要不我们先做件最小的——把最担心的那点写下来，我陪你一条条理。'],
+  ['安慰被批评的人','谁被那么说都会难受。他那句话不等于你的水平，别往心里去。在我这儿你一直挺好。'],
+  ['安慰想放弃的人','真的累了吧。要不今天先放下，睡一觉，明天只做一点点就行，我陪着你。'],
+  ['安慰生病的人','听说你不舒服，特别挂念。药按时吃，需要我带点什么或者帮你跑个腿，随时说。'],
+  ['安慰犹豫不决','我说了我的倾向，但最后还得你舒服。不管选哪个，我都站你这边。']
+ ],
+ '谈判/客户':[
+  ['客户说太贵','理解您的顾虑。咱们不看价格看值不值——这套能帮您省掉XX，算下来其实赚的。要不先从小包试起？'],
+  ['谈判压价','价格确实能聊。不过这个价是按XX标准做的，要是量能到X，我可以申请更好的数。'],
+  ['客户发火','我明白这版没达到您预期，您先消消气。能不能说说最不满意的是哪块？我马上调。'],
+  ['被回绝','理解您现在的顾虑。方便说说最卡在哪一点吗？我看看能不能调整，成不成都不耽误您时间。'],
+  ['客户说"再考虑"','完全理解，这么大的事是得想清楚。我把方案要点整理成一页发您，方便您跟团队商量，有消息随时找我。'],
+  ['客户要回扣','这个我们确实做不了，公司有规定。不过我能在服务上加码，把XX给您做到位，您看行不行？'],
+  ['客户拖着不付尾款','理解您这边流程，我这边也需要给团队交代。要不咱们约个具体时间，我把尾款事项跟您对一下？'],
+  ['客户对比竞品','他们家确实有优势，我建议您可以对比着看。我们这边强在XX，如果这块对您重要，咱们再深入聊聊。'],
+  ['客户要免费试用','可以给您试用，不过我希望能定个时间一起看效果，这样您也能判断值不值，对咱们都负责。'],
+  ['被要求破例','这个我真得跟您说实话，破例我担不起责任。但常规范围内我能给的都给您争取，您放心。']
+ ],
+ '夸奖/感谢':[
+  ['被夸奖','谢谢，你这么会夸人情商肯定很高～我这点小本事，还得跟你多学学。'],
+  ['夸人','你今天这身搭配真有品，尤其这个配色，一看花了心思。审美好的人做事一般也靠谱。'],
+  ['表达感谢','特别感谢你昨天帮我改方案，那几处建议一下就点透了。改天请你吃饭，必须的。'],
+  ['接住感谢','别客气，能帮上忙我特开心。你也别客气，下次有事儿随时喊我。'],
+  ['夸长辈','阿姨您这气色真好，一看就是心态年轻。这菜做得比饭店还地道，我得多吃两碗。'],
+  ['夸孩子/下属','你这次做得好，不是结果好，是你一开始就把步骤拆得很清楚，这种做事方式比成绩更值钱。'],
+  ['夸陌生人小举动','刚才你帮我扶了一下门，特别暖。现在这么细心的人不多了，谢谢你呀。'],
+  ['背后夸人','上次XX那个方案收尾特漂亮，他做事真挺靠谱的，有机会真得跟他学学。'],
+  ['被夸奖孩子聪明','谢谢，其实他更多是肯下功夫。聪明孩子多了，能坚持的才少见。'],
+  ['初次见面破冰','听说你也喜欢XX？我最近刚入坑，正愁没人聊呢，你一般玩哪种？']
+ ],
+ '情感/亲密关系':[
+  ['对方闹脾气','我知道你现在有点不高兴，我不急着讲道理。你先说说，我听着，等你想通了我们再聊。'],
+  ['被说"你不懂我"','可能我确实没完全懂。你愿意的话，再说一遍给我听，这次我认真听。'],
+  ['想提分手/结束','这事我想了很久，不是一时冲动。对你我很感激，但我们都值得更舒服的关系，我说了我的决定。'],
+  ['对方吃醋','我知道你会多想，换我也会。你对我很重要，我想让你安心，咱们有话摊开说。'],
+  ['被冷淡/疏远','感觉你最近有点忙，我有点想你了。不催你回复，就想让你知道我在。'],
+  ['道歉认错','这事是我没考虑周全，跟你说声抱歉。我已经想了补救办法，你看这样行不行？'],
+  ['对方分享好消息','哇这也太棒了吧！快说说怎么做到的，我听着都替你兴奋。'],
+  ['表达不同生活选择','我自己的话更想过慢一点的生活，当然这只是我的选择，你怎么舒服怎么来，我都挺你。'],
+  ['被要求做不想做的事','我理解你的期待，但这件事我确实做不到。我不想勉强答应又做不到，那样对你更不好。'],
+  ['异地/久不见面','距离是有点难，但我觉得值得。咱们把每次见面都过好，平时也多分享，心就近了。']
+ ],
+ '社交破冰/冷场':[
+  ['化解冷场','对了小李，你上次去那地方好玩吗？是适合一家人还是朋友去的？'],
+  ['初次见面破冰','听说你也喜欢XX？我最近刚入坑，正愁没人聊呢，你一般玩哪种？'],
+  ['开场自我介绍','大家好，我是XX，平时最爱研究「怎么把话说明白」。等会儿有聊得来的，欢迎来找我。'],
+  ['对方讲不好笑的笑话','你这个讲法挺有画面感的，怎么想到这个的？'],
+  ['想结束不喜欢的聊天','我先去忙个事，回头接着聊哈。跟你聊得挺开心的，待会儿见。'],
+  ['被问不懂的问题','这个我还真不太懂，不想误导你。我帮你问问懂的人，回头给你准信。'],
+  ['群里被@不知道说啥','收到！我先看看资料，晚点给你一个有想法的回复，别急哈。'],
+  ['对方分享烦恼','这事儿搁谁都闹心。你先说我听着，需要我帮腔还是就想找人说说？'],
+  ['第一次拜访见到主人','叔叔阿姨好，久仰您二位，今天一见这气色真好，比照片还精神。'],
+  ['被问到敏感话题','哈哈这个嘛，说来话长。倒是你，怎么突然关心起这个了？']
+ ]
+};
+let sosCat='';
+function openSOS(){
+  sosCat=Object.keys(SOS_DATA)[0];
+  $('#sosModal').classList.add('open');document.body.classList.add('lock');
+  renderSOS();
+}
+function closeSOS(){
+  $('#sosModal').classList.remove('open');document.body.classList.remove('lock');stop(true);
+}
+function renderSOS(){
+  const cats=Object.keys(SOS_DATA);
+  $('#sosTabs').innerHTML=cats.map(c=>'<button class="sos-tab'+(c===sosCat?' on':'')+'" data-c="'+c+'">'+c+'</button>').join('');
+  $('#sosTabs').querySelectorAll('.sos-tab').forEach(b=>b.onclick=()=>{sosCat=b.dataset.c;renderSOS();});
+  const list=SOS_DATA[sosCat];
+  $('#sosList').innerHTML=list.map((it,i)=>{
+    const key=it[0]+'||'+it[1];
+    const fav=!!state.favs[key];
+    return '<div class="sos-card" data-i="'+i+'"><div class="sc-q">▸ '+it[0]+'</div><div class="sc-a">'+it[1]+'</div>'
+      +'<div class="sos-acts">'
+      +'<button class="mini play" data-act="play">▶ 朗读</button>'
+      +'<button class="mini" data-act="copy">📋 复制</button>'
+      +'<button class="mini rec" data-act="rec">🎤 跟读</button>'
+      +'<button class="mini'+(fav?' fav':'')+'" data-act="fav">'+(fav?'★ 已收藏':'☆ 收藏')+'</button>'
+      +'</div></div>';
+  }).join('');
+  $('#sosList').querySelectorAll('.sos-card').forEach(c=>c.onclick=(e)=>{
+    const btn=e.target.closest('[data-act]');
+    const pair=list[+c.dataset.i];
+    const it={q:pair[0],a:pair[1]};
+    const key=pair[0]+'||'+pair[1];
+    if(btn){
+      const act=btn.dataset.act;
+      if(act==='play'){speakText(pair[1]);toast('🔊 朗读中');}
+      else if(act==='copy'){
+        const text=pair[0]+'\n'+pair[1];
+        if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>toast('已复制 ✓')).catch(()=>fallbackCopy(text));
+        else fallbackCopy(text);
+      }
+      else if(act==='rec'){openRec(it);}
+      else if(act==='fav'){
+        const was=!!state.favs[key];
+        if(was)delete state.favs[key];else state.favs[key]=favSeq=Math.max(Date.now(),favSeq+1);
+        saveFavs();renderTabs();renderSOS();
+        toast(was?'已取消收藏':'已收藏 ★ 可在复习本查看');
+      }
+      e.stopPropagation();return;
+    }
+    speakText(pair[1]);toast('🔊 朗读中');
+  });
+}
+
+// ---------- 导出话术本 ----------
+function exportFavs(){
+  const keys=Object.keys(state.favs).filter(k=>state.favs[k]);
+  if(!keys.length){toast('复习本还是空的，先收藏几句吧');return;}
+  const items=keys.map(k=>{
+    const lv=mastery[k];
+    const tag=lv===2?'[已掌握]':lv===1?'[模糊]':lv===0?'[待复习]':'';
+    const parts=k.split('||');
+    return tag+' '+parts[0]+'\n  '+parts[1];
+  });
+  const head='【我的高情商话术本】\n导出时间：'+new Date().toLocaleString('zh-CN')+'\n共 '+items.length+' 条\n'+'='.repeat(30)+'\n\n';
+  const text=head+items.join('\n\n');
+  const blob=new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='我的高情商话术本_'+todayStr()+'.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('已导出 '+items.length+' 条话术');
+}
+function copyAllFavs(){
+  const keys=Object.keys(state.favs).filter(k=>state.favs[k]);
+  if(!keys.length){toast('复习本还是空的，先收藏几句吧');return;}
+  const text=keys.map(k=>{
+    const parts=k.split('||');return parts[0]+'\n  '+parts[1];
+  }).join('\n\n');
+  const doCopy=()=>{toast('已复制 '+keys.length+' 条话术到剪贴板');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText('【我的高情商话术本】\n\n'+text).then(doCopy).catch(()=>fallbackCopy(text,doCopy));}
+  else fallbackCopy(text,doCopy);
+}
+function fallbackCopy(text,cb){
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy');cb();}catch(e){toast('复制失败，请用导出TXT');}
+  document.body.removeChild(ta);
+}
+
+// ---------- 跟读录音 ----------
+let recItem=null,recKey='',recBlob=null,recorder=null,recTimer=null,recSec=0,recAudio=null;
+// IndexedDB 存录音 Blob（比 localStorage 更适合大文件）
+let recDB=null;
+function openRecDB(){
+  return new Promise(resolve=>{
+    if(recDB){resolve(recDB);return;}
+    if(!window.indexedDB){resolve(null);return;}
+    try{
+      const req=indexedDB.open('eq_rec_db',1);
+      req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('recs'))db.createObjectStore('recs');};
+      req.onsuccess=()=>{recDB=req.result;resolve(recDB);};
+      req.onerror=()=>resolve(null);
+    }catch(e){resolve(null);}
+  });
+}
+async function recGet(key){
+  const db=await openRecDB();if(!db)return null;
+  return new Promise(resolve=>{
+    try{const tx=db.transaction('recs','readonly');const r=tx.objectStore('recs').get(key);
+      r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>resolve(null);}catch(e){resolve(null);}
+  });
+}
+async function recSet(key,blob){
+  const db=await openRecDB();if(!db)return false;
+  return new Promise(resolve=>{
+    try{const tx=db.transaction('recs','readwrite');tx.objectStore('recs').put(blob,key);
+      tx.oncomplete=()=>resolve(true);tx.onerror=()=>resolve(false);}catch(e){resolve(false);}
+  });
+}
+async function recDel(key){
+  const db=await openRecDB();if(!db)return;
+  try{const tx=db.transaction('recs','readwrite');tx.objectStore('recs').delete(key);}catch(e){}
+}
+function clearAllRec(){
+  openRecDB().then(db=>{if(db)try{db.transaction('recs','readwrite').objectStore('recs').clear();}catch(e){}});
+}
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function openRec(it){
+  recItem=it;recKey=it.key||itemKey(it);recBlob=null;recSec=0;
+  if(recAudio){try{recAudio.pause();}catch(e){}recAudio=null;}
+  stop(true);
+  const q=(it.q||'').trim();
+  $('#recRef').innerHTML=(q?'<div class="rr-q">▸ '+q+'</div>':'')+it.a;
+  $('#recModal').classList.add('open');document.body.classList.add('lock');
+  $('#recMic').classList.remove('recording');
+  $('#recTime').textContent='00:00';
+  $('#recStatus').textContent='点击下方按钮开始录音';
+  $('#recNote').textContent='录音只存在你自己的设备里，不会上传。建议先听示范，再跟读一遍。';
+  resetRecBtns();
+  // 异步加载已存的最新一条录音
+  recGet(recKey).then(blob=>{
+    if(blob&&$('#recModal').classList.contains('open')&&recKey===(recItem.key||itemKey(recItem))){
+      recBlob=blob;
+      $('#recPlay').disabled=false;$('#recDelete').disabled=false;
+      $('#recStatus').textContent='已载入你上次录的版本';
+      $('#recNote').textContent='这是你最近一次跟读的录音。重新录会覆盖它。';
+    }
+  });
+}
+function closeRec(){
+  if(recorder&&recorder.state==='recording'){try{recorder.stop();}catch(e){}}
+  if(recTimer){clearInterval(recTimer);recTimer=null;}
+  if(recAudio){try{recAudio.pause();}catch(e){}recAudio=null;}
+  $('#recModal').classList.remove('open');document.body.classList.remove('lock');
+}
+function resetRecBtns(){
+  $('#recStart').disabled=false;$('#recStart').textContent='● 开始录音';$('#recStart').classList.remove('act-rec');
+  $('#recStop').disabled=true;
+  $('#recPlay').disabled=!recBlob;
+  $('#recDelete').disabled=!recBlob;
+}
+function startRec(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){
+    toast('当前环境不支持录音，请用手机/电脑浏览器打开');return;
+  }
+  if(recAudio){try{recAudio.pause();}catch(e){}recAudio=null;}
+  stop(true); // 停止朗读，避免录进扬声器声音
+  navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+    let mime='';['audio/webm;codecs=opus','audio/webm','audio/mp4'].forEach(m=>{if(!mime&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))mime=m;});
+    try{recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);}catch(e){recorder=new MediaRecorder(stream);}
+    const chunks=[];
+    recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+    recorder.onstop=()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      if(recTimer){clearInterval(recTimer);recTimer=null;}
+      if(chunks.length){
+        recBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+        recSet(recKey,recBlob).then(ok=>{
+          $('#recNote').textContent=ok?'已保存这次跟读（覆盖旧版本）':'保存失败，但本次仍可回放';
+        });
+        $('#recPlay').disabled=false;$('#recDelete').disabled=false;
+        $('#recStatus').textContent='录好了，点「回放我的」听听效果';
+        $('#recMic').classList.remove('recording');
+      }
+    };
+    recorder.start();
+    recSec=0;$('#recTime').textContent='00:00';
+    $('#recMic').classList.add('recording');
+    $('#recStatus').textContent='正在录音… 开口跟读吧';
+    $('#recStart').disabled=true;$('#recStart').textContent='● 录音中…';$('#recStart').classList.add('act-rec');
+    $('#recStop').disabled=false;$('#recPlay').disabled=true;$('#recDelete').disabled=true;
+    recTimer=setInterval(()=>{
+      recSec++;$('#recTime').textContent=fmtTime(recSec);
+      if(recSec>=60)stopRec(); // 最长 60 秒
+    },1000);
+  }).catch(()=>{
+    toast('无法访问麦克风，请在浏览器设置里允许录音权限');
+  });
+}
+function stopRec(){
+  if(recorder&&recorder.state==='recording'){try{recorder.stop();}catch(e){}}
+  $('#recStart').disabled=false;$('#recStart').textContent='● 开始录音';$('#recStart').classList.remove('act-rec');
+  $('#recStop').disabled=true;
+}
+function playRec(){
+  if(!recBlob)return;
+  if(recAudio){try{recAudio.pause();}catch(e){}}
+  const url=URL.createObjectURL(recBlob);
+  recAudio=new Audio(url);
+  recAudio.onended=()=>{$('#recStatus').textContent='回放结束 · 再听一遍示范对比看看';};
+  recAudio.play().then(()=>{$('#recStatus').textContent='▶️ 正在回放你的跟读…';}).catch(()=>toast('回放失败'));
+}
+function deleteRec(){
+  if(!recBlob)return;
+  recDel(recKey);recBlob=null;
+  if(recAudio){try{recAudio.pause();}catch(e){}recAudio=null;}
+  $('#recPlay').disabled=true;$('#recDelete').disabled=true;
+  $('#recStatus').textContent='已删除录音，点开始录音重新跟读';
+  $('#recNote').textContent='录音只存在你自己的设备里，不会上传。';
+  toast('已删除这次跟读');
+}
+
+// ---------- 学习数据看板 ----------
+function openDash(){
+  renderDash();
+  $('#dashModal').classList.add('open');
+  document.body.classList.add('lock');
+}
+function closeDash(){
+  $('#dashModal').classList.remove('open');
+  if(!$('#practiceModal').classList.contains('open'))document.body.classList.remove('lock');
+}
+function renderDash(){
+  const favCount=validFavCount();
+  const mastered=Object.values(mastery).filter(v=>v===2).length;
+  const totalRead=stats.read||0;
+  // ===== 成长等级（成长值 = 朗读/4 + 练习×3 + 掌握×5 + 判断答对×4 + 连续天数×6）=====
+  const qzRight=stats.quizRight||0;
+  const growth=Math.floor((totalRead/4)+(stats.practice||0)*3+mastered*5+qzRight*4+(stats.streak||0)*6);
+  const RANKS=[
+    {n:'青铜',lv:'LV.1 · 初出茅庐',em:'🥉',min:0,desc:'万事开头难，你已经迈出第一步了'},
+    {n:'白银',lv:'LV.2 · 渐入佳境',em:'🥈',min:60,desc:'开始有意识地练习表达，继续保持'},
+    {n:'黄金',lv:'LV.3 · 游刃有余',em:'🥇',min:180,desc:'常见场景已经能从容应对了'},
+    {n:'铂金',lv:'LV.4 · 妙语连珠',em:'💎',min:400,desc:'你的表达已经开始让人舒服了'},
+    {n:'钻石',lv:'LV.5 · 沟通高手',em:'🔷',min:800,desc:'分寸感和共情力都在在线'},
+    {n:'王者',lv:'LV.6 · 情商大师',em:'👑',min:1500,desc:'恭喜，你已经把高情商变成了本能'}
+  ];
+  let ri=0;for(let i=0;i<RANKS.length;i++)if(growth>=RANKS[i].min)ri=i;
+  const rk=RANKS[ri],next=RANKS[ri+1];
+  const pct=next?Math.min(100,(growth-rk.min)/(next.min-rk.min)*100):100;
+  $('#rankCard').innerHTML='<div class="rank-badge">'+rk.em+'</div><div class="rank-info">'
+    +'<div class="rk-top"><span class="rk-name">'+rk.n+'</span><span class="rk-lv">'+rk.lv+'</span></div>'
+    +'<div class="rk-desc">'+rk.desc+' · 成长值 '+growth+'</div>'
+    +'<div class="rank-bar"><i style="width:'+pct+'%"></i></div>'
+    +'<div class="rk-next">'+(next?('距下一段位「'+next.n+'」还差 '+(next.min-growth)+' 成长值'):'已解锁最高段位，继续精进吧！')+'</div></div>';
+  // ===== 判断力测评数据 =====
+  const qzTotal=stats.quizTotal||0;
+  const qzRate=qzTotal?Math.round(qzRight/qzTotal*100):0;
+  const qzDoneCount=Object.keys(stats.quizDone||{}).length;
+  $('#quizStat').innerHTML='<div class="qz-stat-grid">'
+    +'<div class="qz-stat-cell"><div class="v">'+qzRight+'</div><div class="l">累计答对</div></div>'
+    +'<div class="qz-stat-cell"><div class="v">'+qzRate+'%</div><div class="l">判断正确率</div></div>'
+    +'<div class="qz-stat-cell"><div class="v">'+qzDoneCount+'/'+QUIZ_BANK.length+'</div><div class="l">已练场景</div></div>'
+    +'</div><div class="qz-stat-note">'+(qzTotal?('已完成 '+qzTotal+' 次判断，正确率 '+qzRate+'%。'+(qzRate>=75?'判断力很稳，可以挑战更刁钻的场景了。':'多看解析里"为什么其他三个错"，判断力会提升很快。')):'还没做过情景判断。点顶部「⚖️ 情景判断」，用 8 道题测出你的判断力段位。')+'</div>';
+  $('#dashGrid').innerHTML=''
+    +'<div class="dash-card"><div class="dv">'+(stats.practice||0)+'</div><div class="dl">练习次数</div></div>'
+    +'<div class="dash-card"><div class="dv">'+favCount+'</div><div class="dl">复习本收藏</div></div>'
+    +'<div class="dash-card"><div class="dv">'+mastered+'</div><div class="dl">已掌握</div></div>'
+    +'<div class="dash-card"><div class="dv">'+(stats.streak||0)+'</div><div class="dl">连续天数</div></div>';
+  // 掌握度分布
+  const c0=Object.values(mastery).filter(v=>v===0).length;
+  const c1=Object.values(mastery).filter(v=>v===1).length;
+  const c2=mastered;
+  const tot=Math.max(1,c0+c1+c2);
+  $('#masteryBar').innerHTML='<i style="width:'+(c0/tot*100)+'%;background:#e8c463"></i><i style="width:'+(c1/tot*100)+'%;background:#8ec5ff"></i><i style="width:'+(c2/tot*100)+'%;background:#7fe0a8"></i>';
+  $('#masteryLegend').innerHTML='<span><b style="background:#e8c463"></b>待复习 '+c0+'</span><span><b style="background:#8ec5ff"></b>模糊 '+c1+'</span><span><b style="background:#7fe0a8"></b>已掌握 '+c2+'</span>';
+  // 最近 30 天热力
+  let heat='';const now=new Date();
+  for(let i=29;i>=0;i--){
+    const d=new Date();d.setDate(now.getDate()-i);
+    const ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const n=stats.days[ds]||0;
+    const cls=n>=6?'l3':n>=3?'l2':n>=1?'l1':'';
+    heat+='<i class="'+cls+'" title="'+ds+' · '+n+' 次"></i>';
+  }
+  $('#heat').innerHTML=heat;
+  $('#streakNote').textContent='已连续 '+(stats.streak||0)+' 天使用 · 累计朗读 '+totalRead+' 次 · 深色方块代表当天使用更活跃';
+}
+
 function syncCfgUI(){
   VOICES.forEach(v=>{const el=document.querySelector('.voice[data-v="'+v.id+'"]');if(el)el.classList.toggle('on',v.id===state.voice);});
   $('#rate').value=state.rate;$('#rateVal').textContent=state.rate.toFixed(2)+'×';
@@ -1088,7 +2753,7 @@ function closePanel(){
 }
 
 function init(){
-  loadCfg();loadFavs();shuffleAll();cleanFavs();
+  loadCfg();loadFavs();loadMastery();loadStats();loadWrong();shuffleAll();cleanFavs();
   renderTabs();render();
   buildSysMap();syncCfgUI();renderVoiceGrid();
 
@@ -1118,6 +2783,48 @@ function init(){
   $('#cfgBtn').onclick=openPanel;
   $('#panelClose').onclick=closePanel;
   $('#mask').onclick=closePanel;
+
+  // 搜索
+  $('#searchInput').oninput=e=>{clearTimeout(searchTimer);const v=e.target.value;searchTimer=setTimeout(()=>doSearch(v),180);};
+  $('#searchClear').onclick=()=>{$('#searchInput').value='';doSearch('');$('#searchInput').focus();};
+
+  // 盲盒练习（复用答题引擎，单题随机）
+  $('#practiceBtn').onclick=()=>openQuiz('blind');
+  $('#practiceClose').onclick=closePractice;
+  $('#pracShow').onclick=()=>{
+    if(!pracShown){showPracticeAnswer();pracShown=true;}
+    else if(pracItem){speakText(pracItem.a);toast('🔊 朗读参考话术');}
+  };
+  $('#pracNext').onclick=nextPractice;
+
+  // 情景判断
+  $('#quizBtn').onclick=()=>openQuiz('judge');
+  $('#quizClose').onclick=closeQuiz;
+
+  // 急救卡
+  $('#sosBtn').onclick=openSOS;
+  $('#sosClose').onclick=closeSOS;
+
+  // 跟读录音
+  $('#recClose').onclick=closeRec;
+  $('#recDemoBtn').onclick=()=>{if(recItem){speakText(recItem.a);toast('🔊 示范朗读');}};
+  $('#recStart').onclick=startRec;
+  $('#recStop').onclick=stopRec;
+  $('#recPlay').onclick=playRec;
+  $('#recDelete').onclick=deleteRec;
+
+  // 学习数据
+  $('#dashBtn').onclick=openDash;
+  $('#dashClose').onclick=closeDash;
+  $('#exportTxt').onclick=exportFavs;
+  $('#copyAll').onclick=copyAllFavs;
+  $('#dashReset').onclick=()=>{
+    if(!confirm('确定清空所有学习数据、错题本和跟读录音吗？此操作不可恢复。'))return;
+    mastery={};stats=defaultStats();wrongBook={};saveMastery();saveStats();saveWrong();
+    clearAllRec();
+    renderDash();renderTabs();render();
+    toast('学习数据已清空');
+  };
   const rescan=$('#rescanBtn');
   if(rescan)rescan.onclick=()=>{
     DEAD={};saveDead();SYS_VOICE_BUG=false;
@@ -1155,7 +2862,7 @@ function init(){
     if(e.code==='Space'){e.preventDefault();toggle();}
     else if(e.code==='ArrowRight'){e.preventDefault();next();}
     else if(e.code==='ArrowLeft'){e.preventDefault();prev();}
-    else if(e.code==='Escape'){closePanel();stop();}
+    else if(e.code==='Escape'){closePanel();closeQuiz();closeSOS();closeRec();stop();}
   });
 
   // 手机切后台/锁屏后系统语音会被挂起，回来时恢复
