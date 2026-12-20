@@ -129,6 +129,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;ma
 .mini.play svg{fill:currentColor;stroke:none}
 .mini.fav svg{fill:none;stroke:currentColor}
 .mini.fav.faved svg{fill:currentColor}
+/* 已收藏 3 个字，比其它 2 字按钮多分一点宽度，避免文字贴边显小（仅主卡片行） */
+.card-actions .mini.fav.faved{flex:1.28 1 0}
 .empty{padding:60px 20px;text-align:center;color:var(--muted);font-size:15px;line-height:2;background:var(--card);border:1px dashed rgba(255,255,255,.1);border-radius:20px}
 .empty span{font-size:12px;opacity:.72}
 .pager{display:flex;align-items:center;justify-content:center;gap:8px;margin:34px 0 12px;flex-wrap:wrap}
@@ -1766,7 +1768,7 @@ function render(){
       ?'<div class="card-actions"><button class="mini" data-act="wrongRedo">'+IC.redo+' 重练</button><button class="mini play" data-act="play">'+IC.play+' 朗读</button><button class="mini" data-act="wrongRemove">'+IC.trash+' 移除</button></div>'
       :'<div class="card-actions"><button class="mini play" data-act="play">'+IC.play+' 朗读</button><button class="mini" data-act="copy">'+IC.copy+' 复制</button>'
       +'<button class="mini rec" data-act="rec">'+IC.rec+' 跟读</button>'
-      +'<button class="mini'+(fav?' fav faved':'')+'" data-act="fav" title="'+(fav?'取消收藏':'收藏')+'">'+IC.star+' '+(fav?'已收藏':'收藏')+'</button>'
+      +(favTab?'':'<button class="mini'+(fav?' fav faved':'')+'" data-act="fav" title="'+(fav?'取消收藏':'收藏')+'">'+IC.star+' '+(fav?'已收藏':'收藏')+'</button>')
       +'<div class="wavebars"><i></i><i></i><i></i><i></i><i></i></div></div>';
     html+='<div class="card'+(isRt?' rt':'')+(wrongCard?' wrong-card':'')+'" data-idx="'+i+'" style="animation-delay:'+Math.min(k*35,450)+'ms">'
       +cardTop
