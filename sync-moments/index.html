@@ -786,9 +786,24 @@
     tone(659.25, .45, .05, "sine", .08);
     tone(783.99, .65, .05, "sine", .16);
   }
+  // 砰砰双拍心跳：低频快速下滑 + 短促包络，两拍间隔 0.18s
+  function thump(delay, vol) {
+    if (!cfg.sound || !audio) return;
+    const t = audio.currentTime + delay;
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(120, t);
+    o.frequency.exponentialRampToValueAtTime(44, t + .14);
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + .018);
+    g.gain.exponentialRampToValueAtTime(.0001, t + .18);
+    o.connect(g); g.connect(audio.destination);
+    o.start(t); o.stop(t + .20);
+  }
   function heartbeat() {
-    tone(74, .14, .10, "sine");
-    tone(62, .17, .075, "sine", .19);
+    const v = cfg.voice ? .105 : .14;
+    thump(0, v);
+    thump(.18, v * .70);
   }
 
   // 8 种神经音色：云端微软声线优先，离线回退本机语音
@@ -1077,11 +1092,14 @@
     $("pausedMask").classList.remove("on");
     total = duration; left = duration; lastTs = performance.now();
     phase = onEnd ? "timed" : "manual";
+    let beatAcc = 0, beatNext = .02, beatPeriod = .82; // 进度条播放时约 73 BPM 砰砰心跳
     function loop(ts) {
       if (paused) return;
       const dt = Math.min((ts - lastTs) / 1000, .1);
       lastTs = ts;
       left = Math.max(0, left - dt);
+      beatAcc += dt;
+      if (beatAcc >= beatNext) { heartbeat(); beatNext += beatPeriod; }
       if (onFrame) onFrame(left, total);
       if (left <= 0) { stopLoop(); onEnd && onEnd(); return; }
       raf = requestAnimationFrame(loop);
