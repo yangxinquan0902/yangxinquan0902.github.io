@@ -901,17 +901,31 @@
       + "&rate=" + encodeURIComponent(signed(ratePct) + "%")
       + "&pitch=" + encodeURIComponent(signed(pitchHz) + "Hz");
   }
-  let prefetchEl = null, prefetchKey = "";
+  // 云端语音本地缓存：提前拉成 blob，下一条开口不用再等网络（移动端尤其明显）
+  const ttsCache = new Map(); // key -> { blobUrl, promise }
+  const TTS_CACHE_MAX = 10;
+  function ttsSrc(text, v) {
+    const url = ttsUrl(text, v);
+    const e = ttsCache.get(url);
+    return (e && e.blobUrl) ? e.blobUrl : url;
+  }
   function prefetchSpeech(text) {
     if (!ttsApi || !cfg.voice || !text) return;
     const v = VOICES.find(x => x.id === cfg.voiceId) || VOICES[4];
     const key = ttsUrl(text, v);
-    if (key === prefetchKey) return;
-    prefetchKey = key;
-    const a = new Audio(key);
-    a.preload = "auto";
-    prefetchEl = a;
-    try { a.load(); } catch(e) {}
+    if (ttsCache.has(key)) return;
+    while (ttsCache.size >= TTS_CACHE_MAX) {
+      const oldKey = ttsCache.keys().next().value;
+      const old = ttsCache.get(oldKey);
+      ttsCache.delete(oldKey);
+      if (old && old.blobUrl) { try { URL.revokeObjectURL(old.blobUrl); } catch(e) {} }
+    }
+    const entry = { blobUrl: "", promise: null };
+    entry.promise = fetch(key, { mode: "cors", cache: "force-cache" })
+      .then(r => { if (!r.ok) throw new Error("tts " + r.status); return r.blob(); })
+      .then(b => { entry.blobUrl = URL.createObjectURL(b); return entry.blobUrl; })
+      .catch(() => { ttsCache.delete(key); return ""; });
+    ttsCache.set(key, entry);
   }
   function speak(text, force = false) {
     if ((!cfg.voice && !force) || !text) { speechPromise = Promise.resolve(true); return speechPromise; }
@@ -935,7 +949,7 @@
       speaking = true;
       const guard = setTimeout(() => done(true), 15000);
       if (ttsApi) {
-        const a = new Audio(ttsUrl(text, v));
+        const a = new Audio(ttsSrc(text, v));
         a._seq = seq;
         a.volume = cfg.volume;
         audioEl = a;
@@ -1068,7 +1082,7 @@
     document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
     show(TAB_HOME[tab], tab);
   }
-  function stopLoop() { cancelAnimationFrame(raf); raf = 0; }
+  function stopLoop() { cancelAnimationFrame(raf); raf = 0; window._loopFn = null; }
   function canPause() {
     return ["ready","item","p-ready","p-item","g-ready","g-item"].includes(screen);
   }
@@ -1081,9 +1095,12 @@
       if (window._loopFn && raf === 0) {
         lastTs = performance.now(); raf = requestAnimationFrame(loop); return;
       }
+      // 暂停发生在「朗读阶段」（进度条还没启动）：等朗读接着播完，由它自己拉起进度条
       if (currentStage && !speaking && raf === 0) { currentStage(); return; }
-      lastTs = performance.now(); raf = requestAnimationFrame(loop);
-    } else stopLoop();
+      return;
+    }
+    // 仅暂停循环但保留 _loopFn，恢复时接着走
+    cancelAnimationFrame(raf); raf = 0;
   }
   function startLoop(duration, onEnd, onFrame) {
     stopLoop();
@@ -1134,7 +1151,9 @@
   function playIntro() {
     show("intro");
     currentStage = () => playIntro();
-    speak("听到想吃的就睁眼，一起睁眼就去吃").then(ok => {
+    const introP = speak("听到想吃的就睁眼，一起睁眼就去吃");
+    if (words[0]) prefetchSpeech(words[0]);
+    introP.then(ok => {
       if (ok && screen === "intro") showReady();
     });
   }
@@ -1154,6 +1173,7 @@
     $("readyNum").textContent = Math.ceil(cfg.ready / READY_STEP);
     $("readyBar").style.transform = "scaleX(1)";
     const p = speak("请闭眼");
+    if (words[0]) prefetchSpeech(words[0]);
     let lastSec = Math.ceil(cfg.ready / READY_STEP);
     startLoop(cfg.ready,
       () => {
@@ -1170,6 +1190,23 @@
     );
   }
 
+  // 词条统一节奏：先把这一条完整读完 → 读完才启动 3s 进度条；
+  // 朗读期间就预取/缓存下一条音频，下一条开口几乎零等待
+  function armItemStage(text, barEl, nextText, isCurrent, onEnd) {
+    stopLoop();
+    barEl.style.transform = "scaleX(1)";
+    const p = speak(text);
+    if (nextText) prefetchSpeech(nextText);
+    p.then(ok => {
+      if (!ok || paused || matchQueue || !isCurrent()) return;
+      startLoop(cfg.item, () => {
+        if (isCurrent()) onEnd();
+      }, (l, t) => {
+        barEl.style.transform = `scaleX(${l / t})`;
+      });
+    });
+  }
+
   function showItem() {
     show("item");
     currentStage = () => showItem();
@@ -1177,15 +1214,9 @@
     $("itemIndex").textContent = `第 ${idx + 1} / ${words.length} 项`;
     $("itemWord").textContent = w;
     $("itemHint").innerHTML = "喜欢就<b>同时睁眼</b> · 按 <b>空格</b> 或点下方按钮确认 · 点画面暂停";
-    $("itemBar").style.transform = "scaleX(1)";
-    const p = speak(w);
-    startLoop(cfg.item, () => {
-      const go = () => { if (screen === "item" && words[idx] === w) nextItem(false); };
-      if (speaking) p.then(ok => { if (ok) go(); }); else go();
-    }, (l, t) => {
-      $("itemBar").style.transform = `scaleX(${l / t})`;
-      if (l <= 1.2 && words[idx + 1]) prefetchSpeech(words[idx + 1]);
-    });
+    armItemStage(w, $("itemBar"), words[idx + 1],
+      () => screen === "item" && words[idx] === w,
+      () => nextItem(false));
   }
 
   function triggerMatch() {
@@ -1282,7 +1313,9 @@
   function pPlayIntro() {
     show("p-intro", "point");
     currentStage = () => pPlayIntro();
-    speak("听到问题就睁眼，一起指向对方").then(ok => {
+    const introP = speak("听到问题就睁眼，一起指向对方");
+    if (pWords[0]) prefetchSpeech(pWords[0]);
+    introP.then(ok => {
       if (ok && screen === "p-intro") pShowReady();
     });
   }
@@ -1299,6 +1332,7 @@
     $("pReadyNum").textContent = Math.ceil(cfg.ready / READY_STEP);
     $("pReadyBar").style.transform = "scaleX(1)";
     const p = speak("请闭眼");
+    if (pWords[0]) prefetchSpeech(pWords[0]);
     let lastSec = Math.ceil(cfg.ready / READY_STEP);
     startLoop(cfg.ready, () => {
       const go = () => { if (screen === "p-ready") pShowItem(); };
@@ -1317,15 +1351,9 @@
     const w = pWords[pIdx];
     $("pItemIndex").textContent = `第 ${pIdx + 1} / ${pWords.length} 题`;
     $("pItemWord").textContent = w;
-    $("pItemBar").style.transform = "scaleX(1)";
-    const p = speak(w);
-    startLoop(cfg.item, () => {
-      const go = () => { if (screen === "p-item" && pWords[pIdx] === w) pNextItem(false); };
-      if (speaking) p.then(ok => { if (ok) go(); }); else go();
-    }, (l, t) => {
-      $("pItemBar").style.transform = `scaleX(${l / t})`;
-      if (l <= 1.2 && pWords[pIdx + 1]) prefetchSpeech(pWords[pIdx + 1]);
-    });
+    armItemStage(w, $("pItemBar"), pWords[pIdx + 1],
+      () => screen === "p-item" && pWords[pIdx] === w,
+      () => pNextItem(false));
   }
   function pTriggerMatch() {
     if (screen !== "p-item") return;
@@ -1429,7 +1457,9 @@
   function gPlayIntro() {
     show("g-intro", "gossip");
     currentStage = () => gPlayIntro();
-    speak("听到想吃的瓜就睁眼，一起睁眼就开聊").then(ok => {
+    const introP = speak("听到想吃的瓜就睁眼，一起睁眼就开聊");
+    if (gWords[0]) prefetchSpeech(gWords[0]);
+    introP.then(ok => {
       if (ok && screen === "g-intro") gShowReady();
     });
   }
@@ -1446,6 +1476,7 @@
     $("gReadyNum").textContent = Math.ceil(cfg.ready / READY_STEP);
     $("gReadyBar").style.transform = "scaleX(1)";
     const p = speak("请闭眼");
+    if (gWords[0]) prefetchSpeech(gWords[0]);
     let lastSec = Math.ceil(cfg.ready / READY_STEP);
     startLoop(cfg.ready, () => {
       const go = () => { if (screen === "g-ready") gShowItem(); };
@@ -1464,15 +1495,9 @@
     const w = gWords[gIdx];
     $("gItemIndex").textContent = `第 ${gIdx + 1} / ${gWords.length} 瓜`;
     $("gItemWord").textContent = w;
-    $("gItemBar").style.transform = "scaleX(1)";
-    const p = speak(w);
-    startLoop(cfg.item, () => {
-      const go = () => { if (screen === "g-item" && gWords[gIdx] === w) gNextItem(false); };
-      if (speaking) p.then(ok => { if (ok) go(); }); else go();
-    }, (l, t) => {
-      $("gItemBar").style.transform = `scaleX(${l / t})`;
-      if (l <= 1.2 && gWords[gIdx + 1]) prefetchSpeech(gWords[gIdx + 1]);
-    });
+    armItemStage(w, $("gItemBar"), gWords[gIdx + 1],
+      () => screen === "g-item" && gWords[gIdx] === w,
+      () => gNextItem(false));
   }
   function gTriggerMatch() {
     if (screen !== "g-item") return;
