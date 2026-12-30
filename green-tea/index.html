@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>绿茶大师 · 413句绿茶话术</title>
+<title>绿茶大师，撩汉神器</title>
 <style>
   :root{
     --bg:#050b08;
@@ -473,7 +473,8 @@
   .sheet-mask{background:rgba(0,0,0,.5)!important}
   .hero .line{background:var(--line)!important}
   .filters{-webkit-mask-image:none!important;mask-image:none!important}
-  .out-card{background:rgba(94,242,163,.1)!important;border-color:rgba(94,242,163,.3)!important}
+  .out-card{background:rgba(94,242,163,.1)!important;border-color:rgba(94,242,163,.3)!important;cursor:pointer;transition:.18s}
+  .out-card.speaking{border-color:var(--neon)!important;background:rgba(94,242,163,.22)!important}
   .badge{background:rgba(94,242,163,.14)!important;border-color:rgba(94,242,163,.35)!important;box-shadow:none!important}
   .timer i{background:var(--neon)!important;box-shadow:none!important}
   .hud .combo{background:#a57200!important}
@@ -481,6 +482,15 @@
   .toast{background:#67f6aa!important;color:#0a2417!important}
   .miss-title,.blitz-stat span{color:var(--dim)!important}
   .opt.correct .mark,.opt.wrong .mark{color:#04140c!important}
+  /* 移动端闯关「继续」按钮悬浮在底部导航上方 */
+  @media (max-width:800px){
+    #play-classic{padding-bottom:84px}
+    #play-classic .btn[data-r="next"]{
+      position:fixed;left:15px;right:15px;bottom:calc(70px + env(safe-area-inset-bottom));
+      width:auto;z-index:8;margin-top:0!important;
+      box-shadow:0 -10px 28px -14px rgba(0,0,0,.7),0 8px 20px -10px rgba(94,242,163,.4)!important
+    }
+  }
 </style>
 </head>
 <body>
@@ -1739,6 +1749,13 @@ function detectType(s) {
   if (/不想|不要|不去|不做|懒得|别/.test(s)) return 'refuse';
   return 'other';
 }
+/* 去掉模板里的原话占位，生成独立回应句，避免每句重复输入框内容 */
+function replyText(t) {
+  return t.replace(/\{X\}/g, '')
+    .replace(/^(?:呀|嘛)[～~]?/, '')
+    .replace(/[～~][，,]\s*/g, '～')
+    .replace(/^[，,。！!？?…～~\s]+/, '');
+}
 const LAB_SAMPLES = ['你怎么还不回我消息', '我今天好累', '我不想洗碗', '你陪我聊会天', '别生气了', '我想见你', '你怎么又在打游戏', '我好饿'];
 
 const Lab = {
@@ -1768,7 +1785,7 @@ const Lab = {
   go() {
     const raw = $('#lab-in').value.trim();
     if (!raw) { toast('先写一句原话'); $('#lab-in').focus(); return; }
-    const X = raw.replace(/[。.!！?？，,]+$/, '');
+    this.raw = raw;
     const type = detectType(raw);
     let picks;
     if (this.style === 'mix') {
@@ -1778,14 +1795,14 @@ const Lab = {
       picks = shuffle(RECIPES[this.style][type]).slice(0, 3).map(t => ({ k: this.style, t }));
     }
     const label = { soft: '撒娇', weak: '示弱', sass: '阴阳', direct: '直球' };
-    this.last = picks.map(p => p.t.replace(/\{X\}/g, X));
+    this.last = picks.map(p => replyText(p.t));
     this.out.innerHTML = `
       <div style="margin-top:16px">
         <div style="font-size:10.5px;letter-spacing:2px;color:var(--dim2);margin-bottom:8px">原话 · ${esc(raw)} → 茶化三连</div>
         ${picks.map((p, i) => `
-          <div class="out-card">
+          <div class="out-card" data-i="${i}">
             <div class="lbl">${label[p.k] || '随机'}版</div>
-            <div class="txt">${esc(p.t.replace(/\{X\}/g, X))}</div>
+            <div class="txt">${esc(replyText(p.t))}</div>
             <div class="acts">
               <button class="mini" data-i="${i}" data-act="say">🔊 夹一遍</button>
               <button class="mini" data-i="${i}" data-act="cp">复制</button>
@@ -1793,18 +1810,27 @@ const Lab = {
           </div>`).join('')}
         <button class="btn ghost" id="lab-again" style="margin-top:12px">换一批 →</button>
       </div>`;
+    this.out.querySelectorAll('.out-card').forEach(card => {
+      card.onclick = () => this.say(Number(card.dataset.i), card);
+    });
     this.out.querySelectorAll('[data-act]').forEach(b => {
-      b.onclick = () => {
-        const t = this.last[Number(b.dataset.i)];
-        if (b.dataset.act === 'say') {
-          if (!Voice.on) { toast('先把夹子音打开'); return; }
-          b.classList.add('speaking');
-          Voice.speak(t, { done: () => b.classList.remove('speaking') });
-          setTimeout(() => b.classList.remove('speaking'), 9000);
-        } else copy(t);
+      b.onclick = e => {
+        e.stopPropagation();
+        const i = Number(b.dataset.i);
+        if (b.dataset.act === 'say') this.say(i, b.closest('.out-card'));
+        else copy(this.last[i]);
       };
     });
     $('#lab-again').onclick = () => this.go();
+  },
+  say(i, card) {
+    const t = this.last[i];
+    if (t === undefined) return;
+    if (!Voice.on) { toast('先把夹子音打开'); return; }
+    const target = card || this.out;
+    target.classList.add('speaking');
+    Voice.speak('把 ' + this.raw + ' 改成：' + t, { done: () => target.classList.remove('speaking') });
+    setTimeout(() => target.classList.remove('speaking'), 9000);
   }
 };
 
